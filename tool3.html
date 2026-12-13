@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>قرآن کریم ( ابجد )</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+  html, body {
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: #f4f7f4;
+    display: flex;
+    flex-direction: column;
+    color: #1a1a1a;
+  }
+  header {
+    background: #ffffff;
+    border-bottom: 2px solid #0b6623;
+    text-align: center;
+    padding: 8px 10px 6px 10px;
+    flex-shrink: 0;
+  }
+  .bismillah {
+    color: #0b6623;
+    font-size: 1.15rem;
+    font-weight: bold;
+    margin-bottom: 2px;
+  }
+  .main-title {
+    color: #8b0000;
+    font-size: 1.35rem;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+  .sub-title {
+    color: #0b6623;
+    font-size: 0.95rem;
+    font-weight: bold;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 8px;
+    overflow: hidden;
+  }
+  .card {
+    background: #ffffff;
+    border: 2px solid #0b6623;
+    border-radius: 10px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+  }
+  .controls-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  select, input[type="number"] {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1.5px solid #0b6623;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    background: #fffef5;
+    color: #000;
+  }
+  .radio-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: #f0f5f0;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid #b5ceb8;
+    font-size: 0.88rem;
+    font-weight: bold;
+    flex-shrink: 0;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+  }
+  .radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .action-btn {
+    background: #0b6623;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .stats-bar {
+    display: flex;
+    justify-content: space-around;
+    background: #eef7ee;
+    border: 1.5px solid #0b6623;
+    border-radius: 6px;
+    padding: 5px;
+    margin-bottom: 5px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .stat-box {
+    display: flex;
+    flex-direction: column;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: #333;
+    font-weight: bold;
+  }
+  .stat-val {
+    font-size: 1.1rem;
+    color: #b30000;
+    font-weight: bold;
+  }
+  .results-area {
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid #d0dfd2;
+    border-radius: 6px;
+    padding: 6px;
+    background: #ffffff;
+  }
+  .ayah-item {
+    border-bottom: 1.5px dashed #b5ceb8;
+    padding: 8px 4px;
+    margin-bottom: 6px;
+  }
+  .bismillah-box {
+    background: #f9fdf9;
+    border: 1.5px solid #0b6623;
+    border-radius: 8px;
+    padding: 8px 6px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .bismillah-box .arabic-line {
+    text-align: center;
+    color: #0b6623;
+  }
+  .arabic-line {
+    font-size: 1.45rem;
+    line-height: 2.3;
+    text-align: right;
+    color: #000000;
+    direction: rtl;
+    word-wrap: break-word;
+  }
+  .word-unit {
+    display: inline-block;
+    margin-left: 6px;
+    position: relative;
+  }
+  .word-num {
+    font-size: 0.72rem;
+    color: #b30000;
+    font-weight: bold;
+    vertical-align: super;
+    margin-right: 1px;
+  }
+  .ayah-meta {
+    font-size: 0.85rem;
+    color: #0b6623;
+    font-weight: bold;
+    margin-top: 2px;
+    background: #f4faf4;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .status-msg {
+    text-align: center;
+    color: #0b6623;
+    font-weight: bold;
+    padding: 15px 5px;
+    font-size: 0.95rem;
+  }
+  footer {
+    background: #ffffff;
+    border-top: 2px solid #0b6623;
+    padding: 5px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .f-side {
+    border: 1.5px solid #d4af37;
+    border-radius: 6px;
+    padding: 3px 6px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-align: center;
+    color: #0b6623;
+    background: #fffdf5;
+    min-width: 68px;
+    line-height: 1.25;
+  }
+  .f-center {
+    flex: 1;
+    border: 1.5px solid #0b6623;
+    border-radius: 6px;
+    padding: 3px 4px;
+    text-align: center;
+    background: #f9fcf9;
+    line-height: 1.2;
+  }
+  .f-name {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #000000;
+  }
+  .f-contact {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #b30000;
+    direction: ltr;
+  }
+  .f-note {
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: #0b6623;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+  <div class="main-title">قرآن کریم</div>
+  <div class="sub-title">( ابجد )</div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="controls-row">
+      <select id="surah-select-abjad" onchange="calculateAbjad()"></select>
+    </div>
+
+    <div class="radio-group">
+      <label><input type="radio" name="abjad-mode" value="surah" checked onchange="toggleAyahInput()"> مکمل سورہ</label>
+      <label><input type="radio" name="abjad-mode" value="ayah" onchange="toggleAyahInput()"> آیت نمبر:</label>
+      <input type="number" id="ayah-num-input" min="1" value="1" disabled style="width: 65px; padding: 3px 5px;">
+      <label><input type="checkbox" id="show-word-nums" checked onchange="calculateAbjad()"> لفظی اعداد</label>
+      <button class="action-btn" onclick="calculateAbjad()" style="margin-right: auto;">حساب کریں</button>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-box">
+        <span class="stat-label">کل اعداد</span>
+        <span class="stat-val" id="total-abjad">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">تعدادِ حروف</span>
+        <span class="stat-val" id="total-letters">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">تعدادِ الفاظ</span>
+        <span class="stat-val" id="total-words">0</span>
+      </div>
+    </div>
+
+    <div class="results-area" id="abjad-results">
+      <div class="status-msg" id="abjad-status">قرآنی ڈیٹا لوڈ ہو رہا ہے، براہِ کرم انتظار کریں...</div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="f-side">پیشکش<br>و<br>ترتیب</div>
+  <div class="f-center">
+    <div class="f-name">سید اعجاز قادری</div>
+    <div class="f-contact">923453232879 | S.Ajaz.apps@gmail.com</div>
+    <div class="f-note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
+  </div>
+  <div class="f-side">دسمبر<br>2026</div>
+</footer>
+
+<script>
+  let quranData = [];
+
+  const abjadMap = {
+    'ا': 1, 'أ': 1, 'إ': 1, 'آ': 1, 'ٱ': 1, 'ء': 1,
+    'ب': 2,
+    'ج': 3,
+    'د': 4,
+    'ه': 5, 'ة': 400, 'ہ': 5, 'ۃ': 400,
+    'و': 6, 'ؤ': 6,
+    'ز': 7,
+    'ح': 8,
+    'ط': 9,
+    'ي': 10, 'ى': 10, 'ئ': 10, 'ی': 10,
+    'ك': 20, 'ک': 20,
+    'ل': 30,
+    'م': 40,
+    'ن': 50,
+    'س': 60,
+    'ع': 70,
+    'ف': 80,
+    'ص': 90,
+    'ق': 100,
+    'ر': 200,
+    'ش': 300,
+    'ت': 400,
+    'ث': 500,
+    'خ': 600,
+    'ذ': 700,
+    'ض': 800,
+    'ظ': 900,
+    'غ': 1000
+  };
+
+  function getWordAbjad(word) {
+    let sum = 0;
+    let letters = 0;
+    for (let i = 0; i < word.length; i++) {
+      const ch = word[i];
+      if (abjadMap[ch] !== undefined) {
+        sum += abjadMap[ch];
+        letters++;
+      }
+    }
+    return { sum, letters };
+  }
+
+  function applyPakHindRasm(text) {
+    let fixed = text.replace(/اٰ/g, 'آ');
+    fixed = fixed.replace(/(ص[ً-ٟ]*ر[ً-ٟ]*)ٰ(ط)/g, '$1َا$2');
+    return fixed;
+  }
+
+  function stripLeadingBismillah(text) {
+    let cleaned = text.replace(/^\s*﷽\s*/, '').trim();
+    const words = cleaned.split(/\s+/);
+    if (words.length > 4) {
+      const w0 = words[0].replace(/[ً-ٰٟۖ-ۭـ]/g, '');
+      const w1 = words[1].replace(/[ً-ٰٟۖ-ۭـ]/g, '');
+      const w2 = words[2].replace(/[ً-ٰٟۖ-ۭـ]/g, '');
+      const w3 = words[3].replace(/[ً-ٰٟۖ-ۭـ]/g, '');
+      if (w0 === 'بسم' && (w1 === 'الله' || w1 === 'ٱلله') && (w2.startsWith('الرحم') || w2.startsWith('ٱلرحم')) && (w3.startsWith('الرحيم') || w3.startsWith('ٱلرحيم'))) {
+        return words.slice(4).join(' ');
+      }
+    }
+    return cleaned;
+  }
+
+  function cleanSurahBismillah(surahs) {
+    return surahs.map(surah => {
+      const updatedAyahs = surah.ayahs.map((ayah, idx) => {
+        let txt = ayah.text.trim();
+        if (idx === 0 && surah.number !== 1 && surah.number !== 9) {
+          txt = stripLeadingBismillah(txt);
+        }
+        return { ...ayah, text: applyPakHindRasm(txt) };
+      });
+      return { ...surah, ayahs: updatedAyahs };
+    });
+  }
+
+  function toggleAyahInput() {
+    const mode = document.querySelector('input[name="abjad-mode"]:checked').value;
+    document.getElementById('ayah-num-input').disabled = (mode === 'surah');
+  }
+
+  async function loadQuran() {
+    try {
+      const res = await fetch('https://api.alquran.cloud/v1/quran/quran-uthmani');
+      const json = await res.json();
+      if (json && json.data && json.data.surahs) {
+        quranData = cleanSurahBismillah(json.data.surahs);
+        try {
+          localStorage.setItem('quran_pakhind_clean_v8', JSON.stringify(quranData));
+        } catch (err) {}
+        populateSurahs();
+        calculateAbjad();
+        return;
+      }
+    } catch (e) {}
+
+    const cached = localStorage.getItem('quran_pakhind_clean_v8');
+    if (cached) {
+      try {
+        quranData = JSON.parse(cached);
+        populateSurahs();
+        calculateAbjad();
+        return;
+      } catch (e) {}
+    }
+    document.getElementById('abjad-status').innerText = 'انٹرنیٹ کنکشن دستیاب نہیں ہے۔ براہِ کرم نیٹ آن کر کے دوبارہ کھولیں۔';
+  }
+
+  function populateSurahs() {
+    const sel = document.getElementById('surah-select-abjad');
+    sel.innerHTML = '';
+    quranData.forEach((s, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${s.number}. ${s.name}`;
+      sel.appendChild(opt);
+    });
+  }
+
+  function renderTextLine(text, showWordNums) {
+    const rawWords = text.trim().split(/\s+/);
+    let sum = 0;
+    let letters = 0;
+    let wordsCount = 0;
+    let wordsHtml = '';
+
+    rawWords.forEach(w => {
+      const res = getWordAbjad(w);
+      if (res.letters > 0) {
+        sum += res.sum;
+        letters += res.letters;
+        wordsCount++;
+        if (showWordNums) {
+          wordsHtml += `<span class="word-unit">${w}<span class="word-num">${res.sum}</span></span> `;
+        } else {
+          wordsHtml += `<span class="word-unit">${w}</span> `;
+        }
+      } else if (w.trim().length > 0) {
+        wordsHtml += `<span class="word-unit">${w}</span> `;
+      }
+    });
+
+    return { sum, letters, wordsCount, wordsHtml };
+  }
+
+  function calculateAbjad() {
+    if (!quranData.length) return;
+    const surahIdx = parseInt(document.getElementById('surah-select-abjad').value, 10);
+    const surah = quranData[surahIdx];
+    const mode = document.querySelector('input[name="abjad-mode"]:checked').value;
+    const showWordNums = document.getElementById('show-word-nums').checked;
+    const ayahNum = parseInt(document.getElementById('ayah-num-input').value, 10);
+
+    let grandTotal = 0;
+    let grandLetters = 0;
+    let grandWords = 0;
+    let html = '';
+
+    if (mode === 'surah' && surah.number !== 1 && surah.number !== 9) {
+      const bismillahText = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+      const bRes = renderTextLine(bismillahText, showWordNums);
+      grandTotal += bRes.sum;
+      grandLetters += bRes.letters;
+      grandWords += bRes.wordsCount;
+      html += `
+        <div class="bismillah-box">
+          <div class="arabic-line">${bRes.wordsHtml}</div>
+          <div class="ayah-meta">بسم اللہ: ${bRes.sum} - حروف: ${bRes.letters} - الفاظ: ${bRes.wordsCount}</div>
+        </div>
+      `;
+    }
+
+    let targetAyahs = surah.ayahs;
+    if (mode === 'ayah') {
+      targetAyahs = surah.ayahs.filter(a => a.numberInSurah === ayahNum);
+      if (!targetAyahs.length) {
+        document.getElementById('abjad-results').innerHTML = '<div class="status-msg">اس سورہ میں یہ آیت نمبر موجود نہیں ہے۔</div>';
+        document.getElementById('total-abjad').innerText = '0';
+        document.getElementById('total-letters').innerText = '0';
+        document.getElementById('total-words').innerText = '0';
+        return;
+      }
+    }
+
+    targetAyahs.forEach(ayah => {
+      const res = renderTextLine(ayah.text, showWordNums);
+      grandTotal += res.sum;
+      grandLetters += res.letters;
+      grandWords += res.wordsCount;
+
+      html += `
+        <div class="ayah-item">
+          <div class="arabic-line"><strong>${ayah.numberInSurah}.</strong> ${res.wordsHtml}</div>
+          <div class="ayah-meta">آیت: ${res.sum} - حروف: ${res.letters} - الفاظ: ${res.wordsCount}</div>
+        </div>
+      `;
+    });
+
+    document.getElementById('total-abjad').innerText = grandTotal;
+    document.getElementById('total-letters').innerText = grandLetters;
+    document.getElementById('total-words').innerText = grandWords;
+    document.getElementById('abjad-results').innerHTML = html;
+  }
+
+  window.addEventListener('load', () => {
+    if (window.history && window.history.pushState) {
+      window.history.pushState({ toolOpen: true }, '', window.location.href);
+      window.addEventListener('popstate', () => {
+        if (window.history.length > 1) {
+          window.history.back();
+        }
+      });
+    }
+    loadQuran();
+  });
+</script>
+</body>
+</html>
