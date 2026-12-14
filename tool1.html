@@ -462,7 +462,7 @@
     let id = localStorage.getItem("ijaz_tashkhees_id");
     if (!id) {
       const randNum = Math.floor(100000 + Math.random() * 900000);
-      id = "IJZ-" + randNum;
+      id = "RT-" + randNum;
       localStorage.setItem("ijaz_tashkhees_id", id);
     }
     document.getElementById("deviceIdText").innerText = id;
