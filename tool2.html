@@ -778,7 +778,7 @@
     let devId = localStorage.getItem("ijz_device_id");
     if (!devId) {
       const randNum = Math.floor(100000 + Math.random() * 900000);
-      devId = "IJZ-" + randNum;
+      devId = "IQ-" + randNum;
       localStorage.setItem("ijz_device_id", devId);
     }
     document.getElementById("deviceIdDisplay").innerText = devId;
