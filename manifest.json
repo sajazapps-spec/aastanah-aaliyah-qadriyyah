@@ -1,8 +1,20 @@
 {
   "name": "آستانہ عالیہ قادریہ",
   "short_name": "آستانہ قادریہ",
-  "start_url": "index.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f4f7f5",
-  "theme_color": "#147a3d"
+  "theme_color": "#147a3d",
+  "icons": [
+    {
+      "src": "IMG_20220409_121401_800.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "IMG_20220409_121401_800.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
 }
