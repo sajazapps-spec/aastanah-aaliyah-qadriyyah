@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ابجد کیلکولیٹر<br><span style="color: red; font-weight: bold;">FREE</span></title>
+<title>ابجد کیلکولیٹر</title>
 <style>
   * {
     box-sizing: border-box;
@@ -164,7 +164,7 @@
     flex-direction: column;
     height: 100%;
     justify-content: space-between;
-    gap: 6px;
+    gap: 8px;
   }
   .result-container.active {
     display: flex;
@@ -183,12 +183,20 @@
     text-overflow: ellipsis;
     flex-shrink: 0;
   }
-  .cards-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr;
-    gap: 6px;
+  .cards-wrap {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  .cards-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 310px;
   }
   .stat-card {
     background: #ffffff;
@@ -198,9 +206,15 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 4px;
+    padding: 8px 6px;
     text-align: center;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    flex: 1;
+    min-height: 76px;
+  }
+  .stat-card.single-center {
+    flex: 0 0 auto;
+    width: 150px;
   }
   .stat-title {
     font-size: 14px;
@@ -211,7 +225,7 @@
     font-size: 21px;
     font-weight: 900;
     color: #b71c1c;
-    margin-top: 2px;
+    margin-top: 3px;
   }
   .result-actions {
     display: flex;
@@ -467,30 +481,20 @@
     <!-- Result Screen -->
     <div class="result-container" id="resultScreen">
       <div class="result-header-name" id="resNameDisplay"></div>
-      <div class="cards-grid">
-        <div class="stat-card">
-          <div class="stat-title">ابجدِ قمری اعداد</div>
-          <div class="stat-val" id="resTotal">0</div>
+      <div class="cards-wrap">
+        <div class="cards-row">
+          <div class="stat-card">
+            <div class="stat-title">ابجدِ قمری اعداد</div>
+            <div class="stat-val" id="resTotal">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">عنصر</div>
+            <div class="stat-val" id="resAnsar">-</div>
+          </div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card single-center">
           <div class="stat-title">مفرد عدد</div>
           <div class="stat-val" id="resMufrad">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">عنصر</div>
-          <div class="stat-val" id="resAnsar">-</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">برج</div>
-          <div class="stat-val" id="resBurj">-</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">ساعت</div>
-          <div class="stat-val" id="resSaat">-</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">دن</div>
-          <div class="stat-val" id="resDay">-</div>
         </div>
       </div>
       <div class="result-actions">
@@ -565,21 +569,6 @@
     'ہوا': ['ب', 'پ', 'و', 'ؤ', 'ی', 'ئ', 'ے', 'ۓ', 'ن', 'ں', 'ص', 'ت', 'ٹ', 'ض'],
     'پانی': ['ج', 'چ', 'ز', 'ژ', 'ک', 'گ', 'س', 'ق', 'ث', 'ظ'],
     'مٹی': ['د', 'ڈ', 'ح', 'ل', 'ع', 'ر', 'ڑ', 'خ', 'غ']
-  };
-
-  const burjSaatData = {
-    1:  { burj: 'حمل', saat: 'مریخ', day: 'منگل' },
-    2:  { burj: 'ثور', saat: 'زہرہ', day: 'جمعہ' },
-    3:  { burj: 'جوزا', saat: 'عطارد', day: 'بدھ' },
-    4:  { burj: 'سرطان', saat: 'قمر', day: 'پیر' },
-    5:  { burj: 'اسد', saat: 'شمس', day: 'اتوار' },
-    6:  { burj: 'سنبلہ', saat: 'عطارد', day: 'بدھ' },
-    7:  { burj: 'میزان', saat: 'زہرہ', day: 'جمعہ' },
-    8:  { burj: 'عقرب', saat: 'مریخ', day: 'منگل' },
-    9:  { burj: 'قوس', saat: 'مشتری', day: 'جمعرات' },
-    10: { burj: 'جدی', saat: 'زحل', day: 'ہفتہ' },
-    11: { burj: 'دلو', saat: 'زحل', day: 'ہفتہ' },
-    12: { burj: 'حوت', saat: 'مشتری', day: 'جمعرات' }
   };
 
   let currentResult = null;
@@ -659,9 +648,6 @@
 
     const mufrad = getMufrad(total);
     const ansar = getAnsar(rawName);
-    let burjNum = total % 12;
-    if (burjNum === 0) burjNum = 12;
-    const burjInfo = burjSaatData[burjNum];
 
     currentResult = {
       id: Date.now(),
@@ -669,19 +655,13 @@
       total: total,
       mufrad: mufrad,
       ansar: ansar,
-      burj: burjInfo.burj,
-      saat: burjInfo.saat,
-      day: burjInfo.day,
       date: new Date().toLocaleDateString('ur-PK')
     };
 
     document.getElementById('resNameDisplay').textContent = rawName;
     document.getElementById('resTotal').textContent = total;
-    document.getElementById('resMufrad').textContent = mufrad;
     document.getElementById('resAnsar').textContent = ansar;
-    document.getElementById('resBurj').textContent = burjInfo.burj;
-    document.getElementById('resSaat').textContent = burjInfo.saat;
-    document.getElementById('resDay').textContent = burjInfo.day;
+    document.getElementById('resMufrad').textContent = mufrad;
 
     document.getElementById('nameInput').blur();
     document.getElementById('inputScreen').style.display = 'none';
@@ -760,7 +740,6 @@
 
     filtered.forEach(item => {
       const isConfirm = (deleteConfirmId === item.id);
-      const dayText = item.day ? ` | دن: ${escapeHtml(item.day)}` : '';
       const div = document.createElement('div');
       div.className = 'record-item';
       div.innerHTML = `
@@ -769,8 +748,7 @@
           <span class="rec-date">${escapeHtml(item.date || '')}</span>
         </div>
         <div class="rec-details">
-          ابجدِ قمری: ${item.total} | مفرد: ${item.mufrad} | عنصر: ${escapeHtml(item.ansar)}<br>
-          برج: ${escapeHtml(item.burj)} | ساعت: ${escapeHtml(item.saat)}${dayText}
+          ابجدِ قمری: ${item.total} | عنصر: ${escapeHtml(item.ansar)} | مفرد: ${item.mufrad}
         </div>
         <button type="button" class="rec-del-btn ${isConfirm ? 'confirm' : ''}" onclick="handleDeleteClick(${item.id})">
           ${isConfirm ? 'تصدیق کریں؟ دوبارہ دبائیں' : 'حذف کریں'}
