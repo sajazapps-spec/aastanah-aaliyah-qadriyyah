@@ -1,0 +1,8 @@
+{
+  "name": "آستانہ عالیہ قادریہ",
+  "short_name": "آستانہ قادریہ",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#147a3d"
+}
