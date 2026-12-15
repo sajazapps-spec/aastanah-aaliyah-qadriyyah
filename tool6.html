@@ -3,76 +3,448 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#1b5e20">
-<meta name="description" content="ساعت کیلکولیٹر - FREE">
 <title>ساعت کیلکولیٹر<br><span style="color: red; font-weight: bold;">FREE</span></title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100dvh;max-height:100dvh;overflow:hidden;background:#f4f7f2;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;color:#111;position:fixed;inset:0}
-.app-container{display:flex;flex-direction:column;width:100%;height:100dvh;max-height:100dvh;max-width:500px;margin:0 auto;background:#f7faf5;overflow:hidden}
-.header{background:#ffffff;border-bottom:2px solid #1b5e20;text-align:center;padding:5px 8px 6px;flex-shrink:0}
-.bismillah{font-size:14px;font-weight:900;color:#1b5e20;line-height:1.25}
-.app-title{font-size:21px;font-weight:900;color:#b71c1c;line-height:1.25;margin-top:1px}
-.content-wrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 6px;gap:4px;overflow:hidden}
-.nav-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex-shrink:0}
-.tab-btn{background:#e8efe6;border:1.2px solid #9eb399;border-radius:7px;padding:5px 4px;font-size:13px;font-weight:900;color:#1b3b1e;cursor:pointer;text-align:center}
-.tab-btn.active{background:#1b5e20;color:#fff;border-color:#1b5e20}
-.settings-bar{background:#fff;border:1.2px solid #8d6e63;border-radius:7px;padding:3px 6px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;flex-shrink:0}
-.set-item{display:flex;flex-direction:column;align-items:center}
-.set-item label{font-size:9.5px;font-weight:900;color:#333;margin-bottom:1px}
-.set-item select,.set-item input{width:100%;padding:2.5px 2px;border:1px solid #aaa;border-radius:5px;font-size:12px;font-weight:900;text-align:center;background:#fafafa;color:#111}
-.timer-box{background:#fff;border:1.8px solid #b71c1c;border-radius:9px;padding:5px 9px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}
-.timer-right{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:right}
-.timer-status{font-size:14.5px;font-weight:900;color:#000;line-height:1.2}
-.timer-next{font-size:12.5px;font-weight:900;color:#1b5e20;background:#e8f5e9;padding:2px 7px;border-radius:5px;display:inline-block;width:fit-content;line-height:1.2}
-.timer-left{background:#ffebee;border:1.5px solid #b71c1c;border-radius:8px;padding:3px 9px;text-align:center;flex-shrink:0}
-.timer-clock{font-size:20px;font-weight:900;color:#b71c1c;direction:ltr;letter-spacing:0.5px;line-height:1.15}
-.timer-sub{font-size:9.5px;font-weight:900;color:#b71c1c;margin-top:1px}
-.main-area{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;gap:4px}
-.dn-toggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex-shrink:0}
-.dn-btn{background:#fff;border:1.5px solid #8d6e63;border-radius:6px;padding:4px;font-size:12px;font-weight:900;color:#222;cursor:pointer}
-.dn-btn.active{background:#263238;color:#fff;border-color:#263238}
-.cards-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:3.5px;overflow:hidden}
-.s-card{background:#fff;border:1.4px solid #bcaaa4;border-radius:8px;padding:3px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;min-height:0}
-.s-card.running{background:#fff9c4;border:2.2px solid #f57f17;box-shadow:0 0 4px rgba(245,127,23,0.45)}
-.sc-top{width:100%;position:relative;display:flex;justify-content:center;align-items:center;min-height:18px}
-.sc-num{position:absolute;right:0;top:0;background:#263238;color:#fff;border-radius:4px;padding:1px 4px;font-size:10.5px;font-weight:900}
-.sc-name{color:#000;font-size:15px;font-weight:900;line-height:1.1}
-.sc-times{display:flex;flex-direction:column;align-items:center;justify-content:center;direction:ltr;line-height:1.15}
-.t-start{font-size:12.5px;font-weight:900;color:#1b5e20}
-.t-end{font-size:12.5px;font-weight:900;color:#b71c1c}
-.sc-bot{width:100%;display:flex;justify-content:center;align-items:center;gap:3px}
-.badge{font-size:9.5px;font-weight:900;padding:1.5px 5px;border-radius:4px}
-.b-saad{background:#1b5e20;color:#fff}
-.b-nahs{background:#b71c1c;color:#fff}
-.b-mumtazij{background:#111;color:#fff}
-.b-live{background:#ef6c00;color:#fff;animation:blink 1s infinite}
-@keyframes blink{50%{opacity:0.75}}
-.planet-bar{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;flex-shrink:0}
-.p-btn{background:#fff;border:1.2px solid #8d6e63;border-radius:5px;padding:5px 1px;font-size:11.5px;font-weight:900;color:#111;cursor:pointer;text-align:center}
-.p-btn.active{background:#1565c0;color:#fff;border-color:#1565c0}
-.khas-list{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:stretch;gap:4px;overflow:hidden;padding:1px 0}
-.k-card{flex:1;min-height:0;background:#fff;border:2.2px solid #1565c0;border-radius:9px;padding:4px 10px;display:flex;justify-content:space-between;align-items:center}
-.k-card.running{background:#fff9c4}
-.k-green{border-color:#1b5e20}.k-green .k-badge-num{background:#1b5e20}
-.k-blue{border-color:#1565c0}.k-blue .k-badge-num{background:#1565c0}
-.k-black{border-color:#111}.k-black .k-badge-num{background:#111}
-.k-red{border-color:#b71c1c}.k-red .k-badge-num{background:#b71c1c}
-.k-right{display:flex;align-items:center;gap:10px}
-.k-badge-num{width:40px;height:40px;border-radius:8px;color:#fff;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.k-title{font-size:16.5px;font-weight:900;color:#000;line-height:1.15}
-.k-sub{font-size:12px;font-weight:900;color:#333;margin-top:2px}
-.k-time{background:#fafafa;border:1.4px solid #bbb;border-radius:7px;padding:4px 10px;direction:ltr;text-align:center;line-height:1.2}
-.kt-start{font-size:15px;font-weight:900;color:#1b5e20;display:block}
-.kt-end{font-size:15px;font-weight:900;color:#b71c1c;display:block}
-.footer{background:#eff5ec;border-top:2px solid #1b5e20;padding:5px 6px;display:grid;grid-template-columns:64px 1fr 64px;gap:5px;align-items:stretch;height:78px;min-height:78px;max-height:78px;flex-shrink:0}
-.f-side-box{background:#fffdf5;border:1.5px solid #d4af37;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px 3px;font-size:11px;font-weight:900;color:#222;line-height:1.22}
-.f-mid-box{background:#ffffff;border:1.8px solid #1b5e20;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px 4px;line-height:1.18}
-.author-name{font-size:13.5px;font-weight:900;color:#000}
-.author-num{font-size:13px;font-weight:900;color:#b71c1c;direction:ltr}
-.author-email{font-size:11px;font-weight:900;color:#111;direction:ltr}
-.wa-note{font-size:10.5px;font-weight:900;color:#1b5e20}
-.hidden{display:none!important}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    font-family: system-ui, -apple-system, Tahoma, Arial, sans-serif;
+    color: #111111;
+  }
+  .app-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 78px;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 4px 6px 2px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .header {
+    text-align: center;
+    padding: 1px 4px 3px 4px;
+    border-bottom: 2px solid #1b5e20;
+    flex-shrink: 0;
+  }
+  .bismillah {
+    font-size: 13px;
+    font-weight: 900;
+    color: #2e7d32;
+    line-height: 1.2;
+  }
+  .app-title {
+    font-size: 19px;
+    font-weight: 900;
+    color: #c62828;
+    line-height: 1.2;
+  }
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    background: #f1f8e9;
+    border: 1.5px solid #1b5e20;
+    border-radius: 7px;
+    padding: 5px 4px;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #1b5e20;
+    cursor: pointer;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background: #1b5e20;
+    color: #ffffff;
+    border-color: #1b5e20;
+  }
+  .settings-bar {
+    background: #ffffff;
+    border: 1.5px solid #1b5e20;
+    border-radius: 7px;
+    padding: 3px 5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .set-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .set-item label {
+    font-size: 9.5px;
+    font-weight: 900;
+    color: #1b5e20;
+    margin-bottom: 1px;
+  }
+  .set-item select,
+  .set-item input {
+    width: 100%;
+    height: 25px;
+    padding: 1px 2px;
+    border: 1px solid #888888;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 900;
+    text-align: center;
+    background: #fafafa;
+    color: #111111;
+  }
+  .timer-box {
+    background: #ffffff;
+    border: 1.8px solid #c62828;
+    border-radius: 8px;
+    padding: 4px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .timer-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    text-align: right;
+  }
+  .timer-status {
+    font-size: 14px;
+    font-weight: 900;
+    color: #000000;
+    line-height: 1.15;
+  }
+  .timer-next {
+    font-size: 12px;
+    font-weight: 900;
+    color: #1b5e20;
+    background: #e8f5e9;
+    padding: 1px 6px;
+    border-radius: 4px;
+    display: inline-block;
+    width: fit-content;
+    line-height: 1.2;
+  }
+  .timer-left {
+    background: #ffebee;
+    border: 1.5px solid #c62828;
+    border-radius: 7px;
+    padding: 3px 8px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .timer-clock {
+    font-size: 18px;
+    font-weight: 900;
+    color: #c62828;
+    direction: ltr;
+    letter-spacing: 0.4px;
+    line-height: 1.1;
+  }
+  .timer-sub {
+    font-size: 9.5px;
+    font-weight: 900;
+    color: #b71c1c;
+    margin-top: 1px;
+  }
+  .main-area {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    gap: 3px;
+  }
+  .dn-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .dn-btn {
+    background: #ffffff;
+    border: 1.5px solid #263238;
+    border-radius: 6px;
+    padding: 3px;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #222222;
+    cursor: pointer;
+  }
+  .dn-btn.active {
+    background: #263238;
+    color: #ffffff;
+    border-color: #263238;
+  }
+  .cards-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 3px;
+    overflow: hidden;
+  }
+  .s-card {
+    background: #ffffff;
+    border: 1.5px solid #bcaaa4;
+    border-radius: 7px;
+    padding: 2px 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .s-card.running {
+    background: #fff9c4;
+    border: 2px solid #f57f17;
+  }
+  .sc-top {
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 16px;
+  }
+  .sc-num {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: #263238;
+    color: #ffffff;
+    border-radius: 4px;
+    padding: 0 4px;
+    font-size: 10px;
+    font-weight: 900;
+    line-height: 1.3;
+  }
+  .sc-name {
+    color: #000000;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .sc-times {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    direction: ltr;
+    line-height: 1.12;
+  }
+  .t-start {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #1b5e20;
+  }
+  .t-end {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #c62828;
+  }
+  .sc-bot {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+  }
+  .badge {
+    font-size: 9px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 3px;
+    line-height: 1.2;
+  }
+  .b-saad { background: #1b5e20; color: #ffffff; }
+  .b-nahs { background: #c62828; color: #ffffff; }
+  .b-mumtazij { background: #111111; color: #ffffff; }
+  .b-live { background: #ef6c00; color: #ffffff; }
+  .planet-bar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .p-btn {
+    background: #ffffff;
+    border: 1.2px solid #1b5e20;
+    border-radius: 5px;
+    padding: 5px 1px;
+    font-size: 11px;
+    font-weight: 900;
+    color: #111111;
+    cursor: pointer;
+    text-align: center;
+  }
+  .p-btn.active {
+    background: #1565c0;
+    color: #ffffff;
+    border-color: #1565c0;
+  }
+  .khas-list {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    gap: 4px;
+    overflow: hidden;
+  }
+  .k-card {
+    flex: 1;
+    background: #ffffff;
+    border: 2px solid #1565c0;
+    border-radius: 8px;
+    padding: 4px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+  }
+  .k-card.running { background: #fff9c4; }
+  .k-green { border-color: #1b5e20; }
+  .k-green .k-badge-num { background: #1b5e20; }
+  .k-blue { border-color: #1565c0; }
+  .k-blue .k-badge-num { background: #1565c0; }
+  .k-black { border-color: #111111; }
+  .k-black .k-badge-num { background: #111111; }
+  .k-red { border-color: #c62828; }
+  .k-red .k-badge-num { background: #c62828; }
+  .k-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .k-badge-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .k-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #000000;
+    line-height: 1.15;
+  }
+  .k-sub {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #333333;
+    margin-top: 2px;
+  }
+  .k-time {
+    background: #fafafa;
+    border: 1.5px solid #bbbbbb;
+    border-radius: 7px;
+    padding: 3px 10px;
+    direction: ltr;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .kt-start {
+    font-size: 14px;
+    font-weight: 900;
+    color: #1b5e20;
+    display: block;
+  }
+  .kt-end {
+    font-size: 14px;
+    font-weight: 900;
+    color: #c62828;
+    display: block;
+  }
+  .hidden { display: none !important; }
+  .footer-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 76px;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 3px 6px 4px 6px;
+    background: #ffffff;
+    display: grid;
+    grid-template-columns: 70px 1fr 70px;
+    gap: 5px;
+    align-items: stretch;
+    z-index: 9999;
+  }
+  .f-box {
+    border: 2px solid #1b5e20;
+    border-radius: 10px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2px 4px;
+  }
+  .f-side {
+    background: #fffde7;
+    border-color: #c0ca33;
+    font-size: 12px;
+    font-weight: 900;
+    color: #1b5e20;
+    line-height: 1.25;
+  }
+  .f-center {
+    line-height: 1.22;
+  }
+  .f-name {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #1b5e20;
+  }
+  .f-phone {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #c62828;
+    direction: ltr;
+  }
+  .f-email {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #111111;
+    direction: ltr;
+  }
+  .f-note {
+    font-size: 10px;
+    font-weight: 900;
+    color: #1b5e20;
+  }
 </style>
 </head>
 <body>
@@ -81,80 +453,74 @@ html,body{width:100%;height:100dvh;max-height:100dvh;overflow:hidden;background:
     <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
     <div class="app-title">ساعت کیلکولیٹر</div>
   </div>
-  <div class="content-wrap">
-    <div class="nav-tabs">
-      <button class="tab-btn active" onclick="switchMainTab('all', this)">ساعاتِ کواکب (24)</button>
-      <button class="tab-btn" onclick="switchMainTab('khas', this)">خاص ساعاتِ کوکب</button>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchMainTab('all', this)">ساعاتِ کواکب (24)</button>
+    <button class="tab-btn" onclick="switchMainTab('khas', this)">خاص ساعاتِ کوکب</button>
+  </div>
+  <div class="settings-bar">
+    <div class="set-item">
+      <label>دن منتخب کریں</label>
+      <select id="selDay" onchange="recalc()">
+        <option value="0">اتوار</option>
+        <option value="1">پیر</option>
+        <option value="2">منگل</option>
+        <option value="3">بدھ</option>
+        <option value="4">جمعرات</option>
+        <option value="5">جمعہ</option>
+        <option value="6">ہفتہ</option>
+      </select>
     </div>
-    <div class="settings-bar">
-      <div class="set-item">
-        <label>دن منتخب کریں</label>
-        <select id="selDay" onchange="recalc()">
-          <option value="0">اتوار</option>
-          <option value="1">پیر</option>
-          <option value="2">منگل</option>
-          <option value="3">بدھ</option>
-          <option value="4">جمعرات</option>
-          <option value="5">جمعہ</option>
-          <option value="6">ہفتہ</option>
-        </select>
-      </div>
-      <div class="set-item">
-        <label>طلوعِ آفتاب</label>
-        <input type="time" id="inpSunrise" value="06:55" onchange="saveTimesAndRecalc()">
-      </div>
-      <div class="set-item">
-        <label>غروبِ آفتاب</label>
-        <input type="time" id="inpSunset" value="17:43" onchange="saveTimesAndRecalc()">
-      </div>
+    <div class="set-item">
+      <label>طلوعِ آفتاب</label>
+      <input type="time" id="inpSunrise" value="06:55" onchange="saveTimesAndRecalc()">
     </div>
-    <div class="timer-box">
-      <div class="timer-right">
-        <div class="timer-status" id="timerStatus">موجودہ ساعت: ---</div>
-        <div class="timer-next" id="timerNext">اگلی ساعت: ---</div>
-      </div>
-      <div class="timer-left">
-        <div class="timer-clock" id="timerClock">00 : 00 : 00</div>
-        <div class="timer-sub" id="timerSub">باقی وقت</div>
-      </div>
-    </div>
-    <div class="main-area" id="view-all">
-      <div class="dn-toggle">
-        <button class="dn-btn" id="btnDay" onclick="setPeriod('day')">دن کی 12 ساعات</button>
-        <button class="dn-btn" id="btnNight" onclick="setPeriod('night')">رات کی 12 ساعات</button>
-      </div>
-      <div class="cards-grid" id="cardsGrid"></div>
-    </div>
-    <div class="main-area hidden" id="view-khas">
-      <div class="planet-bar" id="planetBar"></div>
-      <div class="khas-list" id="khasList"></div>
+    <div class="set-item">
+      <label>غروبِ آفتاب</label>
+      <input type="time" id="inpSunset" value="17:43" onchange="saveTimesAndRecalc()">
     </div>
   </div>
-  <div class="footer">
-    <div class="f-side-box"><span>پیشکش</span><span>و</span><span>ترتیب</span></div>
-    <div class="f-mid-box">
-      <div class="author-name">سید اعجاز قادری</div>
-      <div class="author-num">923453232879</div>
-      <div class="author-email">S.Ajaz.apps@gmail.com</div>
-      <div class="wa-note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
+  <div class="timer-box">
+    <div class="timer-right">
+      <div class="timer-status" id="timerStatus">موجودہ ساعت: ---</div>
+      <div class="timer-next" id="timerNext">اگلی ساعت: ---</div>
     </div>
-    <div class="f-side-box" id="footerDateBox"><span>دسمبر</span><span>2026</span></div>
+    <div class="timer-left">
+      <div class="timer-clock" id="timerClock">00 : 00 : 00</div>
+      <div class="timer-sub" id="timerSub">باقی وقت</div>
+    </div>
+  </div>
+  <div class="main-area" id="view-all">
+    <div class="dn-toggle">
+      <button class="dn-btn" id="btnDay" onclick="setPeriod('day')">دن کی 12 ساعات</button>
+      <button class="dn-btn" id="btnNight" onclick="setPeriod('night')">رات کی 12 ساعات</button>
+    </div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </div>
+  <div class="main-area hidden" id="view-khas">
+    <div class="planet-bar" id="planetBar"></div>
+    <div class="khas-list" id="khasList"></div>
   </div>
 </div>
+
+<div class="footer-fixed">
+  <div class="f-box f-side">
+    <span>پیشکش</span>
+    <span>و</span>
+    <span>ترتیب</span>
+  </div>
+  <div class="f-box f-center">
+    <div class="f-name">سید اعجاز قادری</div>
+    <div class="f-phone">923453232879</div>
+    <div class="f-email">S.Ajaz.apps@gmail.com</div>
+    <div class="f-note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
+  </div>
+  <div class="f-box f-side">
+    <span id="fMonth">دسمبر</span>
+    <span id="fYear">2026</span>
+  </div>
+</div>
+
 <script>
-const URDU_MONTHS = [
-  'جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون',
-  'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'
-];
-
-function updateFooterDate() {
-  const now = new Date();
-  const box = document.getElementById('footerDateBox');
-  if (box) {
-    box.innerHTML = `<span>${URDU_MONTHS[now.getMonth()]}</span><span>${now.getFullYear()}</span>`;
-  }
-}
-
 const PLANETS = Array.of(
   { name: 'زحل', nature: 'نحس اکبر', cls: 'b-nahs' },
   { name: 'مشتری', nature: 'سعد اکبر', cls: 'b-saad' },
@@ -166,12 +532,22 @@ const PLANETS = Array.of(
 );
 
 const DAY_START = Array.of(3, 6, 2, 5, 1, 4, 0);
+const URDU_MONTHS = Array.of(
+  'جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون',
+  'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'
+);
 
 let allSaat = Array.of();
 let activeMainTab = 'all';
 let activePeriod = 'day';
 let selectedPlanet = 'شمس';
 let userManuallyToggled = false;
+
+function updateFooterMonthYear() {
+  const now = new Date();
+  document.getElementById('fMonth').textContent = URDU_MONTHS.at(now.getMonth());
+  document.getElementById('fYear').textContent = String(now.getFullYear());
+}
 
 function getAstroDay() {
   const now = new Date();
@@ -421,7 +797,22 @@ function recalc() {
   updateTimer();
 }
 
-updateFooterDate();
+function setupBackNavigation() {
+  try {
+    history.pushState({ page: 'saat_calculator' }, '', location.href);
+    window.addEventListener('popstate', function () {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    });
+  } catch (e) {}
+}
+
+updateFooterMonthYear();
+setupBackNavigation();
+
 const savedSr = localStorage.getItem('ijaz_nujoom_sr');
 const savedSs = localStorage.getItem('ijaz_nujoom_ss');
 if (savedSr) document.getElementById('inpSunrise').value = savedSr;
@@ -432,7 +823,7 @@ document.getElementById('selDay').value = String(lastAstroDay);
 recalc();
 
 setInterval(() => {
-  updateFooterDate();
+  updateFooterMonthYear();
   const currentAstroDay = getAstroDay();
   if (currentAstroDay !== lastAstroDay) {
     lastAstroDay = currentAstroDay;
