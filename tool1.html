@@ -24,59 +24,77 @@
   }
   .header {
     background: #ffffff;
-    padding: 8px 10px 6px 10px;
+    padding: 6px 10px 4px 10px;
     text-align: center;
     border-bottom: 2px solid #0d5c3e;
     flex-shrink: 0;
   }
   .bismillah {
-    font-size: 1.05rem;
+    font-size: 1rem;
     color: #0d5c3e;
     font-weight: bold;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
   }
   .title {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     font-weight: bold;
     color: #a31616;
   }
   .id-bar {
     background: #f4faf7;
-    padding: 5px 10px;
+    padding: 4px 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     border-bottom: 1px solid #cce3d8;
     flex-shrink: 0;
+    gap: 4px;
   }
-  .id-box {
+  .id-box, .bal-box {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
   }
   .copy-btn {
     background: #0d5c3e;
     color: #ffffff;
     border: none;
-    padding: 2px 7px;
+    padding: 2px 6px;
     border-radius: 4px;
     font-weight: bold;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     cursor: pointer;
+  }
+  .refresh-btn {
+    background: #0d47a1;
+    color: #ffffff;
+    border: none;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.75rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .refresh-btn:active {
+    transform: scale(0.95);
+    opacity: 0.85;
   }
   .tabs-bar {
     display: flex;
     gap: 8px;
-    padding: 8px 12px 2px 12px;
+    padding: 6px 12px 2px 12px;
     flex-shrink: 0;
   }
   .tab-btn {
     flex: 1;
-    padding: 7px;
+    padding: 6px;
     border-radius: 8px;
     border: 2px solid #0d5c3e;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: bold;
     cursor: pointer;
     background: #ffffff;
@@ -88,28 +106,30 @@
   }
   .main-container {
     flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 8px 12px;
+    padding: 6px 12px;
     overflow: hidden;
   }
   .card {
     background: #ffffff;
     color: #1a1a1a;
     border-radius: 12px;
-    padding: 12px;
+    padding: 10px;
     border: 2px solid #0d5c3e;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
     max-height: 100%;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow-y: auto;
   }
   .inputs-row {
     display: flex;
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
+    flex-shrink: 0;
   }
   .input-group {
     flex: 1;
@@ -117,18 +137,18 @@
     flex-direction: column;
   }
   .input-group label {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: bold;
     color: #0d5c3e;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
     text-align: center;
   }
   .input-group input {
     width: 100%;
-    padding: 8px 6px;
+    padding: 7px 6px;
     border: 2px solid #0d5c3e;
     border-radius: 8px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: bold;
     text-align: center;
     outline: none;
@@ -141,14 +161,15 @@
   .erase-row {
     display: flex;
     gap: 8px;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
   }
   .erase-btn {
     flex: 1;
-    padding: 7px 6px;
+    padding: 6px;
     border: none;
     border-radius: 8px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: bold;
     color: #ffffff;
     cursor: pointer;
@@ -168,14 +189,15 @@
   }
   .action-btn {
     width: 100%;
-    padding: 10px;
+    padding: 9px;
     background: #0d5c3e;
     color: #ffffff;
     border: none;
     border-radius: 8px;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: bold;
     cursor: pointer;
+    flex-shrink: 0;
   }
   .action-btn.waiting {
     background: #b71c1c;
@@ -187,57 +209,60 @@
   .fee-note {
     text-align: center;
     color: #b71c1c;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: bold;
-    margin-top: 5px;
+    margin-top: 4px;
+    flex-shrink: 0;
   }
   .result-box {
     display: none;
     background: #f4faf7;
     border: 1.5px dashed #0d5c3e;
     border-radius: 10px;
-    padding: 10px;
+    padding: 8px;
     text-align: center;
-    margin-top: 10px;
+    margin-top: 8px;
+    flex-shrink: 0;
   }
   .result-names {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #0d5c3e;
     font-weight: bold;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     border-bottom: 1px solid #cce3d8;
-    padding-bottom: 3px;
+    padding-bottom: 2px;
   }
   .result-text {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: bold;
     color: #a31616;
-    line-height: 1.55;
+    line-height: 1.5;
   }
   .roohani-line {
     display: block;
-    margin-top: 3px;
-    font-size: 0.95rem;
+    margin-top: 2px;
+    font-size: 0.92rem;
     color: #0d5c3e;
   }
   .info-msg {
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     font-weight: bold;
     color: #b71c1c;
     text-align: center;
-    margin-top: 8px;
+    margin-top: 6px;
     display: none;
+    flex-shrink: 0;
   }
   .record-summary {
     display: flex;
     justify-content: space-between;
     background: #f4faf7;
-    padding: 7px 10px;
+    padding: 6px 10px;
     border-radius: 8px;
     border: 1px solid #cce3d8;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     flex-shrink: 0;
   }
   .record-list {
@@ -245,46 +270,48 @@
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
     padding-left: 2px;
   }
   .record-item {
     background: #f9fbfa;
     border: 1px solid #cce3d8;
     border-radius: 8px;
-    padding: 8px 10px;
+    padding: 7px 9px;
     text-align: right;
   }
   .record-item-top {
     display: flex;
     justify-content: space-between;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: bold;
     color: #0d5c3e;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
   .record-item-hukm {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: bold;
     color: #a31616;
-    line-height: 1.45;
+    line-height: 1.4;
   }
   .empty-record {
     text-align: center;
     color: #666666;
-    font-size: 0.9rem;
-    padding: 20px 0;
+    font-size: 0.88rem;
+    padding: 15px 0;
   }
   .footer {
     background: #ffffff;
-    padding: 6px 8px;
+    padding: 5px 8px;
     border-top: 2px solid #0d5c3e;
     user-select: none;
     flex-shrink: 0;
-    min-height: 76px;
+    min-height: 70px;
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
+    z-index: 10;
   }
   .footer-grid {
     width: 100%;
@@ -292,59 +319,58 @@
     align-items: stretch;
     justify-content: space-between;
     gap: 6px;
-    padding-bottom: 12px;
   }
   .footer-side {
     background: #fdf6e2;
     border: 1.5px solid #d4af37;
     border-radius: 8px;
-    padding: 4px 8px;
+    padding: 3px 6px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: bold;
     color: #4a3b0c;
-    min-width: 66px;
+    min-width: 60px;
     text-align: center;
-    line-height: 1.25;
+    line-height: 1.2;
   }
   .footer-center {
     flex: 1;
     background: #ffffff;
     border: 1.5px solid #0d5c3e;
     border-radius: 8px;
-    padding: 4px 6px;
+    padding: 3px 5px;
     text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    line-height: 1.3;
+    line-height: 1.25;
   }
   .fc-name {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: bold;
     color: #0d5c3e;
   }
   .fc-num {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: bold;
     color: #b71c1c;
   }
   .fc-email {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: bold;
     color: #1a1a1a;
   }
   .fc-note {
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     font-weight: bold;
     color: #d50000;
   }
   .secret-shumar {
     display: none;
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     font-weight: bold;
     color: #a31616;
     text-align: center;
@@ -365,9 +391,10 @@
       <strong id="deviceIdText" dir="ltr">...</strong>
       <button class="copy-btn" onclick="copyId()">کاپی</button>
     </div>
-    <div>
+    <div class="bal-box">
       <span>بیلنس: </span>
       <strong id="balanceText" style="color:#a31616;">0 روپے</strong>
+      <button id="refreshBalBtn" class="refresh-btn" onclick="manualRefreshBalance()">ریفریش ↻</button>
     </div>
   </div>
 
@@ -441,6 +468,7 @@
   let pressTimer = null;
   let showingSecret = false;
   let activeInputId = "sahilName";
+  let isRefreshing = false;
 
   function eraseOneChar() {
     const inp = document.getElementById(activeInputId) || document.getElementById("sahilName");
@@ -465,6 +493,10 @@
       const randNum = Math.floor(100000 + Math.random() * 900000);
       id = "RT-" + randNum;
       localStorage.setItem("ijaz_tashkhees_id", id);
+    } else if (id.startsWith("IJZ-")) {
+      id = id.replace("IJZ-", "RT-");
+      localStorage.setItem("ijaz_tashkhees_id", id);
+      localStorage.removeItem("ijaz_tashkhees_reg_done");
     }
     document.getElementById("deviceIdText").innerText = id;
     return id;
@@ -510,6 +542,43 @@
         localStorage.setItem("ijaz_tashkhees_reg_done", "yes");
       }
     } catch (e) {}
+  }
+
+  async function manualRefreshBalance() {
+    if (isRefreshing) return;
+    const btn = document.getElementById("refreshBalBtn");
+    const lastRefresh = Number(localStorage.getItem("ijaz_tashkhees_last_refresh") || 0);
+    const twentyFourHours = 24 * 60 * 60 * 1000;
+
+    btn.innerText = "جاری ہے...";
+    isRefreshing = true;
+
+    if (Date.now() - lastRefresh < twentyFourHours) {
+      await new Promise(resolve => setTimeout(resolve, 600));
+      btn.innerText = "ریفریش ↻";
+      isRefreshing = false;
+      return;
+    }
+
+    const deviceId = getOrCreateDeviceId();
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({ deviceId: deviceId, action: "status" })
+      });
+      const data = await res.json();
+      if (data && typeof data.balance !== "undefined") {
+        saveLocalBalance(data.balance);
+        localStorage.setItem("ijaz_tashkhees_last_refresh", String(Date.now()));
+        localStorage.setItem("ijaz_tashkhees_reg_done", "yes");
+        if (Number(data.balance) >= 99) {
+          localStorage.removeItem("ijaz_zero_fail_ts");
+        }
+      }
+    } catch (e) {}
+
+    btn.innerText = "ریفریش ↻";
+    isRefreshing = false;
   }
 
   function switchTab(tab) {
@@ -649,7 +718,7 @@
 
     if (!cached) {
       const lastZeroFail = Number(localStorage.getItem("ijaz_zero_fail_ts") || 0);
-      if (Date.now() - lastZeroFail < 5 * 60 * 1000) {
+      if (Date.now() - lastZeroFail < 10 * 60 * 1000) {
         infoMsg.innerText = "آپ کا بیلنس ناکافی ہے۔ تشخیص کے لیے کم از کم 99 روپے درکار ہیں۔";
         infoMsg.style.display = "block";
         return;
