@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>قمری کیلنڈر<br><span style="color: red; font-weight: bold;">FREE</span></title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    font-family: system-ui, -apple-system, Tahoma, Arial, sans-serif;
+    color: #111111;
+  }
+  .app-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 78px;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 4px 6px 2px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .header {
+    text-align: center;
+    padding: 1px 4px 3px 4px;
+    border-bottom: 2px solid #1b5e20;
+    flex-shrink: 0;
+  }
+  .bismillah {
+    font-size: 13px;
+    font-weight: 900;
+    color: #2e7d32;
+    line-height: 1.2;
+  }
+  .app-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #c62828;
+    line-height: 1.2;
+  }
+  .notice-bar {
+    background: #fff8e1;
+    border: 1.5px solid #ffb300;
+    border-radius: 6px;
+    padding: 3px 6px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #b71c1c;
+    flex-shrink: 0;
+    line-height: 1.25;
+  }
+  .controls-box {
+    background: #ffffff;
+    border: 1.8px solid #1b5e20;
+    border-radius: 8px;
+    padding: 4px 5px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.9fr 0.95fr;
+    gap: 4px;
+    flex-shrink: 0;
+    align-items: center;
+  }
+  .ctrl-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .ctrl-item label {
+    font-size: 9.5px;
+    font-weight: 900;
+    color: #1b5e20;
+    margin-bottom: 1px;
+    white-space: nowrap;
+  }
+  .ctrl-item select,
+  .ctrl-item input {
+    width: 100%;
+    height: 28px;
+    padding: 1px 2px;
+    border: 1.5px solid #1b5e20;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 900;
+    text-align: center;
+    background: #f9fbe7;
+    color: #111111;
+    outline: none;
+  }
+  .ctrl-item input[type="date"] {
+    direction: ltr;
+    font-size: 11px;
+  }
+  .calendar-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    gap: 3px;
+    overflow: hidden;
+  }
+  .day-cell {
+    background: #ffffff;
+    border: 1.5px solid #c8e6c9;
+    border-radius: 6px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    overflow: hidden;
+  }
+  .day-cell.today-active {
+    background: #ffca28;
+    border: 2px solid #b71c1c;
+  }
+  .h-badge {
+    background: #1b5e20;
+    color: #ffffff;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 2px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .g-date {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #111111;
+    direction: ltr;
+    white-space: nowrap;
+  }
+  .w-day {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #222222;
+    white-space: nowrap;
+  }
+  .footer-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 76px;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 3px 6px 4px 6px;
+    background: #ffffff;
+    display: grid;
+    grid-template-columns: 70px 1fr 70px;
+    gap: 5px;
+    align-items: stretch;
+    z-index: 9999;
+  }
+  .f-box {
+    border: 2px solid #1b5e20;
+    border-radius: 10px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2px 4px;
+  }
+  .f-side {
+    background: #fffde7;
+    border-color: #c0ca33;
+    font-size: 12px;
+    font-weight: 900;
+    color: #1b5e20;
+    line-height: 1.25;
+  }
+  .f-center {
+    line-height: 1.22;
+  }
+  .f-name {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #1b5e20;
+  }
+  .f-phone {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #c62828;
+    direction: ltr;
+  }
+  .f-email {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #111111;
+    direction: ltr;
+  }
+  .f-note {
+    font-size: 10px;
+    font-weight: 900;
+    color: #1b5e20;
+  }
+</style>
+</head>
+<body>
+<div class="app-container">
+  <div class="header">
+    <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+    <div class="app-title">قمری کیلنڈر</div>
+  </div>
+
+  <div class="notice-bar">شام 6:00 بجے اسلامی تاریخ خودکار طریقے سے تبدیل ہو جاتی ہے</div>
+
+  <div class="controls-box">
+    <div class="ctrl-item">
+      <label>یکم چاند کی تاریخ</label>
+      <input type="date" id="inpStartDate" onchange="saveAndRender()">
+    </div>
+    <div class="ctrl-item">
+      <label>ہجری سال</label>
+      <select id="selHijriYear" onchange="saveAndRender()"></select>
+    </div>
+    <div class="ctrl-item">
+      <label>قمری مہینہ</label>
+      <select id="selHijriMonth" onchange="saveAndRender()"></select>
+    </div>
+  </div>
+
+  <div class="calendar-grid" id="calendarGrid"></div>
+</div>
+
+<div class="footer-fixed">
+  <div class="f-box f-side">
+    <span>پیشکش</span>
+    <span>و</span>
+    <span>ترتیب</span>
+  </div>
+  <div class="f-box f-center">
+    <div class="f-name">سید اعجاز قادری</div>
+    <div class="f-phone">923453232879</div>
+    <div class="f-email">S.Ajaz.apps@gmail.com</div>
+    <div class="f-note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
+  </div>
+  <div class="f-box f-side">
+    <span id="fMonth">دسمبر</span>
+    <span id="fYear">2026</span>
+  </div>
+</div>
+
+<script>
+const HIJRI_MONTHS = Array.of(
+  'محرم الحرام',
+  'صفر المظفر',
+  'ربیع الاول',
+  'ربیع الثانی',
+  'جمادی الاولیٰ',
+  'جمادی الثانیہ',
+  'رجب المرجب',
+  'شعبان المعظم',
+  'رمضان المبارک',
+  'شوال المکرم',
+  'ذوالقعدہ',
+  'ذوالحجہ'
+);
+
+const URDU_WEEKDAYS = Array.of(
+  'اتوار',
+  'پیر',
+  'منگل',
+  'بدھ',
+  'جمعرات',
+  'جمعہ',
+  'ہفتہ'
+);
+
+const URDU_GREG_MONTHS = Array.of(
+  'جنوری',
+  'فروری',
+  'مارچ',
+  'اپریل',
+  'مئی',
+  'جون',
+  'جولائی',
+  'اگست',
+  'ستمبر',
+  'اکتوبر',
+  'نومبر',
+  'دسمبر'
+);
+
+const STORAGE_KEY_DATE = 'qamari_cal_start_date_v1';
+const STORAGE_KEY_YEAR = 'qamari_cal_hijri_year_v1';
+const STORAGE_KEY_MONTH = 'qamari_cal_hijri_month_v1';
+
+function initDropdowns() {
+  const yearSel = document.getElementById('selHijriYear');
+  yearSel.innerHTML = '';
+  for (let y = 1445; y <= 1465; y++) {
+    const opt = document.createElement('option');
+    opt.value = String(y);
+    opt.textContent = y + ' ہجری';
+    yearSel.appendChild(opt);
+  }
+
+  const monthSel = document.getElementById('selHijriMonth');
+  monthSel.innerHTML = '';
+  HIJRI_MONTHS.forEach((m, idx) => {
+    const opt = document.createElement('option');
+    opt.value = String(idx);
+    opt.textContent = m;
+    monthSel.appendChild(opt);
+  });
+}
+
+function toInputDateStr(d) {
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function parseLocalDate(str) {
+  const parts = str.split('-').map(Number);
+  return new Date(parts.at(0), parts.at(1) - 1, parts.at(2), 0, 0, 0, 0);
+}
+
+function getEffectiveIslamicGregDate() {
+  const now = new Date();
+  const base = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+  if (now.getHours() >= 18) {
+    base.setDate(base.getDate() + 1);
+  }
+  return base;
+}
+
+function updateFooterDate() {
+  const now = new Date();
+  document.getElementById('fMonth').textContent = URDU_GREG_MONTHS.at(now.getMonth());
+  document.getElementById('fYear').textContent = String(now.getFullYear());
+}
+
+function renderCalendar() {
+  const startStr = document.getElementById('inpStartDate').value;
+  if (!startStr) return;
+
+  const startDate = parseLocalDate(startStr);
+  const effectiveToday = getEffectiveIslamicGregDate();
+  const grid = document.getElementById('calendarGrid');
+  grid.innerHTML = '';
+
+  for (let i = 0; i < 30; i++) {
+    const cellDate = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i, 0, 0, 0, 0);
+    const isToday = cellDate.getTime() === effectiveToday.getTime();
+
+    const cell = document.createElement('div');
+    cell.className = 'day-cell' + (isToday ? ' today-active' : '');
+
+    const hNum = i + 1;
+    const gStr = `${cellDate.getDate()}/${cellDate.getMonth() + 1}`;
+    const wStr = URDU_WEEKDAYS.at(cellDate.getDay());
+
+    cell.innerHTML = `
+      <span class="h-badge">${hNum}</span>
+      <span class="g-date">${gStr}</span>
+      <span class="w-day">${wStr}</span>
+    `;
+    grid.appendChild(cell);
+  }
+}
+
+function saveAndRender() {
+  localStorage.setItem(STORAGE_KEY_DATE, document.getElementById('inpStartDate').value);
+  localStorage.setItem(STORAGE_KEY_YEAR, document.getElementById('selHijriYear').value);
+  localStorage.setItem(STORAGE_KEY_MONTH, document.getElementById('selHijriMonth').value);
+  renderCalendar();
+}
+
+function setupBackNavigation() {
+  try {
+    history.pushState({ page: 'qamari_calendar' }, '', location.href);
+    window.addEventListener('popstate', function () {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    });
+  } catch (e) {}
+}
+
+initDropdowns();
+
+const savedDate = localStorage.getItem(STORAGE_KEY_DATE);
+const savedYear = localStorage.getItem(STORAGE_KEY_YEAR);
+const savedMonth = localStorage.getItem(STORAGE_KEY_MONTH);
+
+if (savedDate) {
+  document.getElementById('inpStartDate').value = savedDate;
+} else {
+  const def = new Date();
+  document.getElementById('inpStartDate').value = toInputDateStr(def);
+}
+
+document.getElementById('selHijriYear').value = savedYear ? savedYear : '1448';
+document.getElementById('selHijriMonth').value = savedMonth ? savedMonth : '6';
+
+updateFooterDate();
+renderCalendar();
+setupBackNavigation();
+
+let lastCheckKey = `${getEffectiveIslamicGregDate().getTime()}_${new Date().getDate()}`;
+setInterval(() => {
+  const currentKey = `${getEffectiveIslamicGregDate().getTime()}_${new Date().getDate()}`;
+  if (currentKey !== lastCheckKey) {
+    lastCheckKey = currentKey;
+    updateFooterDate();
+    renderCalendar();
+  }
+}, 5000);
+</script>
+</body>
+</html>
