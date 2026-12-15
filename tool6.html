@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1b5e20">
+<meta name="description" content="ساعت کیلکولیٹر - FREE">
+<title>ساعت کیلکولیٹر</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100dvh;max-height:100dvh;overflow:hidden;background:#f4f7f2;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;color:#111;position:fixed;inset:0}
+.app-container{display:flex;flex-direction:column;width:100%;height:100dvh;max-height:100dvh;max-width:500px;margin:0 auto;background:#f7faf5;overflow:hidden}
+.header{background:#ffffff;border-bottom:2px solid #1b5e20;text-align:center;padding:5px 8px 6px;flex-shrink:0}
+.bismillah{font-size:14px;font-weight:900;color:#1b5e20;line-height:1.25}
+.app-title{font-size:21px;font-weight:900;color:#b71c1c;line-height:1.25;margin-top:1px}
+.content-wrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 6px;gap:4px;overflow:hidden}
+.nav-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex-shrink:0}
+.tab-btn{background:#e8efe6;border:1.2px solid #9eb399;border-radius:7px;padding:5px 4px;font-size:13px;font-weight:900;color:#1b3b1e;cursor:pointer;text-align:center}
+.tab-btn.active{background:#1b5e20;color:#fff;border-color:#1b5e20}
+.settings-bar{background:#fff;border:1.2px solid #8d6e63;border-radius:7px;padding:3px 6px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;flex-shrink:0}
+.set-item{display:flex;flex-direction:column;align-items:center}
+.set-item label{font-size:9.5px;font-weight:900;color:#333;margin-bottom:1px}
+.set-item select,.set-item input{width:100%;padding:2.5px 2px;border:1px solid #aaa;border-radius:5px;font-size:12px;font-weight:900;text-align:center;background:#fafafa;color:#111}
+.timer-box{background:#fff;border:1.8px solid #b71c1c;border-radius:9px;padding:5px 9px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}
+.timer-right{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:right}
+.timer-status{font-size:14.5px;font-weight:900;color:#000;line-height:1.2}
+.timer-next{font-size:12.5px;font-weight:900;color:#1b5e20;background:#e8f5e9;padding:2px 7px;border-radius:5px;display:inline-block;width:fit-content;line-height:1.2}
+.timer-left{background:#ffebee;border:1.5px solid #b71c1c;border-radius:8px;padding:3px 9px;text-align:center;flex-shrink:0}
+.timer-clock{font-size:20px;font-weight:900;color:#b71c1c;direction:ltr;letter-spacing:0.5px;line-height:1.15}
+.timer-sub{font-size:9.5px;font-weight:900;color:#b71c1c;margin-top:1px}
+.main-area{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;gap:4px}
+.dn-toggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex-shrink:0}
+.dn-btn{background:#fff;border:1.5px solid #8d6e63;border-radius:6px;padding:4px;font-size:12px;font-weight:900;color:#222;cursor:pointer}
+.dn-btn.active{background:#263238;color:#fff;border-color:#263238}
+.cards-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:3.5px;overflow:hidden}
+.s-card{background:#fff;border:1.4px solid #bcaaa4;border-radius:8px;padding:3px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;min-height:0}
+.s-card.running{background:#fff9c4;border:2.2px solid #f57f17;box-shadow:0 0 4px rgba(245,127,23,0.45)}
+.sc-top{width:100%;position:relative;display:flex;justify-content:center;align-items:center;min-height:18px}
+.sc-num{position:absolute;right:0;top:0;background:#263238;color:#fff;border-radius:4px;padding:1px 4px;font-size:10.5px;font-weight:900}
+.sc-name{color:#000;font-size:15px;font-weight:900;line-height:1.1}
+.sc-times{display:flex;flex-direction:column;align-items:center;justify-content:center;direction:ltr;line-height:1.15}
+.t-start{font-size:12.5px;font-weight:900;color:#1b5e20}
+.t-end{font-size:12.5px;font-weight:900;color:#b71c1c}
+.sc-bot{width:100%;display:flex;justify-content:center;align-items:center;gap:3px}
+.badge{font-size:9.5px;font-weight:900;padding:1.5px 5px;border-radius:4px}
+.b-saad{background:#1b5e20;color:#fff}
+.b-nahs{background:#b71c1c;color:#fff}
+.b-mumtazij{background:#111;color:#fff}
+.b-live{background:#ef6c00;color:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0.75}}
+.planet-bar{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;flex-shrink:0}
+.p-btn{background:#fff;border:1.2px solid #8d6e63;border-radius:5px;padding:5px 1px;font-size:11.5px;font-weight:900;color:#111;cursor:pointer;text-align:center}
+.p-btn.active{background:#1565c0;color:#fff;border-color:#1565c0}
+.khas-list{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:stretch;gap:4px;overflow:hidden;padding:1px 0}
+.k-card{flex:1;min-height:0;background:#fff;border:2.2px solid #1565c0;border-radius:9px;padding:4px 10px;display:flex;justify-content:space-between;align-items:center}
+.k-card.running{background:#fff9c4}
+.k-green{border-color:#1b5e20}.k-green .k-badge-num{background:#1b5e20}
+.k-blue{border-color:#1565c0}.k-blue .k-badge-num{background:#1565c0}
+.k-black{border-color:#111}.k-black .k-badge-num{background:#111}
+.k-red{border-color:#b71c1c}.k-red .k-badge-num{background:#b71c1c}
+.k-right{display:flex;align-items:center;gap:10px}
+.k-badge-num{width:40px;height:40px;border-radius:8px;color:#fff;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.k-title{font-size:16.5px;font-weight:900;color:#000;line-height:1.15}
+.k-sub{font-size:12px;font-weight:900;color:#333;margin-top:2px}
+.k-time{background:#fafafa;border:1.4px solid #bbb;border-radius:7px;padding:4px 10px;direction:ltr;text-align:center;line-height:1.2}
+.kt-start{font-size:15px;font-weight:900;color:#1b5e20;display:block}
+.kt-end{font-size:15px;font-weight:900;color:#b71c1c;display:block}
+.footer{background:#eff5ec;border-top:2px solid #1b5e20;padding:5px 6px;display:grid;grid-template-columns:64px 1fr 64px;gap:5px;align-items:stretch;height:78px;min-height:78px;max-height:78px;flex-shrink:0}
+.f-side-box{background:#fffdf5;border:1.5px solid #d4af37;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px 3px;font-size:11px;font-weight:900;color:#222;line-height:1.22}
+.f-mid-box{background:#ffffff;border:1.8px solid #1b5e20;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px 4px;line-height:1.18}
+.author-name{font-size:13.5px;font-weight:900;color:#000}
+.author-num{font-size:13px;font-weight:900;color:#b71c1c;direction:ltr}
+.author-email{font-size:11px;font-weight:900;color:#111;direction:ltr}
+.wa-note{font-size:10.5px;font-weight:900;color:#1b5e20}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app-container">
+  <div class="header">
+    <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+    <div class="app-title">ساعت کیلکولیٹر</div>
+  </div>
+  <div class="content-wrap">
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchMainTab('all', this)">ساعاتِ کواکب (24)</button>
+      <button class="tab-btn" onclick="switchMainTab('khas', this)">خاص ساعاتِ کوکب</button>
+    </div>
+    <div class="settings-bar">
+      <div class="set-item">
+        <label>دن منتخب کریں</label>
+        <select id="selDay" onchange="recalc()">
+          <option value="0">اتوار</option>
+          <option value="1">پیر</option>
+          <option value="2">منگل</option>
+          <option value="3">بدھ</option>
+          <option value="4">جمعرات</option>
+          <option value="5">جمعہ</option>
+          <option value="6">ہفتہ</option>
+        </select>
+      </div>
+      <div class="set-item">
+        <label>طلوعِ آفتاب</label>
+        <input type="time" id="inpSunrise" value="06:55" onchange="saveTimesAndRecalc()">
+      </div>
+      <div class="set-item">
+        <label>غروبِ آفتاب</label>
+        <input type="time" id="inpSunset" value="17:43" onchange="saveTimesAndRecalc()">
+      </div>
+    </div>
+    <div class="timer-box">
+      <div class="timer-right">
+        <div class="timer-status" id="timerStatus">موجودہ ساعت: ---</div>
+        <div class="timer-next" id="timerNext">اگلی ساعت: ---</div>
+      </div>
+      <div class="timer-left">
+        <div class="timer-clock" id="timerClock">00 : 00 : 00</div>
+        <div class="timer-sub" id="timerSub">باقی وقت</div>
+      </div>
+    </div>
+    <div class="main-area" id="view-all">
+      <div class="dn-toggle">
+        <button class="dn-btn" id="btnDay" onclick="setPeriod('day')">دن کی 12 ساعات</button>
+        <button class="dn-btn" id="btnNight" onclick="setPeriod('night')">رات کی 12 ساعات</button>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+    <div class="main-area hidden" id="view-khas">
+      <div class="planet-bar" id="planetBar"></div>
+      <div class="khas-list" id="khasList"></div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="f-side-box"><span>پیشکش</span><span>و</span><span>ترتیب</span></div>
+    <div class="f-mid-box">
+      <div class="author-name">سید اعجاز قادری</div>
+      <div class="author-num">923453232879</div>
+      <div class="author-email">S.Ajaz.apps@gmail.com</div>
+      <div class="wa-note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
+    </div>
+    <div class="f-side-box" id="footerDateBox"><span>دسمبر</span><span>2026</span></div>
+  </div>
+</div>
+<script>
+const URDU_MONTHS = [
+  'جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون',
+  'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'
+];
+
+function updateFooterDate() {
+  const now = new Date();
+  const box = document.getElementById('footerDateBox');
+  if (box) {
+    box.innerHTML = `<span>${URDU_MONTHS[now.getMonth()]}</span><span>${now.getFullYear()}</span>`;
+  }
+}
+
+const PLANETS = Array.of(
+  { name: 'زحل', nature: 'نحس اکبر', cls: 'b-nahs' },
+  { name: 'مشتری', nature: 'سعد اکبر', cls: 'b-saad' },
+  { name: 'مریخ', nature: 'نحس اصغر', cls: 'b-nahs' },
+  { name: 'شمس', nature: 'سعد', cls: 'b-saad' },
+  { name: 'زہرہ', nature: 'سعد اکبر', cls: 'b-saad' },
+  { name: 'عطارد', nature: 'ممتزج', cls: 'b-mumtazij' },
+  { name: 'قمر', nature: 'سعد اصغر', cls: 'b-saad' }
+);
+
+const DAY_START = Array.of(3, 6, 2, 5, 1, 4, 0);
+
+let allSaat = Array.of();
+let activeMainTab = 'all';
+let activePeriod = 'day';
+let selectedPlanet = 'شمس';
+let userManuallyToggled = false;
+
+function getAstroDay() {
+  const now = new Date();
+  const srParts = document.getElementById('inpSunrise').value.split(':').map(Number);
+  const todaySr = new Date(now.getFullYear(), now.getMonth(), now.getDate(), srParts.at(0), srParts.at(1), 0, 0);
+  if (now.getTime() < todaySr.getTime()) {
+    return (now.getDay() + 6) % 7;
+  }
+  return now.getDay();
+}
+
+function format12h(ms) {
+  const d = new Date(ms);
+  let h = d.getHours();
+  const m = String(d.getMinutes()).padStart(2, '0');
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12;
+  h = h ? h : 12;
+  return `${h}:${m} ${ap}`;
+}
+
+function buildSchedule() {
+  const dayIdx = Number(document.getElementById('selDay').value);
+  const srParts = document.getElementById('inpSunrise').value.split(':').map(Number);
+  const ssParts = document.getElementById('inpSunset').value.split(':').map(Number);
+
+  const now = new Date();
+  const base = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+
+  let srMs = base + (srParts.at(0) * 60 + srParts.at(1)) * 60000;
+  let ssMs = base + (ssParts.at(0) * 60 + ssParts.at(1)) * 60000;
+  if (ssMs <= srMs) ssMs += 86400000;
+  const nextSrMs = srMs + 86400000;
+
+  const dayDur = (ssMs - srMs) / 12;
+  const nightDur = (nextSrMs - ssMs) / 12;
+  const startP = DAY_START.at(dayIdx);
+
+  allSaat = Array.of();
+  for (let i = 0; i < 24; i++) {
+    const p = PLANETS.at((startP + i) % 7);
+    const isDay = i < 12;
+    const sTime = isDay ? (srMs + i * dayDur) : (ssMs + (i - 12) * nightDur);
+    const eTime = isDay ? (srMs + (i + 1) * dayDur) : (ssMs + (i - 11) * nightDur);
+    allSaat.push({
+      totalNum: i + 1,
+      periodNum: isDay ? (i + 1) : (i - 11),
+      period: isDay ? 'day' : 'night',
+      periodLabel: isDay ? 'دن کی ساعت' : 'رات کی ساعت',
+      name: p.name,
+      nature: p.nature,
+      cls: p.cls,
+      startMs: sTime,
+      endMs: eTime,
+      startStr: format12h(sTime),
+      endStr: format12h(eTime)
+    });
+  }
+}
+
+function getCurrentIndex() {
+  const nowMs = Date.now();
+  const srParts = document.getElementById('inpSunrise').value.split(':').map(Number);
+  const todaySr = new Date();
+  todaySr.setHours(srParts.at(0), srParts.at(1), 0, 0);
+
+  let checkMs = nowMs;
+  if (nowMs < todaySr.getTime()) {
+    checkMs = nowMs + 86400000;
+  }
+  for (let i = 0; i < allSaat.length; i++) {
+    if (checkMs >= allSaat.at(i).startMs && checkMs < allSaat.at(i).endMs) {
+      return { idx: i, checkMs: checkMs };
+    }
+  }
+  return { idx: 0, checkMs: checkMs };
+}
+
+function renderAllCards() {
+  const grid = document.getElementById('cardsGrid');
+  const cur = getCurrentIndex();
+  const list = allSaat.filter(s => s.period === activePeriod);
+
+  document.getElementById('btnDay').classList.toggle('active', activePeriod === 'day');
+  document.getElementById('btnNight').classList.toggle('active', activePeriod === 'night');
+
+  grid.innerHTML = '';
+  list.forEach(s => {
+    const isLive = (s.totalNum - 1) === cur.idx;
+    const card = document.createElement('div');
+    card.className = 's-card' + (isLive ? ' running' : '');
+    card.innerHTML = `
+      <div class="sc-top">
+        <span class="sc-num">${s.periodNum}</span>
+        <span class="sc-name">${s.name}</span>
+      </div>
+      <div class="sc-times">
+        <span class="t-start">${s.startStr}</span>
+        <span class="t-end">${s.endStr}</span>
+      </div>
+      <div class="sc-bot">
+        <span class="badge ${s.cls}">${s.nature}</span>
+        ${isLive ? '<span class="badge b-live">جاری</span>' : ''}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function initPlanetBar(autoSelectFirst) {
+  const bar = document.getElementById('planetBar');
+  const dayIdx = Number(document.getElementById('selDay').value);
+  const startP = DAY_START.at(dayIdx);
+  const ordered = Array.of();
+  for (let i = 0; i < 7; i++) {
+    ordered.push(PLANETS.at((startP + i) % 7).name);
+  }
+  if (autoSelectFirst || !ordered.includes(selectedPlanet)) {
+    selectedPlanet = ordered.at(0);
+  }
+  bar.innerHTML = '';
+  ordered.forEach(pName => {
+    const btn = document.createElement('button');
+    btn.className = 'p-btn' + (pName === selectedPlanet ? ' active' : '');
+    btn.textContent = pName;
+    btn.onclick = () => {
+      selectedPlanet = pName;
+      initPlanetBar(false);
+      renderKhasCards();
+      updateTimer();
+    };
+    bar.appendChild(btn);
+  });
+}
+
+function renderKhasCards() {
+  const container = document.getElementById('khasList');
+  const cur = getCurrentIndex();
+  const filtered = allSaat.filter(s => s.name === selectedPlanet);
+  container.innerHTML = '';
+  filtered.forEach((s, index) => {
+    const isLive = (s.totalNum - 1) === cur.idx;
+    let colorClass = 'k-blue';
+    if (index === 0) colorClass = 'k-green';
+    else if (index === filtered.length - 1) colorClass = 'k-red';
+    else if (index === 2) colorClass = 'k-black';
+
+    const card = document.createElement('div');
+    card.className = `k-card ${colorClass}` + (isLive ? ' running' : '');
+    card.innerHTML = `
+      <div class="k-right">
+        <div class="k-badge-num">${s.totalNum}</div>
+        <div>
+          <div class="k-title">ساعت نمبر ${s.totalNum} (${s.name})</div>
+          <div class="k-sub">${s.periodLabel} • ${s.nature}</div>
+        </div>
+      </div>
+      <div class="k-time">
+        <span class="kt-start">${s.startStr}</span>
+        <span class="kt-end">${s.endStr}</span>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function formatDiff(ms) {
+  if (ms < 0) ms = 0;
+  const totalSec = Math.floor(ms / 1000);
+  const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+  const s = String(totalSec % 60).padStart(2, '0');
+  return `${h} : ${m} : ${s}`;
+}
+
+function updateTimer() {
+  const cur = getCurrentIndex();
+  const currentS = allSaat.at(cur.idx);
+  const nextS = allSaat.at((cur.idx + 1) % 24);
+  const statusEl = document.getElementById('timerStatus');
+  const nextEl = document.getElementById('timerNext');
+  const clockEl = document.getElementById('timerClock');
+  const subEl = document.getElementById('timerSub');
+
+  if (activeMainTab === 'all') {
+    statusEl.textContent = `موجودہ ساعت : ${currentS.name}`;
+    nextEl.textContent = `اگلی ساعت : ${nextS.name}`;
+    clockEl.textContent = formatDiff(currentS.endMs - cur.checkMs);
+    subEl.textContent = 'ختم ہونے میں باقی';
+  } else {
+    const pList = allSaat.filter(s => s.name === selectedPlanet);
+    const liveP = pList.find(s => (s.totalNum - 1) === cur.idx);
+    if (liveP) {
+      statusEl.textContent = `ساعتِ ${selectedPlanet} جاری ہے`;
+      nextEl.textContent = `کیفیت : ${liveP.nature}`;
+      clockEl.textContent = formatDiff(liveP.endMs - cur.checkMs);
+      subEl.textContent = 'ختم ہونے میں باقی';
+    } else {
+      let upcoming = pList.find(s => s.startMs > cur.checkMs);
+      let diff = 0;
+      if (upcoming) {
+        diff = upcoming.startMs - cur.checkMs;
+      } else {
+        upcoming = pList.at(0);
+        diff = (upcoming.startMs + 86400000) - cur.checkMs;
+      }
+      statusEl.textContent = `اگلی ساعت : ${selectedPlanet}`;
+      nextEl.textContent = `آغاز : ${upcoming.startStr}`;
+      clockEl.textContent = formatDiff(diff);
+      subEl.textContent = 'شروع ہونے میں باقی';
+    }
+  }
+}
+
+function switchMainTab(tab, btn) {
+  activeMainTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('view-all').classList.toggle('hidden', tab !== 'all');
+  document.getElementById('view-khas').classList.toggle('hidden', tab !== 'khas');
+  updateTimer();
+}
+
+function setPeriod(p) {
+  userManuallyToggled = true;
+  activePeriod = p;
+  renderAllCards();
+}
+
+function saveTimesAndRecalc() {
+  localStorage.setItem('ijaz_nujoom_sr', document.getElementById('inpSunrise').value);
+  localStorage.setItem('ijaz_nujoom_ss', document.getElementById('inpSunset').value);
+  lastAstroDay = getAstroDay();
+  document.getElementById('selDay').value = String(lastAstroDay);
+  recalc();
+}
+
+function recalc() {
+  buildSchedule();
+  initPlanetBar(true);
+  if (!userManuallyToggled) {
+    const cur = getCurrentIndex();
+    activePeriod = allSaat.at(cur.idx).period;
+  }
+  renderAllCards();
+  renderKhasCards();
+  updateTimer();
+}
+
+updateFooterDate();
+const savedSr = localStorage.getItem('ijaz_nujoom_sr');
+const savedSs = localStorage.getItem('ijaz_nujoom_ss');
+if (savedSr) document.getElementById('inpSunrise').value = savedSr;
+if (savedSs) document.getElementById('inpSunset').value = savedSs;
+
+let lastAstroDay = getAstroDay();
+document.getElementById('selDay').value = String(lastAstroDay);
+recalc();
+
+setInterval(() => {
+  updateFooterDate();
+  const currentAstroDay = getAstroDay();
+  if (currentAstroDay !== lastAstroDay) {
+    lastAstroDay = currentAstroDay;
+    document.getElementById('selDay').value = String(currentAstroDay);
+    userManuallyToggled = false;
+    recalc();
+    return;
+  }
+  if (!userManuallyToggled) {
+    const cur = getCurrentIndex();
+    activePeriod = allSaat.at(cur.idx).period;
+  }
+  renderAllCards();
+  renderKhasCards();
+  updateTimer();
+}, 1000);
+</script>
+</body>
+</html>
