@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>استخارہ بالقرآن</title>
+  <title>استخارہ بالقرآن - سید اعجاز قادری</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
 
@@ -12,6 +12,7 @@
       margin: 0;
       padding: 0;
       font-family: 'Urdu Typesetting', Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
@@ -20,6 +21,11 @@
       overflow: hidden;
       background-color: #f4f7f5;
       color: #111;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
     }
 
     .app-container {
@@ -44,18 +50,18 @@
 
     .bismillah-bar {
       text-align: center;
-      padding: 6px 10px 2px 10px;
+      padding: 5px 10px 2px 10px;
       color: #0b532c;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
     }
 
     .main-title {
       text-align: center;
       color: #5c3317;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: bold;
-      padding-bottom: 5px;
+      padding-bottom: 4px;
       border-bottom: 2px solid #0b532c;
     }
 
@@ -63,26 +69,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 10px;
+      padding: 5px 8px;
       background: #f9fbf9;
       border-bottom: 1px solid #d4e3da;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
+      gap: 4px;
     }
 
     .id-box {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .id-code {
       border: 1.5px solid #0b532c;
-      border-radius: 6px;
-      padding: 2px 8px;
+      border-radius: 5px;
+      padding: 2px 6px;
       background: #fff;
       font-family: monospace;
-      font-size: 14px;
+      font-size: 13px;
       direction: ltr;
     }
 
@@ -90,17 +97,41 @@
       background: #0b532c;
       color: #fff;
       border: none;
-      border-radius: 6px;
-      padding: 3px 10px;
-      font-size: 13px;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 12px;
       font-weight: bold;
       cursor: pointer;
     }
 
+    .balance-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .balance-text {
       color: #b71c1c;
-      font-size: 16px;
+      font-size: 14px;
       font-weight: bold;
+    }
+
+    .refresh-btn {
+      background: #0d47a1;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .refresh-btn:active {
+      transform: scale(0.94);
     }
 
     .nav-tabs {
@@ -108,15 +139,15 @@
       justify-content: space-between;
       align-items: stretch;
       gap: 6px;
-      padding: 6px 10px;
+      padding: 5px 8px;
       background: #ffffff;
       border-bottom: 2px solid #0b532c;
     }
 
     .tab-btn {
       flex: 1;
-      padding: 8px 4px;
-      font-size: 15px;
+      padding: 7px 4px;
+      font-size: 14px;
       font-weight: bold;
       border-radius: 8px;
       border: 2px solid #0b532c;
@@ -138,8 +169,9 @@
     /* Scrollable Middle Area */
     .main-content {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding: 10px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
     }
@@ -148,6 +180,7 @@
       display: none;
       flex-direction: column;
       flex: 1;
+      min-height: 0;
     }
 
     .tab-pane.active {
@@ -158,11 +191,11 @@
     .form-card {
       border: 2px solid #0b532c;
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px;
       background: #ffffff;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       margin: auto 0;
     }
 
@@ -177,8 +210,8 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 8px;
-      font-size: 16px;
+      padding: 7px;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -189,8 +222,8 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 8px;
-      font-size: 16px;
+      padding: 7px;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -202,11 +235,11 @@
 
     .input-field {
       width: 100%;
-      padding: 10px;
+      padding: 9px;
       border: 1.5px solid #90a4ae;
       border-radius: 8px;
       background: #f5f7f8;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: bold;
       text-align: center;
       color: #000;
@@ -220,12 +253,12 @@
 
     .submit-btn {
       width: 100%;
-      padding: 12px;
+      padding: 10px;
       background: #0b532c;
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -239,7 +272,7 @@
     .fee-note {
       text-align: center;
       color: #b71c1c;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
     }
 
@@ -248,9 +281,9 @@
       color: #b71c1c;
       border: 1.5px solid #b71c1c;
       border-radius: 8px;
-      padding: 8px;
+      padding: 7px;
       text-align: center;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
       display: none;
     }
@@ -259,7 +292,7 @@
     .result-container {
       display: none;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       padding-bottom: 6px;
     }
 
@@ -267,10 +300,10 @@
       background: #eef7f1;
       border: 1.5px solid #0b532c;
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 5px 8px;
       text-align: center;
       color: #0b532c;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
     }
 
@@ -278,23 +311,23 @@
       background: #fffde7;
       border: 2px solid #d4af37;
       border-radius: 10px;
-      padding: 12px;
+      padding: 10px;
       text-align: center;
       font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade', serif;
-      font-size: 24px;
-      line-height: 1.85;
+      font-size: 22px;
+      line-height: 1.8;
       color: #000000;
       direction: rtl;
     }
 
     .translator-select {
       width: 100%;
-      padding: 8px 10px;
+      padding: 7px 8px;
       border: 2px solid #0b532c;
       border-radius: 8px;
       background: #f4fbf6;
       color: #0b532c;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       text-align: center;
       cursor: pointer;
@@ -304,13 +337,13 @@
       background: #f8f9fa;
       border: 1.5px solid #b0bec5;
       border-radius: 10px;
-      padding: 12px;
+      padding: 10px;
       font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
-      font-size: 17px;
-      line-height: 2.15;
+      font-size: 16px;
+      line-height: 2.1;
       color: #111;
       text-align: justify;
-      min-height: 75px;
+      min-height: 70px;
     }
 
     .save-toast {
@@ -319,9 +352,9 @@
       color: #0b532c;
       border: 1.5px solid #0b532c;
       border-radius: 8px;
-      padding: 6px;
+      padding: 5px;
       text-align: center;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
     }
 
@@ -337,8 +370,8 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 10px;
-      font-size: 17px;
+      padding: 9px;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -349,8 +382,8 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 10px;
-      font-size: 17px;
+      padding: 9px;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -364,10 +397,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 8px;
+      padding: 5px 8px;
       border-bottom: 1.5px solid #d4e3da;
       margin-bottom: 8px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       flex-shrink: 0;
     }
@@ -375,48 +408,48 @@
     .record-card {
       border: 1.5px solid #0b532c;
       border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 10px;
+      padding: 9px;
+      margin-bottom: 8px;
       background: #ffffff;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .rec-header {
       display: flex;
       justify-content: space-between;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
       color: #222;
     }
 
     .rec-question {
       color: #b71c1c;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
     }
 
     .rec-ref {
       color: #0b532c;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
     }
 
     .rec-arabic {
       background: #fffde7;
       border-radius: 6px;
-      padding: 8px;
+      padding: 7px;
       text-align: center;
       font-family: 'Amiri', 'Traditional Arabic', serif;
-      font-size: 20px;
-      line-height: 1.7;
+      font-size: 19px;
+      line-height: 1.65;
     }
 
     .rec-trans {
       font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', serif;
-      font-size: 15px;
-      line-height: 2.05;
+      font-size: 14px;
+      line-height: 2.0;
       color: #222;
       text-align: justify;
     }
@@ -427,11 +460,11 @@
       color: #fff;
       border: none;
       border-radius: 6px;
-      padding: 6px 14px;
-      font-size: 14px;
+      padding: 5px 12px;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .btn-delete.confirm {
@@ -441,12 +474,12 @@
     .empty-msg {
       text-align: center;
       color: #555;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: bold;
-      padding: 30px 10px;
+      padding: 25px 10px;
       border: 1.5px solid #0b532c;
       border-radius: 10px;
-      margin-top: 20px;
+      margin-top: 15px;
     }
 
     /* Fixed Footer */
@@ -454,32 +487,36 @@
       flex-shrink: 0;
       background: #ffffff;
       border-top: 2px solid #0b532c;
-      padding: 6px 8px;
-      z-index: 20;
+      padding: 5px 8px;
+      z-index: 30;
       user-select: none;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
     }
 
     .footer-grid {
+      width: 100%;
       display: flex;
       align-items: stretch;
       gap: 6px;
-      padding-bottom: 12px;
     }
 
     .footer-side {
       width: 24%;
       border: 1.5px solid #c59b27;
       border-radius: 8px;
+      background: #fdf6e2;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 4px;
-      font-size: 13px;
+      padding: 3px;
+      font-size: 12px;
       font-weight: bold;
-      color: #0b532c;
-      line-height: 1.3;
+      color: #4a3b0c;
+      line-height: 1.25;
     }
 
     .footer-center {
@@ -487,22 +524,22 @@
       border: 1.5px solid #0b532c;
       border-radius: 8px;
       text-align: center;
-      padding: 4px;
+      padding: 3px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      line-height: 1.25;
+      line-height: 1.22;
     }
 
     .fc-name {
       color: #0b532c;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
     }
 
     .fc-phone {
       color: #b71c1c;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: bold;
       direction: ltr;
     }
@@ -515,8 +552,8 @@
     }
 
     .fc-note {
-      color: #0b532c;
-      font-size: 12px;
+      color: #d50000;
+      font-size: 11px;
       font-weight: bold;
     }
 
@@ -527,7 +564,7 @@
       border: 2px solid #0b532c;
       border-radius: 8px;
       background: #ffffff;
-      padding: 12px 10px;
+      padding: 10px;
       justify-content: space-around;
       align-items: center;
       cursor: pointer;
@@ -536,27 +573,27 @@
 
     .calc-abjad {
       color: #d32f2f;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: bold;
       font-family: monospace;
     }
 
     .calc-sep {
       color: #777;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: bold;
     }
 
     .calc-surah {
       color: #0b532c;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: bold;
       font-family: monospace;
     }
 
     .calc-ayah {
       color: #000000;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: bold;
       font-family: monospace;
     }
@@ -576,7 +613,10 @@
         <span class="id-code" id="deviceIdDisplay">---</span>
         <button class="copy-btn" id="copyIdBtn" onclick="copyDeviceId()">کاپی</button>
       </div>
-      <div class="balance-text">بیلنس: <span id="balanceDisplay">0</span> روپے</div>
+      <div class="balance-box">
+        <span class="balance-text">بیلنس: <span id="balanceDisplay">0</span> روپے</span>
+        <button type="button" class="refresh-btn" id="refreshBalBtn" onclick="manualRefreshBalance()">ریفریش ↻</button>
+      </div>
     </div>
 
     <div class="nav-tabs">
@@ -773,22 +813,71 @@
     document.getElementById("footerYear").innerText = now.getFullYear();
   }
 
-  function initApp() {
-    setFooterMonthYear();
-
+  function getOrCreateDeviceId() {
     let devId = localStorage.getItem("ijz_device_id");
     if (!devId) {
       const randNum = Math.floor(100000 + Math.random() * 900000);
-      devId = "IQ-" + randNum;
+      devId = "iQ-" + randNum;
+      localStorage.setItem("ijz_device_id", devId);
+    } else if (!devId.startsWith("iQ-")) {
+      const numPart = devId.replace(/[^0-9]/g, "") || Math.floor(100000 + Math.random() * 900000);
+      devId = "iQ-" + numPart;
       localStorage.setItem("ijz_device_id", devId);
     }
     document.getElementById("deviceIdDisplay").innerText = devId;
+    return devId;
+  }
+
+  function updateLocalBalanceDisplay(bal) {
+    const numBal = Number(bal) || 0;
+    localStorage.setItem("ijz_balance", String(numBal));
+    document.getElementById("balanceDisplay").innerText = numBal;
+    if (numBal >= 49) {
+      localStorage.removeItem("ijz_istikhara_zero_ts");
+    }
+  }
+
+  function initApp() {
+    setFooterMonthYear();
+    getOrCreateDeviceId();
 
     const savedBal = localStorage.getItem("ijz_balance");
     document.getElementById("balanceDisplay").innerText = savedBal !== null ? savedBal : "0";
 
     activeInputEl = document.getElementById("sailName");
     pruneOldRecords();
+  }
+
+  async function manualRefreshBalance() {
+    const btn = document.getElementById("refreshBalBtn");
+    btn.innerText = "انتظار...";
+    btn.disabled = true;
+
+    const lastRefreshTs = Number(localStorage.getItem("ijz_istikhara_bal_refresh_ts") || 0);
+    const twentyFourHours = 24 * 60 * 60 * 1000;
+
+    if (Date.now() - lastRefreshTs < twentyFourHours) {
+      setTimeout(() => {
+        btn.innerText = "ریفریش ↻";
+        btn.disabled = false;
+      }, 600);
+      return;
+    }
+
+    const deviceId = getOrCreateDeviceId();
+    const url = `${SCRIPT_URL}?action=istikhara&deviceId=${encodeURIComponent(deviceId)}&name=${encodeURIComponent(".")}&mother=${encodeURIComponent(".")}&question=${encodeURIComponent(".")}`;
+
+    try {
+      const resp = await fetch(url);
+      const data = await resp.json();
+      if (data && typeof data.balance !== "undefined") {
+        updateLocalBalanceDisplay(data.balance);
+        localStorage.setItem("ijz_istikhara_bal_refresh_ts", String(Date.now()));
+      }
+    } catch (e) {}
+
+    btn.innerText = "ریفریش ↻";
+    btn.disabled = false;
   }
 
   function setActiveInput(el) {
@@ -887,6 +976,17 @@
       return;
     }
 
+    const valid24h = pruneOldRecords();
+    const existingMatch = valid24h.find(item => item.totalAbjad === totalAbjad);
+
+    if (!existingMatch) {
+      const lastZeroFail = Number(localStorage.getItem("ijz_istikhara_zero_ts") || 0);
+      if (Date.now() - lastZeroFail < 10 * 60 * 1000) {
+        showError("آپ کا بیلنس ناکافی ہے (کم از کم 49 روپے درکار ہیں)");
+        return;
+      }
+    }
+
     const btn = document.getElementById("submitIstikharaBtn");
     btn.disabled = true;
     btn.classList.add("waiting");
@@ -911,7 +1011,7 @@
       return;
     }
 
-    const deviceId = localStorage.getItem("ijz_device_id");
+    const deviceId = getOrCreateDeviceId();
     const url = `${SCRIPT_URL}?action=istikhara&deviceId=${encodeURIComponent(deviceId)}&name=${encodeURIComponent(name)}&mother=${encodeURIComponent(mother)}&question=${encodeURIComponent(question)}`;
 
     try {
@@ -923,11 +1023,11 @@
       btn.innerText = "استخارہ کریں";
 
       if (data.balance !== undefined) {
-        localStorage.setItem("ijz_balance", data.balance);
-        document.getElementById("balanceDisplay").innerText = data.balance;
+        updateLocalBalanceDisplay(data.balance);
       }
 
       if (data.status === "insufficient") {
+        localStorage.setItem("ijz_istikhara_zero_ts", String(Date.now()));
         showError(data.message || "آپ کا بیلنس ناکافی ہے (کم از کم 49 روپے درکار ہیں)");
         return;
       }
@@ -936,6 +1036,8 @@
         showError(data.message || "سرور سے رابطے میں خرابی پیش آئی");
         return;
       }
+
+      localStorage.removeItem("ijz_istikhara_zero_ts");
 
       const surahNum = Number(data.surahNum);
       const ayahNum = Number(data.ayahNum);
