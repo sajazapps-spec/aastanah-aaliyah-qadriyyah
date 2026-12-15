@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>آستانہ عالیہ قادریہ</title>
-<link rel="manifest" href="manifest.json">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -19,7 +18,7 @@
   header {
     background: #ffffff;
     text-align: center;
-    padding: 12px 10px 10px;
+    padding: 12px 10px 8px;
     border-bottom: 3px solid #147a3d;
     flex-shrink: 0;
     box-shadow: 0 2px 6px rgba(0,0,0,0.06);
@@ -41,6 +40,28 @@
     font-size: 13px;
     color: #2c4a32;
     font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: #fff5f5;
+    border: 1.5px solid #e6b8b8;
+    border-radius: 6px;
+    padding: 5px 0;
+    white-space: nowrap;
+  }
+  .ticker-text {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #d90000;
+    padding-right: 100%;
+    animation: tickerMove 18s linear infinite;
+  }
+  @keyframes tickerMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(100%); }
   }
   .main-scroll {
     flex: 1;
@@ -178,6 +199,9 @@
   <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
   <h1>آستانہ عالیہ قادریہ</h1>
   <p>مجرب طلسمات، نقوش، الواح و وظائف کا ڈیجیٹل روحانی مرکز</p>
+  <div class="ticker-wrap">
+    <div class="ticker-text">اہم اطلاع: اس ڈیجیٹل روحانی مرکز سے حاصل ہونے والی آمدنی جامع مسجد مولا علی، مدرسہ عمار ابن یاسر (پٹھان کالونی، وندر) کے لیے وقف ہے۔</div>
+  </div>
 </header>
 
 <div class="main-scroll">
@@ -268,11 +292,6 @@ function filterTools() {
     const text = card.innerText.toLowerCase();
     card.style.display = text.includes(query) ? "flex" : "none";
   });
-}
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
 }
 </script>
 </body>
