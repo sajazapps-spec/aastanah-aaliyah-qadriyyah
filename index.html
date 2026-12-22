@@ -147,14 +147,43 @@
     width: 100%;
     direction: rtl;
   }
+  .footer-top-row {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-bottom: 1px solid #d4d4d4;
+  }
+  .footer-top-right {
+    display: table-cell;
+    width: 30%;
+    vertical-align: middle;
+    text-align: left;
+    padding: 4px 0 4px 28px;
+  }
   .footer-name {
+    display: table-cell;
+    width: 40%;
+    vertical-align: middle;
     text-align: center;
     color: #0b6623;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: bold;
-    padding: 4px 6px 5px;
-    border-bottom: 1px solid #d4d4d4;
-    line-height: 1.45;
+    padding: 4px 2px 5px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .footer-top-left {
+    display: table-cell;
+    width: 30%;
+    vertical-align: middle;
+    text-align: right;
+    padding: 4px 28px 4px 0;
+  }
+  .footer-icon {
+    display: inline-block;
+    vertical-align: middle;
+    width: 24px;
+    height: 24px;
   }
   .footer-grid {
     display: table;
@@ -166,50 +195,40 @@
     display: table-cell;
     vertical-align: middle;
     text-align: center;
-    padding: 3px 2px;
+    padding: 5px 1px;
   }
   .footer-col-right {
-    width: 36%;
+    width: 42%;
     border-left: 1px solid #d4d4d4;
   }
   .footer-col-center {
-    width: 20%;
+    width: 16%;
     border-left: 1px solid #d4d4d4;
   }
   .footer-col-left {
-    width: 44%;
-  }
-  .footer-label {
-    display: block;
-    font-size: 9.5px;
-    font-weight: bold;
-    color: #222222;
-    margin-bottom: 1px;
-    line-height: 1.15;
+    width: 42%;
   }
   .footer-whatsapp {
     display: block;
-    font-size: 10.5px;
+    font-size: 12.5px;
     font-weight: bold;
     color: #a52a2a;
     direction: ltr;
     font-family: Arial, sans-serif;
     white-space: nowrap;
   }
-  .footer-date-month,
   .footer-date-year {
     display: block;
-    font-size: 10px;
+    font-size: 12.5px;
     font-weight: bold;
-    color: #0b6623;
-    line-height: 1.15;
-  }
-  .footer-date-year {
+    color: #b32400;
+    line-height: 1.2;
     font-family: Arial, sans-serif;
+    white-space: nowrap;
   }
   .footer-email {
     display: block;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: bold;
     color: #222222;
     direction: ltr;
@@ -225,7 +244,7 @@
   <h1>آستانہ عالیہ قادریہ</h1>
   <p>مجرب طلسمات، نقوش، الواح و وظائف کا ڈیجیٹل روحانی مرکز</p>
   <div class="ticker-wrap">
-    <div class="ticker-text">اہم اطلاع: اس ڈیجیٹل روحانی مرکز سے حاصل ہونے والی آمدنی جامع مسجد مولا علی، مدرسہ عمار ابن یاسر ( وندر ) کے لیے وقف ہے۔</div>
+    <div class="ticker-text">اہم اطلاع: اس ڈیجیٹل روحانی مرکز سے حاصل ہونے والی آمدنی جامع مسجد مولا علی، مدرسہ عمار ابن یاسر (وندر) کے لیے وقف ہے</div>
   </div>
 </header>
 
@@ -241,20 +260,29 @@
 
 <footer>
   <div class="footer-card">
-    <div class="footer-name">
-      سید اعجاز قادری
+    <div class="footer-top-row">
+      <div class="footer-top-right">
+        <svg class="footer-icon" viewBox="0 0 24 24" fill="#25D366">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969a9.914 9.914 0 0 0-2.92-7.049A9.915 9.915 0 0 0 12.031 2zm5.82 14.265c-.246.695-1.434 1.328-1.992 1.414-.516.078-1.168.109-1.883-.117-.434-.141-.992-.324-1.707-.633-3.004-1.297-4.965-4.32-5.113-4.52-.149-.199-1.219-1.621-1.219-3.094 0-1.472.77-2.195 1.043-2.496.273-.3.598-.375.797-.375.199 0 .398.004.574.012.184.008.43-.07.672.512.246.598.844 2.058.918 2.207.074.148.125.324.023.523-.097.199-.148.324-.297.496-.148.176-.312.391-.445.524-.149.148-.305.308-.133.605.176.3.777 1.281 1.668 2.074 1.148 1.024 2.113 1.34 2.414 1.492.301.149.477.125.652-.074.176-.199.746-.871.945-1.172.199-.3.398-.25.672-.148.273.097 1.742.82 2.039.968.301.149.5.223.574.348.074.125.074.723-.172 1.418z"/>
+        </svg>
+      </div>
+      <div class="footer-name">
+        سید اعجاز قادری
+      </div>
+      <div class="footer-top-left">
+        <svg class="footer-icon" viewBox="0 0 24 24" fill="#D93025">
+          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+      </div>
     </div>
     <div class="footer-grid">
       <div class="footer-col footer-col-right">
-        <span class="footer-label">واٹس ایپ نمبر</span>
         <span class="footer-whatsapp">923453232879</span>
       </div>
       <div class="footer-col footer-col-center">
-        <span class="footer-date-month">دسمبر</span>
         <span class="footer-date-year">2026</span>
       </div>
       <div class="footer-col footer-col-left">
-        <span class="footer-label">ای میل ایڈریس</span>
         <span class="footer-email">S.Ajaz.apps@gmail.com</span>
       </div>
     </div>
