@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>اعجازِ رمل</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100dvh;overflow:hidden;background:#f4f1ea;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;color:#111}
+.app-container{display:flex;flex-direction:column;height:100dvh;max-width:500px;margin:0 auto;padding:5px 6px;gap:4px;justify-content:space-between}
+.header{background:#1b5e20;color:#fff;text-align:center;border-radius:10px;padding:9px 8px;flex-shrink:0;box-shadow:0 2px 5px rgba(0,0,0,0.18)}
+.bismillah{font-size:14px;font-weight:bold;color:#ffd54f;line-height:1.35}
+.app-title{font-size:21px;font-weight:900;line-height:1.35;margin-top:2px}
+.nav-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;flex-shrink:0}
+.tab-btn{background:#e0dcd3;border:1px solid #b5afa2;border-radius:6px;padding:5px 2px;font-size:11px;font-weight:bold;color:#222;cursor:pointer;text-align:center}
+.tab-btn.active{background:#1b5e20;color:#fff;border-color:#1b5e20}
+.main-area{flex:1;display:flex;flex-direction:column;overflow:hidden;gap:4px;justify-content:space-between}
+.info-bar{background:#fff;border:1px solid #8d6e63;border-radius:6px;padding:3px 6px;font-size:10px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;min-height:22px}
+.info-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:35%}
+.dots-strip{background:#fff;border:1px solid #8d6e63;border-radius:6px;padding:3px 4px;display:flex;justify-content:space-around;align-items:center;min-height:22px;flex-shrink:0;direction:rtl}
+.dot-group{font-size:12px;letter-spacing:-1px;color:#000;font-weight:900}
+.zaaicha-board{height:43vh;max-height:265px;display:flex;flex-direction:column;border:1.5px solid #000;background:#fff;border-radius:4px;overflow:hidden;flex-shrink:0}
+.z-row{display:flex;flex:1;border-bottom:1.2px solid #000}
+.z-row:last-child{border-bottom:none}
+.z-house{flex:1;border-left:1.2px solid #000;position:relative;display:flex;align-items:center;justify-content:center;padding:2px;padding-top:11px}
+.z-house:last-child{border-left:none}
+.z-row-4{border-bottom:none}
+.z-row-4 .z-house{border-left:none}
+.house-num{position:absolute;top:1px;right:3px;font-size:11px;font-weight:900;color:#000}
+.house-16-wrap{justify-content:flex-start;padding-right:6px;padding-top:2px}
+.house-16-box{border:2px solid #1565c0;width:58%;height:88%;display:flex;align-items:center;justify-content:center;position:relative;background:#f8fbff;padding-top:11px}
+.house-16-box .house-num{color:#1565c0;font-size:11px;font-weight:900}
+.figure{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.5px;line-height:1}
+.fig-row{display:flex;gap:4px;justify-content:center;align-items:center;height:8px}
+.diamond{width:7px;height:7px;background:#000;transform:rotate(45deg);display:inline-block}
+.house-16-box .diamond{background:#1565c0}
+.musallas-board{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fff;border:1px solid #8d6e63;border-radius:6px;padding:6px}
+.musallas-box{width:170px;height:140px;border:2px solid #000;display:flex;flex-direction:column}
+.m-top{display:flex;flex:1;border-bottom:2px solid #000}
+.m-cell{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+.m-cell:first-child{border-left:2px solid #000}
+.m-bottom{flex:1;display:flex;align-items:center;justify-content:center;position:relative;background:#f0f7ff}
+.m-bottom .diamond{background:#1565c0}
+.single-board{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fff;border:1px solid #8d6e63;border-radius:6px}
+.single-box{width:125px;height:135px;border:2px solid #1b5e20;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#f9fbe7}
+.single-box .fig-row{height:14px;gap:6px}
+.single-box .diamond{width:10px;height:10px}
+.zarb-top{background:#fff;border:1.5px solid #000;border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:space-between;height:135px;flex-shrink:0}
+.z-slot{flex:1;height:100%;border:1px dashed #888;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding-top:12px}
+.z-slot.result{border:2px solid #1565c0;background:#f5f9ff}
+.z-slot-label{font-size:10px;color:#555;position:absolute;top:3px;font-weight:bold}
+.z-slot.result .z-slot-label{color:#1565c0;font-weight:bold}
+.z-slot .fig-row{height:14px;gap:5px}
+.z-slot .diamond{width:10px;height:10px}
+.z-slot.result .diamond{background:#1565c0}
+.z-op{padding:0 5px;font-size:18px;font-weight:bold}
+.picker-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:#e8e4da;padding:3px;border-radius:6px;border:1px solid #bcaaa4;flex-shrink:0}
+.picker-grid.compact-zarb{flex:1;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px}
+.pick-btn{background:#fff;border:1px solid #999;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:2px 1px;cursor:pointer}
+.pick-btn:active{background:#c8e6c9;transform:scale(0.95)}
+.picker-grid .fig-row{height:5px;gap:2px}
+.picker-grid .diamond{width:4px;height:4px}
+.controls{display:flex;gap:4px;flex-shrink:0}
+.btn{flex:1;border:none;border-radius:6px;padding:7px 4px;font-size:12px;font-weight:bold;color:#fff;cursor:pointer;text-align:center}
+.btn-green{background:#1b5e20}.btn-teal{background:#00695c}.btn-blue{background:#1565c0}.btn-red{background:#c62828}.btn-amber{background:#ef6c00}
+.saved-view{flex:1;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.search-box{display:flex;gap:4px;flex-shrink:0}
+.search-box input{flex:1;padding:5px 6px;border:1px solid #8d6e63;border-radius:5px;font-size:11px;font-family:inherit}
+.filter-row{display:flex;gap:3px;flex-shrink:0}
+.f-btn{flex:1;padding:4px;font-size:10px;border:1px solid #8d6e63;background:#fff;border-radius:4px;cursor:pointer}
+.f-btn.active{background:#1b5e20;color:#fff}
+.records-list{flex:1;background:#fff;border:1px solid #8d6e63;border-radius:6px;overflow-y:auto;padding:4px;display:flex;flex-direction:column;gap:4px}
+.rec-item{border:1px solid #ccc;border-radius:5px;padding:5px 7px;background:#fafafa;display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.rec-info{flex:1;cursor:pointer}
+.rec-del{background:#c62828;color:#fff;border:none;border-radius:4px;padding:3px 6px;font-size:10px;margin-right:6px}
+.footer{background:#fff;border:1.5px solid #8d6e63;border-radius:10px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+.peshkash{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#4e342e;line-height:1.25;border-left:1.5px solid #bcaaa4;padding-left:10px}
+.author-details{flex:1;text-align:center;line-height:1.35}
+.author-name{font-size:16px;font-weight:900;color:#000}
+.author-num{font-size:15px;font-weight:900;color:#c62828;direction:ltr;letter-spacing:0.5px}
+.wa-note{font-size:12px;font-weight:900;color:#1b5e20}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:100;padding:15px}
+.modal-box{background:#fff;width:100%;max-width:340px;border-radius:10px;padding:12px;border:2px solid #1b5e20;display:flex;flex-direction:column;gap:8px}
+.modal-title{font-size:14px;font-weight:bold;color:#1b5e20;text-align:center}
+.modal-box input{width:100%;padding:7px;border:1px solid #888;border-radius:5px;font-size:13px;font-family:inherit}
+.dice-box{display:flex;justify-content:center;gap:12px;padding:15px 0}
+.dice-rod{width:34px;height:90px;background:#4e342e;border:2px solid #ffd54f;border-radius:6px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:6px 0}
+.dice-rod.spinning{animation:shake 0.12s infinite alternate;background:#2e7d32}
+.dice-rod .diamond{background:#ffd54f;width:7px;height:7px}
+@keyframes shake{0%{transform:translateY(-4px) rotate(-3deg)}100%{transform:translateY(4px) rotate(3deg)}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app-container">
+  <div class="header">
+    <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+    <div class="app-title">اعجازِ رمل</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('full', this)">مکمل زائچہ</button>
+    <button class="tab-btn" onclick="switchTab('musallas', this)">مثلث</button>
+    <button class="tab-btn" onclick="switchTab('single', this)">ایک شکل</button>
+    <button class="tab-btn" onclick="switchTab('zarb', this)">ضربِ اشکال</button>
+    <button class="tab-btn" onclick="switchTab('saved', this)">محفوظ</button>
+  </div>
+  <div class="info-bar" id="infoBar">
+    <span id="dispName">سائل: ---</span>
+    <span id="dispQuestion">سوال: ---</span>
+    <span id="dispTime" style="direction:ltr;">--:--</span>
+  </div>
+  <div class="main-area" id="view-full">
+    <div class="dots-strip" id="dotsStrip"></div>
+    <div class="zaaicha-board">
+      <div class="z-row">
+        <div class="z-house"><span class="house-num">1</span><div id="h1"></div></div>
+        <div class="z-house"><span class="house-num">2</span><div id="h2"></div></div>
+        <div class="z-house"><span class="house-num">3</span><div id="h3"></div></div>
+        <div class="z-house"><span class="house-num">4</span><div id="h4"></div></div>
+        <div class="z-house"><span class="house-num">5</span><div id="h5"></div></div>
+        <div class="z-house"><span class="house-num">6</span><div id="h6"></div></div>
+        <div class="z-house"><span class="house-num">7</span><div id="h7"></div></div>
+        <div class="z-house"><span class="house-num">8</span><div id="h8"></div></div>
+      </div>
+      <div class="z-row">
+        <div class="z-house"><span class="house-num">9</span><div id="h9"></div></div>
+        <div class="z-house"><span class="house-num">10</span><div id="h10"></div></div>
+        <div class="z-house"><span class="house-num">11</span><div id="h11"></div></div>
+        <div class="z-house"><span class="house-num">12</span><div id="h12"></div></div>
+      </div>
+      <div class="z-row">
+        <div class="z-house"><span class="house-num">13</span><div id="h13"></div></div>
+        <div class="z-house"><span class="house-num">14</span><div id="h14"></div></div>
+      </div>
+      <div class="z-row z-row-4">
+        <div class="z-house house-16-wrap"><div class="house-16-box"><span class="house-num">16</span><div id="h16"></div></div></div>
+        <div class="z-house"><span class="house-num">15</span><div id="h15"></div></div>
+      </div>
+    </div>
+    <div class="picker-grid" id="fullPicker"></div>
+    <div class="controls">
+      <button class="btn btn-teal" onclick="runQuraFull()">قرعہِ رمل</button>
+      <button class="btn btn-green" onclick="runAutoFull()">خودکار</button>
+      <button class="btn btn-blue hidden" id="btnSaveFull" onclick="openSaveModal('مکمل زائچہ')">محفوظ کریں</button>
+      <button class="btn btn-red" onclick="clearFull()">صاف کریں</button>
+    </div>
+  </div>
+  <div class="main-area hidden" id="view-musallas">
+    <div class="musallas-board">
+      <div class="musallas-box">
+        <div class="m-top">
+          <div class="m-cell"><span class="house-num">1</span><div id="m1"></div></div>
+          <div class="m-cell"><span class="house-num">2</span><div id="m2"></div></div>
+        </div>
+        <div class="m-bottom"><span class="house-num" style="color:#1565c0;">3</span><div id="m3"></div></div>
+      </div>
+    </div>
+    <div class="picker-grid" id="musallasPicker"></div>
+    <div class="controls">
+      <button class="btn btn-green" onclick="runAutoMusallas()">خودکار مثلث</button>
+      <button class="btn btn-blue hidden" id="btnSaveMusallas" onclick="openSaveModal('مثلث')">محفوظ کریں</button>
+      <button class="btn btn-red" onclick="clearMusallas()">صاف کریں</button>
+    </div>
+  </div>
+  <div class="main-area hidden" id="view-single">
+    <div class="single-board"><div class="single-box" id="singleDisplay"></div></div>
+    <div class="controls">
+      <button class="btn btn-green" onclick="runAutoSingle()">قرعہ ڈالیں</button>
+      <button class="btn btn-blue hidden" id="btnSaveSingle" onclick="openSaveModal('ایک شکل')">محفوظ کریں</button>
+      <button class="btn btn-red" onclick="clearSingle()">صاف کریں</button>
+    </div>
+  </div>
+  <div class="main-area hidden" id="view-zarb">
+    <div class="zarb-top">
+      <div class="z-slot"><span class="z-slot-label">پہلی شکل</span><div id="zSlot1"></div></div>
+      <div class="z-op">×</div>
+      <div class="z-slot"><span class="z-slot-label">دوسری شکل</span><div id="zSlot2"></div></div>
+      <div class="z-op">=</div>
+      <div class="z-slot result"><span class="z-slot-label">حاصلِ ضرب</span><div id="zSlot3"></div></div>
+    </div>
+    <div class="picker-grid compact-zarb" id="zarbPicker"></div>
+    <div class="controls"><button class="btn btn-red" onclick="clearZarb()">نیا حساب (صاف کریں)</button></div>
+  </div>
+  <div class="saved-view hidden" id="view-saved">
+    <div class="search-box">
+      <input type="text" id="searchText" placeholder="نام یا سوال تلاش کریں..." oninput="renderSavedList()">
+      <input type="date" id="searchDate" onchange="renderSavedList()" style="max-width:125px;">
+    </div>
+    <div class="filter-row">
+      <button class="f-btn active" onclick="setFilter('all', this)">سب</button>
+      <button class="f-btn" onclick="setFilter('مکمل زائچہ', this)">مکمل زائچہ</button>
+      <button class="f-btn" onclick="setFilter('مثلث', this)">مثلث</button>
+      <button class="f-btn" onclick="setFilter('ایک شکل', this)">ایک شکل</button>
+    </div>
+    <div class="records-list" id="recordsList"></div>
+    <div class="controls">
+      <button class="btn btn-blue" onclick="backupData()">بیک اپ (محفوظ فائل)</button>
+      <button class="btn btn-amber" onclick="document.getElementById('restoreFile').click()">ریسٹور (واپس لائیں)</button>
+      <input type="file" id="restoreFile" accept=".json" class="hidden" onchange="restoreData(event)">
+    </div>
+  </div>
+  <div class="footer">
+    <div class="peshkash"><span>پیشکش</span><span>و</span><span>ترتیب</span></div>
+    <div class="author-details">
+      <div class="author-name">سید اعجاز قادری</div>
+      <div class="author-num">923453232879</div>
+      <div class="wa-note">[ صرف واٹس ایپ پر رابطہ کریں ]</div>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="infoModal">
+  <div class="modal-box">
+    <div class="modal-title">محفوظ کرنے کے لیے تفصیل درج کریں</div>
+    <input type="text" id="inpName" placeholder="سائل کا نام">
+    <input type="text" id="inpQuestion" placeholder="سوال / مقصد">
+    <div class="controls">
+      <button class="btn btn-green" onclick="confirmSave()">محفوظ کریں</button>
+      <button class="btn btn-red" onclick="closeModal('infoModal')">منسوخ</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="quraModal">
+  <div class="modal-box">
+    <div class="modal-title" id="quraStatus">قرعہِ رمل ڈالا جا رہا ہے...</div>
+    <div class="dice-box">
+      <div class="dice-rod" id="rod1"></div>
+      <div class="dice-rod" id="rod2"></div>
+      <div class="dice-rod" id="rod3"></div>
+      <div class="dice-rod" id="rod4"></div>
+    </div>
+  </div>
+</div>
+<script>
+const ALL_FIGURES = Array.of(
+  "1111","2222","2111","1222",
+  "1122","2211","1212","2121",
+  "1121","2112","1211","2212",
+  "1112","2221","2122","1221"
+).map(s => s.split('').map(Number));
+
+let currentMeta = { name: '---', question: '---', time: '--:--', dateISO: '' };
+let pendingSaveType = null;
+let fullHouses = Array(16).fill(null);
+let fullDots = Array.of();
+let manualMothers = Array.of();
+let musallasHouses = Array.of(null, null, null);
+let musallasStep = 0;
+let singleHouse = null;
+let zarbSlots = Array.of(null, null, null);
+let currentFilter = 'all';
+let autoTimer = null;
+
+function getUnbiasedBit() {
+  const arr = new Uint32Array(1);
+  window.crypto.getRandomValues(arr);
+  return (arr.at(0) & 1) === 0 ? 1 : 2;
+}
+
+function generateRandomFigure() {
+  return Array.of(getUnbiasedBit(), getUnbiasedBit(), getUnbiasedBit(), getUnbiasedBit());
+}
+
+function combineFigures(f1, f2) {
+  return Array.of(
+    (f1.at(0) + f2.at(0)) % 2 === 0 ? 2 : 1,
+    (f1.at(1) + f2.at(1)) % 2 === 0 ? 2 : 1,
+    (f1.at(2) + f2.at(2)) % 2 === 0 ? 2 : 1,
+    (f1.at(3) + f2.at(3)) % 2 === 0 ? 2 : 1
+  );
+}
+
+function renderFigHTML(fig) {
+  if (!fig) return '';
+  let html = '<div class="figure">';
+  for (let r = 0; r < 4; r++) {
+    html += '<div class="fig-row"><span class="diamond"></span>';
+    if (fig.at(r) === 2) html += '<span class="diamond"></span>';
+    html += '</div>';
+  }
+  return html + '</div>';
+}
+
+function computeFullZaaicha(m1, m2, m3, m4) {
+  const h = Array.of(m1, m2, m3, m4);
+  for (let r = 0; r < 4; r++) h.push(Array.of(m1.at(r), m2.at(r), m3.at(r), m4.at(r)));
+  h.push(combineFigures(h.at(0), h.at(1)));
+  h.push(combineFigures(h.at(2), h.at(3)));
+  h.push(combineFigures(h.at(4), h.at(5)));
+  h.push(combineFigures(h.at(6), h.at(7)));
+  h.push(combineFigures(h.at(8), h.at(9)));
+  h.push(combineFigures(h.at(10), h.at(11)));
+  h.push(combineFigures(h.at(12), h.at(13)));
+  h.push(combineFigures(h.at(14), h.at(0)));
+  return h;
+}
+
+function updateDisplayFull() {
+  document.getElementById('dotsStrip').innerHTML = fullDots.map(d => `<span class="dot-group">${d === 1 ? '♦' : '♦♦'}</span>`).join('');
+  for (let i = 0; i < 16; i++) {
+    document.getElementById('h' + (i + 1)).innerHTML = renderFigHTML(fullHouses.at(i));
+  }
+  document.getElementById('btnSaveFull').classList.toggle('hidden', fullHouses.at(15) === null);
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  Array.of('full', 'musallas', 'single', 'zarb', 'saved').forEach(v => document.getElementById('view-' + v).classList.add('hidden'));
+  document.getElementById('view-' + tab).classList.remove('hidden');
+  document.getElementById('infoBar').classList.toggle('hidden', !(tab === 'full' || tab === 'musallas' || tab === 'single'));
+  if (tab === 'saved') renderSavedList();
+}
+
+function setAutoTime() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const dateStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+  let hrs = now.getHours();
+  const ampm = hrs >= 12 ? 'PM' : 'AM';
+  hrs = hrs % 12;
+  hrs = hrs ? hrs : 12;
+  const timeStr = `${pad(hrs)}:${pad(now.getMinutes())} ${ampm}`;
+  currentMeta = { name: '---', question: '---', time: `${dateStr} ${timeStr}`, dateISO: dateStr };
+  document.getElementById('dispName').textContent = 'سائل: ---';
+  document.getElementById('dispQuestion').textContent = 'سوال: ---';
+  document.getElementById('dispTime').textContent = currentMeta.time;
+}
+
+function openSaveModal(type) {
+  pendingSaveType = type;
+  document.getElementById('inpName').value = '';
+  document.getElementById('inpQuestion').value = '';
+  document.getElementById('infoModal').style.display = 'flex';
+}
+
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function runAutoFull() {
+  if (autoTimer) clearInterval(autoTimer);
+  clearFull();
+  setAutoTime();
+  let count = 0;
+  autoTimer = setInterval(() => {
+    fullDots.push(getUnbiasedBit());
+    count++;
+    if (count === 4) fullHouses.splice(0, 1, fullDots.slice(0, 4));
+    else if (count === 8) fullHouses.splice(1, 1, fullDots.slice(4, 8));
+    else if (count === 12) fullHouses.splice(2, 1, fullDots.slice(8, 12));
+    else if (count === 16) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+      fullHouses = computeFullZaaicha(fullDots.slice(0,4), fullDots.slice(4,8), fullDots.slice(8,12), fullDots.slice(12,16));
+    }
+    updateDisplayFull();
+  }, 90);
+}
+
+function runQuraFull() {
+  if (autoTimer) clearInterval(autoTimer);
+  clearFull();
+  setAutoTime();
+  const modal = document.getElementById('quraModal');
+  const rods = Array.of(document.getElementById('rod1'), document.getElementById('rod2'), document.getElementById('rod3'), document.getElementById('rod4'));
+  modal.style.display = 'flex';
+  rods.forEach(r => r.classList.add('spinning'));
+  const fm = Array.of(generateRandomFigure(), generateRandomFigure(), generateRandomFigure(), generateRandomFigure());
+  let ticks = 0;
+  const interval = setInterval(() => {
+    ticks++;
+    for (let i = 0; i < 4; i++) {
+      if (ticks < 10 + i * 5) rods.at(i).innerHTML = renderFigHTML(generateRandomFigure());
+      else { rods.at(i).classList.remove('spinning'); rods.at(i).innerHTML = renderFigHTML(fm.at(i)); }
+    }
+    if (ticks >= 28) {
+      clearInterval(interval);
+      setTimeout(() => {
+        closeModal('quraModal');
+        fullDots = Array.of(...fm.at(0), ...fm.at(1), ...fm.at(2), ...fm.at(3));
+        fullHouses = computeFullZaaicha(fm.at(0), fm.at(1), fm.at(2), fm.at(3));
+        updateDisplayFull();
+      }, 400);
+    }
+  }, 80);
+}
+
+function selectManualMother(fig) {
+  if (autoTimer || manualMothers.length >= 4) return;
+  if (manualMothers.length === 0) setAutoTime();
+  manualMothers.push(Array.of(...fig));
+  fullHouses.splice(manualMothers.length - 1, 1, Array.of(...fig));
+  fullDots = manualMothers.flat();
+  if (manualMothers.length === 4) fullHouses = computeFullZaaicha(manualMothers.at(0), manualMothers.at(1), manualMothers.at(2), manualMothers.at(3));
+  updateDisplayFull();
+}
+
+function clearFull() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } fullHouses = Array(16).fill(null); fullDots = Array.of(); manualMothers = Array.of(); updateDisplayFull(); }
+function updateDisplayMusallas() {
+  document.getElementById('m1').innerHTML = renderFigHTML(musallasHouses.at(0));
+  document.getElementById('m2').innerHTML = renderFigHTML(musallasHouses.at(1));
+  document.getElementById('m3').innerHTML = renderFigHTML(musallasHouses.at(2));
+  document.getElementById('btnSaveMusallas').classList.toggle('hidden', musallasHouses.at(2) === null);
+}
+
+function runAutoMusallas() {
+  setAutoTime();
+  const f1 = generateRandomFigure();
+  const f2 = generateRandomFigure();
+  musallasHouses = Array.of(f1, f2, combineFigures(f1, f2));
+  musallasStep = 2;
+  updateDisplayMusallas();
+}
+
+function selectMusallasFigure(fig) {
+  if (musallasStep >= 2) clearMusallas();
+  if (musallasStep === 0) setAutoTime();
+  musallasHouses.splice(musallasStep, 1, Array.of(...fig));
+  musallasStep++;
+  if (musallasStep === 2) musallasHouses.splice(2, 1, combineFigures(musallasHouses.at(0), musallasHouses.at(1)));
+  updateDisplayMusallas();
+}
+
+function clearMusallas() { musallasHouses = Array.of(null, null, null); musallasStep = 0; updateDisplayMusallas(); }
+
+function runAutoSingle() {
+  setAutoTime();
+  singleHouse = generateRandomFigure();
+  document.getElementById('singleDisplay').innerHTML = renderFigHTML(singleHouse);
+  document.getElementById('btnSaveSingle').classList.remove('hidden');
+}
+
+function clearSingle() { singleHouse = null; document.getElementById('singleDisplay').innerHTML = ''; document.getElementById('btnSaveSingle').classList.add('hidden'); }
+
+function selectZarbFigure(fig) {
+  if (zarbSlots.at(0) !== null && zarbSlots.at(1) !== null) clearZarb();
+  if (zarbSlots.at(0) === null) {
+    zarbSlots.splice(0, 1, Array.of(...fig));
+    document.getElementById('zSlot1').innerHTML = renderFigHTML(fig);
+  } else if (zarbSlots.at(1) === null) {
+    zarbSlots.splice(1, 1, Array.of(...fig));
+    document.getElementById('zSlot2').innerHTML = renderFigHTML(fig);
+    const res = combineFigures(zarbSlots.at(0), zarbSlots.at(1));
+    zarbSlots.splice(2, 1, res);
+    document.getElementById('zSlot3').innerHTML = renderFigHTML(res);
+  }
+}
+
+function clearZarb() {
+  zarbSlots = Array.of(null, null, null);
+  document.getElementById('zSlot1').innerHTML = '';
+  document.getElementById('zSlot2').innerHTML = '';
+  document.getElementById('zSlot3').innerHTML = '';
+}
+
+function initPickers() {
+  const fullGrid = document.getElementById('fullPicker');
+  const musGrid = document.getElementById('musallasPicker');
+  const zarbGrid = document.getElementById('zarbPicker');
+  ALL_FIGURES.forEach(fig => {
+    const b1 = document.createElement('button');
+    b1.className = 'pick-btn';
+    b1.innerHTML = renderFigHTML(fig);
+    b1.onclick = () => selectManualMother(fig);
+    fullGrid.appendChild(b1);
+
+    const b2 = document.createElement('button');
+    b2.className = 'pick-btn';
+    b2.innerHTML = renderFigHTML(fig);
+    b2.onclick = () => selectMusallasFigure(fig);
+    musGrid.appendChild(b2);
+
+    const b3 = document.createElement('button');
+    b3.className = 'pick-btn';
+    b3.innerHTML = renderFigHTML(fig);
+    b3.onclick = () => selectZarbFigure(fig);
+    zarbGrid.appendChild(b3);
+  });
+}
+
+const STORAGE_KEY = 'ijaz_raml_records_v1';
+
+function getRecords() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || Array.of(); } catch (e) { return Array.of(); }
+}
+
+function confirmSave() {
+  const n = document.getElementById('inpName').value.trim() || 'نامعلوم';
+  const q = document.getElementById('inpQuestion').value.trim() || 'عام سوال';
+  currentMeta.name = n;
+  currentMeta.question = q;
+  document.getElementById('dispName').textContent = 'سائل: ' + n;
+  document.getElementById('dispQuestion').textContent = 'سوال: ' + q;
+  closeModal('infoModal');
+
+  let payload = null;
+  if (pendingSaveType === 'مکمل زائچہ') payload = { houses: fullHouses, dots: fullDots };
+  else if (pendingSaveType === 'مثلث') payload = { houses: musallasHouses };
+  else if (pendingSaveType === 'ایک شکل') payload = { house: singleHouse };
+
+  const rec = { id: Date.now(), type: pendingSaveType, name: n, question: q, time: currentMeta.time, dateISO: currentMeta.dateISO, data: payload };
+  const list = getRecords();
+  list.unshift(rec);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  alert('زائچہ کامیابی سے محفوظ ہو گیا ہے!');
+}
+
+function setFilter(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSavedList();
+}
+
+function renderSavedList() {
+  const query = document.getElementById('searchText').value.trim().toLowerCase();
+  const dateQ = document.getElementById('searchDate').value;
+  const container = document.getElementById('recordsList');
+  const list = getRecords().filter(r => {
+    const matchType = currentFilter === 'all' || r.type === currentFilter;
+    const matchText = !query || r.name.toLowerCase().includes(query) || r.question.toLowerCase().includes(query);
+    const matchDate = !dateQ || r.dateISO === dateQ;
+    return matchType && matchText && matchDate;
+  });
+  if (list.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:#777;padding:20px;font-size:12px;">کوئی محفوظ ریکارڈ نہیں ملا</div>';
+    return;
+  }
+  container.innerHTML = '';
+  list.forEach(r => {
+    const div = document.createElement('div');
+    div.className = 'rec-item';
+    div.innerHTML = `<div class="rec-info" onclick="loadRecord(${r.id})"><div style="font-weight:bold;color:#1b5e20;">${r.name} <span style="font-size:10px;color:#555;">(${r.type})</span></div><div style="color:#333;">${r.question}</div><div style="font-size:9px;color:#777;direction:ltr;text-align:right;">${r.time}</div></div><button class="rec-del" onclick="deleteRecord(${r.id})">حذف</button>`;
+    container.appendChild(div);
+  });
+}
+
+function loadRecord(id) {
+  const rec = getRecords().find(r => r.id === id);
+  if (!rec) return;
+  currentMeta = { name: rec.name, question: rec.question, time: rec.time, dateISO: rec.dateISO };
+  document.getElementById('dispName').textContent = 'سائل: ' + rec.name;
+  document.getElementById('dispQuestion').textContent = 'سوال: ' + rec.question;
+  document.getElementById('dispTime').textContent = rec.time;
+  const tabs = document.querySelectorAll('.tab-btn');
+  if (rec.type === 'مکمل زائچہ') {
+    fullHouses = rec.data.houses; fullDots = rec.data.dots; updateDisplayFull(); switchTab('full', tabs.item(0));
+  } else if (rec.type === 'مثلث') {
+    musallasHouses = rec.data.houses; musallasStep = 2; updateDisplayMusallas(); switchTab('musallas', tabs.item(1));
+  } else if (rec.type === 'ایک شکل') {
+    singleHouse = rec.data.house; document.getElementById('singleDisplay').innerHTML = renderFigHTML(singleHouse); document.getElementById('btnSaveSingle').classList.remove('hidden'); switchTab('single', tabs.item(2));
+  }
+}
+
+function deleteRecord(id) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(getRecords().filter(r => r.id !== id)));
+  renderSavedList();
+}
+
+function backupData() {
+  const blob = new Blob(Array.of(JSON.stringify(getRecords())), { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'ijaz_raml_backup.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function restoreData(event) {
+  const file = event.target.files.item(0);
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (Array.isArray(imported)) { localStorage.setItem(STORAGE_KEY, JSON.stringify(imported)); renderSavedList(); alert('بیک اپ کامیابی سے بحال ہو گیا ہے!'); }
+    } catch (err) { alert('فائل درست نہیں ہے۔'); }
+  };
+  reader.readAsText(file);
+}
+
+initPickers();
+</script>
+</body>
+</html>
