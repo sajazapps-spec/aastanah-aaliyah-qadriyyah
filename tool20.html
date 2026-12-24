@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ستارہ شناس</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Tahoma, Arial, sans-serif;
+    user-select: none;
+  }
+  html, body {
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: #f4f7f5;
+    color: #111;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  header {
+    background-color: #ffffff;
+    border-bottom: 3px solid #1b5e20;
+    padding: 4px 10px 6px 10px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .bismillah {
+    color: #1b5e20;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1.3;
+  }
+  .app-title {
+    color: #b71c1c;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.25;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 5px 10px;
+    background-color: #e8f5e9;
+    border-bottom: 1px solid #c8e6c9;
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 6px 4px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 2px solid #1b5e20;
+    border-radius: 8px;
+    background-color: #1b5e20;
+    color: #ffffff;
+    cursor: pointer;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background-color: #ffca28;
+    color: #000000;
+    border-color: #1b5e20;
+  }
+  main {
+    flex: 1;
+    padding: 6px 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card {
+    background-color: #ffffff;
+    border: 2px solid #1b5e20;
+    border-radius: 12px;
+    padding: 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+  .hidden {
+    display: none !important;
+  }
+  .input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #1b5e20;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 17px;
+    font-weight: bold;
+    border: 2px solid #2e7d32;
+    border-radius: 8px;
+    background-color: #fafafa;
+    color: #000000;
+    outline: none;
+    user-select: text;
+  }
+  input[type="text"]:focus {
+    background-color: #fffde7;
+    border-color: #b71c1c;
+  }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+  }
+  .btn {
+    flex: 1;
+    padding: 8px 6px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-backspace {
+    background-color: #0d47a1;
+  }
+  .btn-clear {
+    background-color: #c62828;
+  }
+  .btn-calc {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background-color: #1b5e20;
+    color: #ffffff;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 2px;
+  }
+  .btn-save {
+    background-color: #2e7d32;
+  }
+  .btn-back {
+    background-color: #455a64;
+  }
+  .result-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    height: 100%;
+    gap: 8px;
+  }
+  .result-box {
+    background-color: #ffffff;
+    border: 2px solid #1b5e20;
+    border-radius: 10px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    flex: 1;
+  }
+  .wazifa-svg {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-bottom: 1.5px dashed #1b5e20;
+    padding-bottom: 6px;
+  }
+  .info-line {
+    font-size: 21px;
+    font-weight: bold;
+    color: #111111;
+    line-height: 1.5;
+  }
+  .star-bracket {
+    color: #1b5e20;
+    font-weight: bold;
+    font-size: 23px;
+  }
+  .star-name {
+    color: #d50000;
+    font-weight: bold;
+    font-size: 23px;
+  }
+  .count-line {
+    font-size: 21px;
+    font-weight: bold;
+    color: #1b5e20;
+  }
+  .count-num {
+    color: #000000;
+    font-size: 22px;
+    font-weight: bold;
+  }
+  .calc-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .stat-box {
+    border: 1.5px solid #1b5e20;
+    border-radius: 8px;
+    padding: 5px;
+    text-align: center;
+    background-color: #f9fbe7;
+  }
+  .stat-title {
+    font-size: 13px;
+    color: #1b5e20;
+    font-weight: bold;
+  }
+  .stat-val {
+    font-size: 16px;
+    color: #b71c1c;
+    font-weight: bold;
+  }
+  .letters-breakdown {
+    flex: 1;
+    border: 1.5px solid #c8e6c9;
+    border-radius: 8px;
+    padding: 6px;
+    background-color: #ffffff;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .letter-chip {
+    display: inline-block;
+    border: 1px solid #1b5e20;
+    border-radius: 5px;
+    padding: 1px 5px;
+    margin: 2px;
+    background-color: #e8f5e9;
+    font-weight: bold;
+    font-size: 13px;
+  }
+  .record-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .record-list {
+    flex: 1;
+    border: 1.5px solid #1b5e20;
+    border-radius: 8px;
+    padding: 6px;
+    overflow-y: auto;
+    background-color: #fafafa;
+  }
+  .record-item {
+    border-bottom: 1px solid #ccc;
+    padding: 6px 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .del-btn {
+    background-color: #c62828;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    min-width: 55px;
+  }
+  .del-btn.confirm-del {
+    background-color: #e65100;
+    border: 1.5px solid #000;
+  }
+  footer {
+    background-color: #ffffff;
+    border-top: 2px solid #1b5e20;
+    padding: 4px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .footer-box-side {
+    border: 1.5px solid #1b5e20;
+    border-radius: 8px;
+    padding: 3px 6px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+    color: #1b5e20;
+    min-width: 65px;
+    line-height: 1.25;
+  }
+  .footer-box-date {
+    border-color: #f9a825;
+    color: #5d4037;
+  }
+  .footer-box-center {
+    flex: 1;
+    border: 1.5px solid #1b5e20;
+    border-radius: 8px;
+    padding: 3px 6px;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .dev-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: #000000;
+  }
+  .dev-phone {
+    font-size: 12px;
+    font-weight: bold;
+    color: #b71c1c;
+    direction: ltr;
+  }
+  .dev-note {
+    font-size: 11px;
+    font-weight: bold;
+    color: #1b5e20;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+  <div class="app-title">ستارہ شناس</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" id="tabBtn1" onclick="switchTab(1)">استخراج و عمل</button>
+  <button class="tab-btn" id="tabBtn2" onclick="switchTab(2)">تفصیلی حساب</button>
+  <button class="tab-btn" id="tabBtn3" onclick="switchTab(3)">محفوظ ریکارڈ</button>
+</div>
+
+<main>
+  <!-- Tab 1 -->
+  <div id="tab1" class="card">
+    <div id="inputScreen" class="input-section">
+      <div class="btn-row">
+        <button type="button" class="btn btn-backspace" onmousedown="event.preventDefault(); deleteOneChar();">ایک حرف مٹائیں ⌫</button>
+        <button type="button" class="btn btn-clear" onmousedown="event.preventDefault(); clearAllInputs();">مکمل صاف کریں</button>
+      </div>
+      <div class="input-group">
+        <label for="userName">سائل کا نام لکھیں:</label>
+        <input type="text" id="userName" placeholder="یہاں نام لکھیں..." onfocus="activeInput='userName'">
+      </div>
+      <div class="input-group">
+        <label for="motherName">والدہ کا نام لکھیں:</label>
+        <input type="text" id="motherName" placeholder="یہاں والدہ کا نام لکھیں..." onfocus="activeInput='motherName'">
+      </div>
+      <button type="button" class="btn-calc" onclick="calculateStar()">حساب کریں اور عمل دیکھیں</button>
+    </div>
+
+    <div id="resultScreen" class="result-wrapper hidden">
+      <div class="result-box">
+        <!-- SVG layer method so Arabic letters stay connected in black and diacritics align perfectly in red -->
+        <svg class="wazifa-svg" viewBox="0 0 360 115" xmlns="http://www.w3.org/2000/svg">
+          <!-- Line 1: Red Harakat Layer -->
+          <text x="180" y="45" text-anchor="middle" direction="rtl" font-family="serif" font-size="31" font-weight="bold" fill="#d50000">يَا مَالِكَ الْمُلْكِ ذُو الْجَلَالِ</text>
+          <!-- Line 1: Black Base Letters Layer (hides black harakat by matching exact position) -->
+          <text x="180" y="45" text-anchor="middle" direction="rtl" font-family="serif" font-size="31" font-weight="bold" fill="#000000">يا مالك الملك ذو الجلال</text>
+
+          <!-- Line 2: Red Harakat Layer -->
+          <text x="180" y="95" text-anchor="middle" direction="rtl" font-family="serif" font-size="31" font-weight="bold" fill="#d50000">وَالْإِكْرَامِ</text>
+          <!-- Line 2: Black Base Letters Layer -->
+          <text x="180" y="95" text-anchor="middle" direction="rtl" font-family="serif" font-size="31" font-weight="bold" fill="#000000">والإكرام</text>
+        </svg>
+
+        <div class="info-line">
+          ستارہ: <span class="star-bracket">( <span class="star-name" id="resStarName">-</span> )</span>
+        </div>
+        <div class="count-line">
+          تعداد: <span class="count-num">ایک ہزار</span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-save" onclick="saveCurrentRecord()">محفوظ کریں</button>
+        <button type="button" class="btn btn-back" onclick="backToInput()">واپس جائیں</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2 -->
+  <div id="tab2" class="card hidden">
+    <div class="calc-summary">
+      <div class="stat-box">
+        <div class="stat-title">سائل کے نام کے اعداد</div>
+        <div class="stat-val" id="calcUserTotal">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">والدہ کے نام کے اعداد</div>
+        <div class="stat-val" id="calcMotherTotal">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">کل مجموعہ اور باقی عدد</div>
+        <div class="stat-val" id="calcGrandTotal">0 (باقی: 0)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">برج اور حاکم ستارہ</div>
+        <div class="stat-val" id="calcBurjStar">-</div>
+      </div>
+    </div>
+    <div class="letters-breakdown" id="lettersDetail">
+      پہلے ٹیب میں نام اور والدہ کا نام لکھ کر حساب کریں تاکہ یہاں مکمل ابجدِ قمری تفصیل ظاہر ہو سکے۔
+    </div>
+  </div>
+
+  <!-- Tab 3 -->
+  <div id="tab3" class="card hidden">
+    <div class="record-controls">
+      <input type="text" id="searchRecord" placeholder="محفوظ نام تلاش کریں..." oninput="renderRecords()" style="padding:6px 10px; font-size:15px;">
+      <div class="btn-row">
+        <button type="button" class="btn btn-save" style="padding:7px; font-size:14px;" onclick="exportBackup()">بیک اپ ڈاؤن لوڈ</button>
+        <button type="button" class="btn btn-backspace" style="padding:7px; font-size:14px;" onclick="document.getElementById('importFile').click()">بیک اپ بحال کریں</button>
+        <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)">
+      </div>
+    </div>
+    <div class="record-list" id="recordList"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-box-side">پیشکش<br>و<br>ترتیب</div>
+  <div class="footer-box-center">
+    <div class="dev-name">سید اعجاز قادری</div>
+    <div class="dev-phone">923453232879</div>
+    <div class="dev-note">[ صرف واٹس ایپ پر رابطہ کریں ]</div>
+  </div>
+  <div class="footer-box-side footer-box-date">دسمبر<br>2026</div>
+</footer>
+
+<script>
+  const abjadMap = {
+    'ا': 1, 'آ': 1, 'أ': 1, 'ء': 1,
+    'ب': 2, 'پ': 2,
+    'ج': 3, 'چ': 3,
+    'د': 4, 'ڈ': 4,
+    'ہ': 5, 'ۂ': 5, 'ۃ': 5, 'ھ': 5,
+    'و': 6, 'ؤ': 6,
+    'ز': 7, 'ژ': 7,
+    'ح': 8,
+    'ط': 9,
+    'ی': 10, 'ئ': 10, 'ے': 10, 'ۓ': 10,
+    'ک': 20, 'گ': 20,
+    'ل': 30,
+    'م': 40,
+    'ن': 50, 'ں': 50,
+    'س': 60,
+    'ع': 70,
+    'ف': 80,
+    'ص': 90,
+    'ق': 100,
+    'ر': 200, 'ڑ': 200,
+    'ش': 300,
+    'ت': 400, 'ٹ': 400,
+    'ث': 500,
+    'خ': 600,
+    'ذ': 700,
+    'ض': 800,
+    'ظ': 900,
+    'غ': 1000
+  };
+
+  const burjData = {
+    1:  { burj: 'حمل',   star: 'مریخ' },
+    2:  { burj: 'ثور',   star: 'زہرہ' },
+    3:  { burj: 'جوزا',  star: 'عطارد' },
+    4:  { burj: 'سرطان', star: 'قمر' },
+    5:  { burj: 'اسد',   star: 'شمس' },
+    6:  { burj: 'سنبلہ', star: 'عطارد' },
+    7:  { burj: 'میزان', star: 'زہرہ' },
+    8:  { burj: 'عقرب',  star: 'مریخ' },
+    9:  { burj: 'قوس',   star: 'مشتری' },
+    10: { burj: 'جدی',   star: 'زحل' },
+    11: { burj: 'دلو',   star: 'زحل' },
+    12: { burj: 'حوت',   star: 'مشتری' }
+  };
+
+  let activeInput = 'userName';
+  let currentCalc = null;
+  let pendingDeleteId = null;
+
+  function switchTab(num) {
+    pendingDeleteId = null;
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById('tab' + i).classList.add('hidden');
+      document.getElementById('tabBtn' + i).classList.remove('active');
+    }
+    document.getElementById('tab' + num).classList.remove('hidden');
+    document.getElementById('tabBtn' + num).classList.add('active');
+    if (num === 3) renderRecords();
+  }
+
+  function deleteOneChar() {
+    const el = document.getElementById(activeInput);
+    if (el && el.value.length > 0) {
+      el.value = el.value.slice(0, -1);
+      el.focus();
+    }
+  }
+
+  function clearAllInputs() {
+    document.getElementById('userName').value = '';
+    document.getElementById('motherName').value = '';
+    currentCalc = null;
+    document.getElementById('calcUserTotal').innerText = '0';
+    document.getElementById('calcMotherTotal').innerText = '0';
+    document.getElementById('calcGrandTotal').innerText = '0 (باقی: 0)';
+    document.getElementById('calcBurjStar').innerText = '-';
+    document.getElementById('lettersDetail').innerHTML = 'پہلے ٹیب میں نام اور والدہ کا نام لکھ کر حساب کریں تاکہ یہاں مکمل ابجدِ قمری تفصیل ظاہر ہو سکے۔';
+    document.getElementById('userName').focus();
+  }
+
+  function getAbjadDetails(text) {
+    let total = 0;
+    let chips = [];
+    for (let ch of text) {
+      if (abjadMap.hasOwnProperty(ch)) {
+        let val = abjadMap[ch];
+        total += val;
+        chips.push(`<span class="letter-chip">${ch} = ${val}</span>`);
+      }
+    }
+    return { total, chips: chips.join(' ') };
+  }
+
+  function calculateStar() {
+    const uName = document.getElementById('userName').value.trim();
+    const mName = document.getElementById('motherName').value.trim();
+    if (!uName || !mName) {
+      alert('براہِ کرم سائل کا نام اور والدہ کا نام دونوں درج کریں۔');
+      return;
+    }
+
+    const uRes = getAbjadDetails(uName);
+    const mRes = getAbjadDetails(mName);
+    const grandTotal = uRes.total + mRes.total;
+    if (grandTotal === 0) {
+      alert('براہِ کرم درست اردو حروف میں نام درج کریں۔');
+      return;
+    }
+
+    let rem = grandTotal % 12;
+    if (rem === 0) rem = 12;
+
+    const info = burjData[rem];
+    currentCalc = {
+      id: Date.now(),
+      uName,
+      mName,
+      uTotal: uRes.total,
+      mTotal: mRes.total,
+      grandTotal,
+      rem,
+      burj: info.burj,
+      star: info.star
+    };
+
+    document.getElementById('resStarName').innerText = info.star;
+
+    document.getElementById('calcUserTotal').innerText = uRes.total;
+    document.getElementById('calcMotherTotal').innerText = mRes.total;
+    document.getElementById('calcGrandTotal').innerText = `${grandTotal} (باقی: ${rem})`;
+    document.getElementById('calcBurjStar').innerText = `${info.burj} — ${info.star}`;
+
+    document.getElementById('lettersDetail').innerHTML = `
+      <div style="margin-bottom:6px;"><strong style="color:#1b5e20;">سائل (${uName}):</strong><br>${uRes.chips}</div>
+      <div><strong style="color:#1b5e20;">والدہ (${mName}):</strong><br>${mRes.chips}</div>
+    `;
+
+    document.getElementById('inputScreen').classList.add('hidden');
+    document.getElementById('resultScreen').classList.remove('hidden');
+  }
+
+  function backToInput() {
+    document.getElementById('resultScreen').classList.add('hidden');
+    document.getElementById('inputScreen').classList.remove('hidden');
+  }
+
+  function saveCurrentRecord() {
+    if (!currentCalc) return;
+    let records = JSON.parse(localStorage.getItem('sitara_shanas_records') || '[]');
+    records.unshift(currentCalc);
+    localStorage.setItem('sitara_shanas_records', JSON.stringify(records));
+    alert('ریکارڈ کامیابی سے محفوظ ہو گیا ہے۔');
+  }
+
+  function renderRecords() {
+    const query = document.getElementById('searchRecord').value.trim();
+    const listEl = document.getElementById('recordList');
+    let records = JSON.parse(localStorage.getItem('sitara_shanas_records') || '[]');
+    if (query) {
+      records = records.filter(r => r.uName.includes(query) || r.mName.includes(query) || r.star.includes(query) || r.burj.includes(query));
+    }
+    if (records.length === 0) {
+      listEl.innerHTML = '<div style="text-align:center; padding:15px; color:#666; font-weight:bold;">کوئی محفوظ ریکارڈ موجود نہیں ہے۔</div>';
+      return;
+    }
+    listEl.innerHTML = records.map(r => {
+      const isPending = (pendingDeleteId === r.id);
+      return `
+        <div class="record-item">
+          <div>
+            <div style="color:#000;">${r.uName} بن/بنت ${r.mName}</div>
+            <div style="color:#1b5e20; font-size:13px;">برج: ${r.burj} | ستارہ: <span style="color:#d50000;">${r.star}</span> (اعداد: ${r.grandTotal})</div>
+          </div>
+          <button type="button" class="del-btn ${isPending ? 'confirm-del' : ''}" onclick="handleDeleteClick(${r.id})">
+            ${isPending ? 'تصدیق کریں؟' : 'حذف'}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function handleDeleteClick(id) {
+    if (pendingDeleteId === id) {
+      let records = JSON.parse(localStorage.getItem('sitara_shanas_records') || '[]');
+      records = records.filter(r => r.id !== id);
+      localStorage.setItem('sitara_shanas_records', JSON.stringify(records));
+      pendingDeleteId = null;
+      renderRecords();
+    } else {
+      pendingDeleteId = id;
+      renderRecords();
+    }
+  }
+
+  function exportBackup() {
+    const data = localStorage.getItem('sitara_shanas_records') || '[]';
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sitara_shanas_backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (Array.isArray(parsed)) {
+          localStorage.setItem('sitara_shanas_records', JSON.stringify(parsed));
+          pendingDeleteId = null;
+          renderRecords();
+          alert('بیک اپ کامیابی سے بحال ہو گیا ہے۔');
+        }
+      } catch (err) {
+        alert('فائل درست نہیں ہے۔');
+      }
+    };
+    reader.readAsText(file);
+  }
+</script>
+</body>
+</html>
