@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>طلسم تسخیر - سید اعجاز قادری</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: #f4f7f5;
+    color: #111;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  .header {
+    flex-shrink: 0;
+    background: #ffffff;
+    border-bottom: 2px solid #0b6623;
+    text-align: center;
+    padding: 6px 8px 4px 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+  }
+  .bismillah {
+    color: #0b6623;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .app-title {
+    color: #b71c1c;
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.3;
+  }
+
+  /* Navigation Tabs */
+  .tabs {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    padding: 6px 8px;
+    background: #e8efe9;
+    border-bottom: 2px solid #c5d6c8;
+  }
+  .tab-btn {
+    background: #0b6623;
+    color: #ffffff;
+    border: 2px solid #084d1a;
+    border-radius: 8px;
+    padding: 7px 4px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tab-btn.span-2 {
+    grid-column: span 2;
+  }
+  .tab-btn.active {
+    background: #f5c518;
+    color: #111111;
+    border-color: #b38b00;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+
+  /* Main Content Area */
+  .main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tab-pane {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+  .tab-pane.active {
+    display: flex;
+  }
+
+  /* Cards & Inputs */
+  .card {
+    background: #ffffff;
+    border: 2px solid #0b6623;
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .card-gold {
+    background: #fffdf2;
+    border: 2px solid #c99a00;
+  }
+  .card-red {
+    background: #fff5f5;
+    border: 2px solid #b71c1c;
+  }
+  .label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0b6623;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  input[type="text"], select {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 16px;
+    font-weight: 800;
+    border: 2px solid #2e5c38;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #111;
+    text-align: center;
+  }
+  input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: #b71c1c;
+    background: #fffef7;
+  }
+
+  /* Mode Switch */
+  .mode-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .mode-btn {
+    padding: 7px 6px;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 8px;
+    border: 2px solid #0b6623;
+    background: #ffffff;
+    color: #0b6623;
+    cursor: pointer;
+  }
+  .mode-btn.active {
+    background: #0b6623;
+    color: #ffffff;
+  }
+
+  /* Action Buttons */
+  .btn-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 6px;
+  }
+  .btn-primary {
+    background: #9e1414;
+    color: #ffffff;
+    border: 2px solid #6e0b0b;
+    border-radius: 8px;
+    padding: 9px;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    background: #333333;
+    color: #ffffff;
+    border: 2px solid #111111;
+    border-radius: 8px;
+    padding: 9px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-green {
+    background: #0b6623;
+    color: #ffffff;
+    border: 2px solid #074718;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Stat Boxes */
+  .stat-box {
+    border: 2px solid #0b6623;
+    border-radius: 8px;
+    padding: 6px;
+    text-align: center;
+    background: #ffffff;
+  }
+  .stat-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #333;
+  }
+  .stat-val {
+    font-size: 20px;
+    font-weight: 900;
+    color: #0b6623;
+    margin-top: 2px;
+  }
+  .stat-val.red {
+    color: #b71c1c;
+  }
+
+  .banner-msg {
+    background: #fff9db;
+    border: 2px solid #c99a00;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 900;
+    color: #7a5800;
+  }
+
+  /* Asma Combo Cards */
+  .combo-card {
+    border: 2px solid #0b6623;
+    border-radius: 9px;
+    padding: 8px;
+    background: #ffffff;
+    margin-bottom: 6px;
+  }
+  .combo-card.selected {
+    border-color: #b71c1c;
+    background: #fff8f8;
+    box-shadow: 0 0 0 2px rgba(183,28,28,0.2);
+  }
+  .combo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 4px;
+  }
+  .combo-badge {
+    background: #0b6623;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .combo-select-btn {
+    background: #f5c518;
+    color: #111;
+    border: 1.5px solid #9e7b00;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .combo-card.selected .combo-select-btn {
+    background: #b71c1c;
+    color: #fff;
+    border-color: #7f0000;
+  }
+  .asma-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+  }
+  .asma-pill {
+    border: 1.5px solid #0b6623;
+    background: #f2f9f4;
+    color: #0b6623;
+    padding: 4px 8px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  /* Naqsh Grid */
+  .naqsh-wrapper {
+    background: #ffffff;
+    border: 2px solid #111;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+  .naqsh-top-bismillah {
+    font-size: 15px;
+    font-weight: 900;
+    color: #111;
+    margin-bottom: 6px;
+  }
+  .naqsh-table {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .naqsh-table td {
+    border: 2.5px solid #111;
+    height: 46px;
+    font-size: 20px;
+    font-weight: 900;
+    text-align: center;
+    vertical-align: middle;
+    color: #111;
+    background: #fff;
+  }
+  .naqsh-footer-text {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 900;
+    color: #111;
+    line-height: 1.5;
+  }
+
+  /* Mini Chaal Grid */
+  .chaal-table {
+    width: 170px;
+    margin: 6px auto 0 auto;
+    border-collapse: collapse;
+    table-layout: fixed;
+    direction: rtl;
+  }
+  .chaal-table td {
+    border: 2px solid #0b6623;
+    height: 32px;
+    font-size: 15px;
+    font-weight: 900;
+    text-align: center;
+    vertical-align: middle;
+    color: #0b6623;
+    background: #f6fbf7;
+  }
+
+  /* Records */
+  .record-item {
+    border: 2px solid #0b6623;
+    border-radius: 8px;
+    padding: 8px;
+    background: #fff;
+    margin-bottom: 6px;
+  }
+  .record-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 900;
+    color: #111;
+  }
+  .record-sub {
+    font-size: 13px;
+    font-weight: 700;
+    color: #444;
+    margin-top: 3px;
+  }
+  .record-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .btn-sm {
+    flex: 1;
+    padding: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+  }
+
+  /* Confirm Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.show {
+    display: flex;
+  }
+  .modal-box {
+    background: #fff;
+    border: 3px solid #b71c1c;
+    border-radius: 12px;
+    padding: 16px;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+  }
+  .modal-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #b71c1c;
+    margin-bottom: 8px;
+  }
+  .modal-desc {
+    font-size: 15px;
+    font-weight: 800;
+    color: #222;
+    margin-bottom: 14px;
+  }
+
+  /* Footer */
+  .footer {
+    flex-shrink: 0;
+    background: #ffffff;
+    border-top: 2px solid #0b6623;
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .footer-right {
+    border: 2px solid #0b6623;
+    border-radius: 8px;
+    padding: 3px 7px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 900;
+    color: #0b6623;
+    line-height: 1.25;
+    background: #f4fbf6;
+  }
+  .footer-center {
+    flex: 1;
+    border: 2px solid #222;
+    border-radius: 8px;
+    padding: 3px 6px;
+    text-align: center;
+    background: #fff;
+  }
+  .footer-name {
+    font-size: 14px;
+    font-weight: 900;
+    color: #111;
+    line-height: 1.2;
+  }
+  .footer-phone {
+    font-size: 13px;
+    font-weight: 900;
+    color: #b71c1c;
+    line-height: 1.2;
+    direction: ltr;
+  }
+  .footer-wa {
+    font-size: 11px;
+    font-weight: 800;
+    color: #0b6623;
+    line-height: 1.2;
+  }
+  .footer-left {
+    border: 2px solid #c99a00;
+    border-radius: 8px;
+    padding: 3px 7px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: #8a5a00;
+    line-height: 1.25;
+    background: #fffdf2;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+    <div class="app-title">طلسم تسخیر</div>
+  </div>
+
+  <!-- 5 Navigation Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab1', this)">حساب کتاب</button>
+    <button class="tab-btn" onclick="switchTab('tab2', this)">اسماء و عمل</button>
+    <button class="tab-btn" onclick="switchTab('tab3', this)">نقش مربع</button>
+    <button class="tab-btn" onclick="switchTab('tab4', this)">محفوظ ریکارڈ</button>
+    <button class="tab-btn span-2" onclick="switchTab('tab5', this)">اسماء الحسنیٰ کیلکولیٹر</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <!-- TAB 1: Hisab Kitab -->
+    <div id="tab1" class="tab-pane active">
+      <div class="card">
+        <div class="row-2">
+          <div>
+            <span class="label">طالب کا نام:</span>
+            <input type="text" id="talibName" placeholder="نام لکھیں">
+          </div>
+          <div>
+            <span class="label">والدہ کا نام:</span>
+            <input type="text" id="talibMother" placeholder="والدہ کا نام">
+          </div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <span class="label">مطلوب کی نوعیت منتخب کریں:</span>
+          <div class="mode-group">
+            <button type="button" id="modePersonBtn" class="mode-btn" onclick="setMode('person')">مطلوب (شخص معہ والدہ)</button>
+            <button type="button" id="modePurposeBtn" class="mode-btn active" onclick="setMode('purpose')">کوئی مقصد / حاجت</button>
+          </div>
+        </div>
+
+        <div id="personInputs" class="row-2" style="margin-top:8px; display:none;">
+          <div>
+            <span class="label">مطلوب کا نام:</span>
+            <input type="text" id="matloobName" placeholder="مطلوب کا نام">
+          </div>
+          <div>
+            <span class="label">مطلوب کی والدہ:</span>
+            <input type="text" id="matloobMother" placeholder="والدہ کا نام">
+          </div>
+        </div>
+
+        <div id="purposeInput" style="margin-top:8px;">
+          <span class="label">مقصد یا حاجت لکھیں (بغیر والدہ کے نام کے):</span>
+          <input type="text" id="purposeText" placeholder="مثلاً: دولت، محبت، ملازمت، سفر">
+        </div>
+
+        <div class="btn-row" style="margin-top:9px;">
+          <button type="button" class="btn-primary" onclick="calculateAll()">حساب کریں اور نقش بنائیں</button>
+          <button type="button" class="btn-secondary" onclick="clearInputs()">مٹائیں</button>
+        </div>
+      </div>
+
+      <div id="resultsBox" style="display:none; flex-direction:column; gap:7px;">
+        <div class="row-2">
+          <div class="stat-box">
+            <div class="stat-title">طالب معہ والدہ</div>
+            <div class="stat-val" id="resTalib">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title" id="resMatloobTitle">مقصد / حاجت</div>
+            <div class="stat-val" id="resMatloob">0</div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="stat-box">
+            <div class="stat-title" id="resBurjTitle">برج</div>
+            <div class="stat-val" id="resBurj">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title" id="resStarTitle">ستارہ</div>
+            <div class="stat-val" id="resStar">0</div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="stat-box">
+            <div class="stat-title">چاروں اجزاء کا مجموعہ</div>
+            <div class="stat-val red" id="resTotal">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title">منفی 212 (نقش)</div>
+            <div class="stat-val red" id="resNaqshTotal">0</div>
+          </div>
+        </div>
+
+        <div class="banner-msg" id="resChaalAdvice">
+          طالب کے نام کے مطابق: آتشی چال سے نقش لکھیں
+        </div>
+
+        <button type="button" class="btn-green" onclick="saveCurrentRecord()">یہ عمل محفوظ ریکارڈ میں محفوظ کریں</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: Asma o Amal -->
+    <div id="tab2" class="tab-pane">
+      <div class="card card-red" style="text-align:center;">
+        <div style="font-size:15px; font-weight:900; color:#111; line-height:1.5;">
+          منتخب شدہ اسماء الہٰی کو <span id="amalCount" style="color:#b71c1c; font-size:20px;">0</span> بار روزانہ ساعتِ <span id="amalStarName" style="color:#0b6623;">---</span> میں 7 دن یا 12 دن پڑھنا ہے۔
+        </div>
+      </div>
+
+      <div class="card card-gold" style="text-align:center;">
+        <div style="font-size:16px; font-weight:900; color:#8a5a00;" id="amalStarDay">ستارہ --- (دن: ---)</div>
+        <div style="font-size:14px; font-weight:800; color:#111; margin-top:4px;" id="amalBakhoor">متعلقہ بخور: ---</div>
+      </div>
+
+      <div class="card">
+        <div class="label" style="text-align:center; font-size:14px; margin-bottom:6px;">
+          اپنی سہولت کے مطابق اسماء الہٰی کا جوڑا منتخب کریں (جو نقش اور ورد میں شامل ہوگا):
+        </div>
+        <div id="taskheerCombosList">
+          <div style="text-align:center; color:#666; font-weight:800; padding:12px;">پہلے حساب کتاب کے ٹیب میں نام یا مقصد درج کر کے حساب کریں۔</div>
+        </div>
+      </div>
+
+      <div class="card" style="background:#f2f9f4; text-align:center; font-size:13px; font-weight:800; color:#0b6623; line-height:1.5;">
+        ترکیبِ عمل: متعلقہ دن کی پہلی ساعت میں عمل شروع کریں، روزانہ پڑھائی کے دوران متعلقہ بخور جلاتے رہیں، اور نقش گلے میں ڈالیں یا دائیں بازو پر باندھ لیں۔
+      </div>
+    </div>
+
+    <!-- TAB 3: Naqsh Murabba -->
+    <div id="tab3" class="tab-pane">
+      <div class="card">
+        <div class="row-2">
+          <div>
+            <select id="chaalSelect" onchange="renderNaqsh()">
+              <option value="atishi">آتشی چال</option>
+              <option value="badi">بادی چال</option>
+              <option value="aabi">آبی چال</option>
+              <option value="khaki">خاکی چال</option>
+            </select>
+          </div>
+          <div>
+            <select id="numeralSelect" onchange="renderNaqsh()">
+              <option value="en">انگریزی ہندسے (1, 2)</option>
+              <option value="ar">عربی ہندسے (١، ٢)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="text-align:center; font-size:15px; font-weight:900; color:#b71c1c; margin:7px 0;">
+          کل اعداد نقش (منفی 212): <span id="naqshHeaderTotal">0</span>
+        </div>
+
+        <div class="naqsh-wrapper">
+          <div class="naqsh-top-bismillah">بسم اللہ الرحمن الرحیم</div>
+          <table class="naqsh-table" id="naqshGrid">
+            <tbody>
+              <tr><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+              <tr><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+              <tr><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+              <tr><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+            </tbody>
+          </table>
+          <div class="naqsh-footer-text">
+            <div id="naqshTargetText">مقصد / مطلوب</div>
+            <div>بحق <span id="naqshAsmaText" style="color:#0b6623;">اسماء الہٰی</span></div>
+            <div>العجل الوحا الساعہ</div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:8px;">
+          <div style="font-size:14px; font-weight:900; color:#0b6623;" id="chaalTitle">نقش کی چال (آتشی چال)</div>
+          <table class="chaal-table" id="chaalPreviewGrid">
+            <tbody>
+              <tr><td>1</td><td>14</td><td>11</td><td>8</td></tr>
+              <tr><td>12</td><td>7</td><td>2</td><td>13</td></tr>
+              <tr><td>6</td><td>9</td><td>16</td><td>3</td></tr>
+              <tr><td>15</td><td>4</td><td>5</td><td>10</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Saved Records -->
+    <div id="tab4" class="tab-pane">
+      <div class="card">
+        <input type="text" id="searchRecord" placeholder="نام یا مقصد سے تلاش کریں..." oninput="renderRecords()">
+        <div class="row-2" style="margin-top:6px;">
+          <button type="button" class="btn-green" onclick="exportBackup()">JSON بیک اپ محفوظ کریں</button>
+          <button type="button" class="btn-secondary" onclick="document.getElementById('restoreFile').click()">JSON ریسٹور کریں</button>
+          <input type="file" id="restoreFile" accept=".json" style="display:none;" onchange="importBackup(event)">
+        </div>
+      </div>
+
+      <div id="recordsList"></div>
+    </div>
+
+    <!-- TAB 5: Asma-ul-Husna Calculator -->
+    <div id="tab5" class="tab-pane">
+      <div class="card">
+        <span class="label">کوئی بھی نام، مقصد، عربی/اردو عبارت یا عدد لکھیں:</span>
+        <input type="text" id="calcInput" placeholder="مثلاً: دولت، یا 892، یا کوئی نام">
+        <div class="btn-row" style="margin-top:8px;">
+          <button type="button" class="btn-primary" onclick="runAsmaCalculator()">اسماء الحسنیٰ نکالیں</button>
+          <button type="button" class="btn-secondary" onclick="clearAsmaCalc()">مٹائیں</button>
+        </div>
+      </div>
+
+      <div id="calcResultBox" style="display:none; flex-direction:column; gap:8px;">
+        <div class="stat-box card-gold">
+          <div class="stat-title" id="calcLabelTitle">حاصل شدہ ابجدِ قمری اعداد</div>
+          <div class="stat-val red" id="calcTotalVal" style="font-size:24px;">0</div>
+        </div>
+
+        <div class="card">
+          <div class="label" style="text-align:center; font-size:14px; margin-bottom:6px;">
+            مطلوبہ عدد کے ہم عدد غیر مکرر اسماء الہٰی کے جوڑے (ترتیب وار):
+          </div>
+          <div id="calcCombosList"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Confirmation Modal for Deletion -->
+  <div id="deleteModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">تصدیقِ حذف (ڈیلیٹ)</div>
+      <div class="modal-desc">کیا آپ واقعی یہ محفوظ شدہ ریکارڈ ہمیشہ کے لیے حذف کرنا چاہتے ہیں؟</div>
+      <div class="row-2">
+        <button type="button" class="btn-primary" onclick="confirmDelete()">جی ہاں، حذف کریں</button>
+        <button type="button" class="btn-secondary" onclick="closeDeleteModal()">نہیں / منسوخ کریں</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" style="display:none; position:fixed; top:60px; left:50%; transform:translateX(-50%); background:#111; color:#fff; padding:8px 16px; border-radius:8px; font-size:14px; font-weight:800; z-index:9999; box-shadow:0 3px 8px rgba(0,0,0,0.3);"></div>
+
+  <!-- Fixed Footer -->
+  <div class="footer">
+    <div class="footer-right">پیشکش<br>و<br>ترتیب</div>
+    <div class="footer-center">
+      <div class="footer-name">سید اعجاز قادری</div>
+      <div class="footer-phone">923453232879</div>
+      <div class="footer-wa">[ صرف واٹس ایپ پر رابطہ کریں ]</div>
+    </div>
+    <div class="footer-left">دسمبر<br>2026</div>
+  </div>
+
+<script>
+  // Exact 46-letter Abjad-e-Qamari Map provided by user
+  const ABJAD_MAP = {
+    'ا': 1, 'آ': 1, 'أ': 1, 'ء': 1,
+    'ب': 2, 'پ': 2,
+    'ج': 3, 'چ': 3,
+    'د': 4, 'ڈ': 4,
+    'ہ': 5, 'ۂ': 5, 'ۃ': 5, 'ھ': 5,
+    'و': 6, 'ؤ': 6,
+    'ز': 7, 'ژ': 7,
+    'ح': 8,
+    'ط': 9,
+    'ی': 10, 'ئ': 10, 'ے': 10, 'ۓ': 10,
+    'ک': 20, 'گ': 20,
+    'ل': 30,
+    'م': 40,
+    'ن': 50, 'ں': 50,
+    'س': 60,
+    'ع': 70,
+    'ف': 80,
+    'ص': 90,
+    'ق': 100,
+    'ر': 200, 'ڑ': 200,
+    'ش': 300,
+    'ت': 400, 'ٹ': 400,
+    'ث': 500,
+    'خ': 600,
+    'ذ': 700,
+    'ض': 800,
+    'ظ': 900,
+    'غ': 1000
+  };
+
+  // Element detection from first letter
+  const ELEMENT_LETTERS = {
+    atishi: ['ا','آ','أ','ء','ہ','ۂ','ۃ','ھ','ط','م','ف','ش','ذ'],
+    badi:   ['ب','پ','و','ؤ','ی','ئ','ے','ۓ','ن','ں','ص','ت','ٹ','ض'],
+    aabi:   ['ج','چ','ز','ژ','ک','گ','س','ق','ث','ظ'],
+    khaki:  ['د','ڈ','ح','ل','ع','ر','ڑ','خ','غ']
+  };
+
+  const ELEMENT_NAMES = {
+    atishi: 'آتشی چال',
+    badi:   'بادی چال',
+    aabi:   'آبی چال',
+    khaki:  'خاکی چال'
+  };
+
+  // Exact 4x4 Chaal grids (1-indexed cell numbers, RTL visual row layout)
+  const CHAAL_GRIDS = {
+    atishi: [
+      [1, 14, 11, 8],
+      [12, 7, 2, 13],
+      [6, 9, 16, 3],
+      [15, 4, 5, 10]
+    ],
+    badi: [
+      [14, 7, 9, 4],
+      [1, 12, 6, 15],
+      [8, 13, 3, 10],
+      [11, 2, 16, 5]
+    ],
+    aabi: [
+      [11, 3, 16, 5],
+      [8, 12, 2, 10],
+      [1, 13, 7, 15],
+      [14, 6, 9, 4]
+    ],
+    khaki: [
+      [15, 4, 5, 10],
+      [6, 9, 16, 3],
+      [12, 7, 2, 13],
+      [1, 14, 11, 8]
+    ]
+  };
+
+  // 12 Burj & 7 Stars with exact Bakhoorat from user screenshots
+  const BURJ_DATA = {
+    1:  { burj: 'حمل',   star: 'مریخ',  day: 'منگل',    bakhoor: 'عود، قرنفل، لوبان، سیندور، جوز، گوگل' },
+    2:  { burj: 'ثور',   star: 'زہرہ',  day: 'جمعہ',    bakhoor: 'عطر سہاگ، صندل سرخ، مشک، صندل سفید، زعفران، لوبان، شکر، جائفل، خوشبودار پھول' },
+    3:  { burj: 'جوزا',  star: 'عطارد', day: 'بدھ',     bakhoor: 'عنبر، لوبان، کندر' },
+    4:  { burj: 'سرطان', star: 'قمر',   day: 'پیر',     bakhoor: 'کافور، عطر، عطر گلاب، لوبان، عود' },
+    5:  { burj: 'اسد',   star: 'شمس',   day: 'اتوار',   bakhoor: 'عود، صندل سفید، صندل سرخ، عطر، جوز، عنبر، اگر، شکر، لوبان، سیندور' },
+    6:  { burj: 'سنبلہ', star: 'عطارد', day: 'بدھ',     bakhoor: 'عنبر، لوبان، کندر' },
+    7:  { burj: 'میزان', star: 'زہرہ',  day: 'جمعہ',    bakhoor: 'عطر سہاگ، صندل سرخ، مشک، صندل سفید، زعفران، لوبان، شکر، جائفل، خوشبودار پھول' },
+    8:  { burj: 'عقرب',  star: 'مریخ',  day: 'منگل',    bakhoor: 'عود، قرنفل، لوبان، سیندور، جوز، گوگل' },
+    9:  { burj: 'قوس',   star: 'مشتری', day: 'جمعرات',  bakhoor: 'عطر عنبر، مشک، زعفران، صندل سرخ، صندل سفید، لوبان، حب الغار، شکر' },
+    10: { burj: 'جدی',   star: 'زحل',   day: 'ہفتہ',    bakhoor: 'عود، رال، گوگل' },
+    11: { burj: 'دلو',   star: 'زحل',   day: 'ہفتہ',    bakhoor: 'عود، رال، گوگل' },
+    12: { burj: 'حوت',   star: 'مشتری', day: 'جمعرات',  bakhoor: 'عطر عنبر، مشک، زعفران، صندل سرخ، صندل سفید، لوبان، حب الغار، شکر' }
+  };
+
+  // Exact 99 Asma-ul-Husna provided by user
+  const RAW_ASMA = [
+    "اللہ","رحمن","رحیم","ملک","قدوس","سلام","مؤمن","مہیمن","عزیز","جبار",
+    "متکبر","خالق","بارئ","مصور","غفار","قہار","وہاب","رزاق","فتاح","علیم",
+    "قابض","باسط","خافض","رافع","معز","مذل","سمیع","بصیر","حکم","عدل",
+    "لطیف","خبیر","حلیم","عظیم","غفور","شکور","علی","کبیر","حفیظ","مقیت",
+    "حسیب","جلیل","کریم","رقیب","مجیب","واسع","حکیم","ودود","مجید","باعث",
+    "شہید","حق","وکیل","قوی","متین","ولی","حمید","محصی","مبدئ","معید",
+    "محیی","ممیت","حی","قیوم","واجد","ماجد","واحد","احد","صمد","قادر",
+    "مقتدر","مقدم","مؤخر","اول","آخر","ظاہر","باطن","والی","متعال","بر",
+    "تواب","منتقم","عفو","رؤوف","مالک الملک","ذوالجلال والاکرام","مقسط","جامع","غنی","مغنی",
+    "مانع","ضار","نافع","نور","ہادی","بدیع","باقی","وارث","رشید","صبور"
+  ];
+
+  function calcAbjad(str) {
+    if (!str) return 0;
+    let sum = 0;
+    for (let ch of str) {
+      if (ABJAD_MAP[ch]) sum += ABJAD_MAP[ch];
+    }
+    return sum;
+  }
+
+  const ASMA_LIST = RAW_ASMA.map(name => ({
+    name: name,
+    display: "یا " + name,
+    val: calcAbjad(name)
+  })).sort((a, b) => b.val - a.val);
+
+  // State
+  let currentMode = 'purpose';
+  let currentState = null;
+  let pendingDeleteId = null;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2400);
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    if (tabId === 'tab4') renderRecords();
+  }
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.getElementById('modePersonBtn').classList.toggle('active', mode === 'person');
+    document.getElementById('modePurposeBtn').classList.toggle('active', mode === 'purpose');
+    document.getElementById('personInputs').style.display = mode === 'person' ? 'grid' : 'none';
+    document.getElementById('purposeInput').style.display = mode === 'purpose' ? 'block' : 'none';
+  }
+
+  function getFirstLetterElement(str) {
+    if (!str) return 'atishi';
+    const trimmed = str.trim();
+    for (let ch of trimmed) {
+      if (ELEMENT_LETTERS.atishi.includes(ch)) return 'atishi';
+      if (ELEMENT_LETTERS.badi.includes(ch)) return 'badi';
+      if (ELEMENT_LETTERS.aabi.includes(ch)) return 'aabi';
+      if (ELEMENT_LETTERS.khaki.includes(ch)) return 'khaki';
+    }
+    return 'atishi';
+  }
+
+  // Find distinct non-repeating combinations of size k (1, 2, 3, 4, 5, 6...) summing to target
+  function findAsmaCombosBySize(target) {
+    if (target <= 0) return [];
+    const results = [];
+    // Sort ascending for clean backtracking and also try descending heuristic
+    const itemsAsc = [...ASMA_LIST].sort((a, b) => a.val - b.val);
+    const itemsDesc = [...ASMA_LIST].sort((a, b) => b.val - a.val);
+
+    function searchK(k, arr, preferHigh) {
+      let found = null;
+      let steps = 0;
+      const maxSteps = 25000;
+
+      function dfs(startIdx, remaining, currentCombo) {
+        if (found || steps > maxSteps) return;
+        steps++;
+        if (currentCombo.length === k) {
+          if (remaining === 0) {
+            found = [...currentCombo];
+          }
+          return;
+        }
+        const slotsLeft = k - currentCombo.length;
+        for (let i = startIdx; i <= arr.length - slotsLeft; i++) {
+          const item = arr[i];
+          if (item.val > remaining) {
+            if (!preferHigh) break;
+            else continue;
+          }
+          // Prune impossible sums
+          if (!preferHigh && item.val * slotsLeft > remaining) break;
+          if (preferHigh && item.val * slotsLeft < remaining) break;
+
+          currentCombo.push(item);
+          dfs(i + 1, remaining - item.val, currentCombo);
+          currentCombo.pop();
+          if (found) return;
+        }
+      }
+
+      dfs(0, target, []);
+      return found;
+    }
+
+    for (let k = 1; k <= 7; k++) {
+      // Try preferHigh first (gives classic combinations like 500 + 336 + 56 = 892)
+      let combo = searchK(k, itemsDesc, true);
+      if (!combo) {
+        combo = searchK(k, itemsAsc, false);
+      }
+      if (combo) {
+        // Sort combo descending for clean presentation
+        combo.sort((a, b) => b.val - a.val);
+        results.push({ size: k, items: combo });
+      }
+    }
+    return results;
+  }
+
+  function calculateAll() {
+    const tName = document.getElementById('talibName').value.trim();
+    const tMother = document.getElementById('talibMother').value.trim();
+
+    if (!tName) {
+      showToast('براہِ کرم طالب کا نام درج کریں');
+      return;
+    }
+
+    let mFullText = '';
+    let mPrimaryName = '';
+    if (currentMode === 'person') {
+      const mName = document.getElementById('matloobName').value.trim();
+      const mMother = document.getElementById('matloobMother').value.trim();
+      if (!mName) {
+        showToast('براہِ کرم مطلوب کا نام درج کریں');
+        return;
+      }
+      mPrimaryName = mName;
+      mFullText = (mName + ' ' + mMother).trim();
+    } else {
+      const pText = document.getElementById('purposeText').value.trim();
+      if (!pText) {
+        showToast('براہِ کرم مقصد یا حاجت درج کریں');
+        return;
+      }
+      mPrimaryName = pText;
+      mFullText = pText;
+    }
+
+    const talibVal = calcAbjad(tName + tMother);
+    const matloobVal = calcAbjad(mFullText);
+    const sumTwo = talibVal + matloobVal;
+    let rem = sumTwo % 12;
+    if (rem === 0) rem = 12;
+
+    const bInfo = BURJ_DATA[rem];
+    const burjVal = calcAbjad(bInfo.burj);
+    const starVal = calcAbjad(bInfo.star);
+    const totalFour = talibVal + matloobVal + burjVal + starVal;
+    const naqshTotal = Math.max(0, totalFour - 212);
+
+    // Element rule: if person -> matloob's first letter; if purpose -> talib's first letter
+    const elementKey = (currentMode === 'person')
+      ? getFirstLetterElement(mPrimaryName)
+      : getFirstLetterElement(tName);
+
+    const adviceText = (currentMode === 'person')
+      ? `مطلوب کے عنصر کے مطابق: ${ELEMENT_NAMES[elementKey]} سے نقش لکھیں`
+      : `طالب کے نام کے مطابق: ${ELEMENT_NAMES[elementKey]} سے نقش لکھیں`;
+
+    const combos = findAsmaCombosBySize(totalFour);
+    const defaultAsma = combos.length > 0 ? combos[0].items : [];
+
+    currentState = {
+      id: Date.now(),
+      date: new Date().toLocaleDateString('ur-PK'),
+      mode: currentMode,
+      talibName: tName,
+      talibMother: tMother,
+      matloobFull: mFullText,
+      talibVal,
+      matloobVal,
+      burj: bInfo.burj,
+      burjVal,
+      star: bInfo.star,
+      starVal,
+      day: bInfo.day,
+      bakhoor: bInfo.bakhoor,
+      totalFour,
+      naqshTotal,
+      elementKey,
+      adviceText,
+      combos,
+      selectedComboIndex: 0,
+      selectedAsma: defaultAsma
+    };
+
+    updateUIWithState();
+    showToast('حساب کتاب اور نقش تیار ہو گیا');
+  }
+
+  function updateUIWithState() {
+    if (!currentState) return;
+    const s = currentState;
+
+    // Tab 1 UI
+    document.getElementById('resultsBox').style.display = 'flex';
+    document.getElementById('resTalib').textContent = s.talibVal;
+    document.getElementById('resMatloobTitle').textContent = s.mode === 'person' ? 'مطلوب معہ والدہ' : 'مقصد / حاجت';
+    document.getElementById('resMatloob').textContent = s.matloobVal;
+    document.getElementById('resBurjTitle').textContent = `برج (${s.burj})`;
+    document.getElementById('resBurj').textContent = s.burjVal;
+    document.getElementById('resStarTitle').textContent = `ستارہ (${s.star})`;
+    document.getElementById('resStar').textContent = s.starVal;
+    document.getElementById('resTotal').textContent = s.totalFour;
+    document.getElementById('resNaqshTotal').textContent = s.naqshTotal;
+    document.getElementById('resChaalAdvice').textContent = s.adviceText;
+
+    // Tab 2 UI
+    document.getElementById('amalCount').textContent = s.totalFour;
+    document.getElementById('amalStarName').textContent = s.star;
+    document.getElementById('amalStarDay').textContent = `ستارہ ${s.star} (دن: ${s.day})`;
+    document.getElementById('amalBakhoor').textContent = `متعلقہ بخور: ${s.bakhoor}`;
+    renderTaskheerCombos();
+
+    // Tab 3 UI
+    document.getElementById('chaalSelect').value = s.elementKey;
+    renderNaqsh();
+  }
+
+  function renderTaskheerCombos() {
+    const container = document.getElementById('taskheerCombosList');
+    if (!currentState || !currentState.combos || currentState.combos.length === 0) {
+      container.innerHTML = '<div style="text-align:center; color:#b71c1c; font-weight:800;">اس عدد کے مطابق کوئی جوڑا دستیاب نہیں</div>';
+      return;
+    }
+
+    container.innerHTML = currentState.combos.map((c, idx) => {
+      const isSelected = idx === currentState.selectedComboIndex;
+      const pills = c.items.map(it => `<span class="asma-pill">${it.display} (${it.val})</span>`).join('');
+      return `
+        <div class="combo-card ${isSelected ? 'selected' : ''}">
+          <div class="combo-header">
+            <span class="combo-badge">${c.size} اسماء کا جوڑا (مجموعہ: ${currentState.totalFour})</span>
+            <button type="button" class="combo-select-btn" onclick="selectTaskheerCombo(${idx})">
+              ${isSelected ? 'منتخب شدہ ✓' : 'منتخب کریں'}
+            </button>
+          </div>
+          <div class="asma-pills">${pills}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function selectTaskheerCombo(idx) {
+    if (!currentState) return;
+    currentState.selectedComboIndex = idx;
+    currentState.selectedAsma = currentState.combos[idx].items;
+    renderTaskheerCombos();
+    renderNaqsh();
+    showToast('منتخب شدہ اسماء نقش میں شامل کر دیے گئے');
+  }
+
+  function toArabicDigits(num) {
+    const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    return String(num).replace(/\d/g, d => map[d]);
+  }
+
+  function renderNaqsh() {
+    const chaal = document.getElementById('chaalSelect').value;
+    const numMode = document.getElementById('numeralSelect').value;
+    const gridPattern = CHAAL_GRIDS[chaal];
+
+    // Update Chaal preview table (ALWAYS in English digits as requested)
+    document.getElementById('chaalTitle').textContent = `نقش کی چال (${ELEMENT_NAMES[chaal]})`;
+    const chaalTable = document.getElementById('chaalPreviewGrid');
+    chaalTable.innerHTML = gridPattern.map(row =>
+      `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`
+    ).join('');
+
+    if (!currentState) return;
+
+    const nTotal = currentState.naqshTotal;
+    document.getElementById('naqshHeaderTotal').textContent = numMode === 'ar' ? toArabicDigits(nTotal) : nTotal;
+
+    // Formula: base = floor(nTotal / 4), remainder = nTotal % 4, increment = 7 per cell
+    const base = Math.floor(nTotal / 4);
+    const rem = nTotal % 4;
+    const cellValues = {};
+    let currentVal = base;
+
+    for (let step = 1; step <= 16; step++) {
+      if (step > 1) {
+        currentVal += 7;
+        // Kasar adjustment on cells 13, 9, 5 when remainder is 1, 2, 3
+        if (rem === 1 && step === 13) currentVal += 1;
+        if (rem === 2 && step === 9) currentVal += 1;
+        if (rem === 3 && step === 5) currentVal += 1;
+      }
+      cellValues[step] = currentVal;
+    }
+
+    const naqshTable = document.getElementById('naqshGrid');
+    naqshTable.innerHTML = gridPattern.map(row =>
+      `<tr>${row.map(step => {
+        const val = cellValues[step];
+        return `<td>${numMode === 'ar' ? toArabicDigits(val) : val}</td>`;
+      }).join('')}</tr>`
+    ).join('');
+
+    document.getElementById('naqshTargetText').textContent = currentState.matloobFull;
+    const asmaNames = currentState.selectedAsma.map(a => a.display).join(' ');
+    document.getElementById('naqshAsmaText').textContent = asmaNames || 'اسماء الہٰی';
+  }
+
+  function clearInputs() {
+    document.getElementById('talibName').value = '';
+    document.getElementById('talibMother').value = '';
+    document.getElementById('matloobName').value = '';
+    document.getElementById('matloobMother').value = '';
+    document.getElementById('purposeText').value = '';
+    document.getElementById('resultsBox').style.display = 'none';
+    currentState = null;
+    showToast('تمام خانے صاف کر دیے گئے');
+  }
+
+  // Tab 5: Standalone Asma-ul-Husna Calculator
+  function runAsmaCalculator() {
+    const raw = document.getElementById('calcInput').value.trim();
+    if (!raw) {
+      showToast('براہِ کرم کوئی نام، مقصد یا عدد درج کریں');
+      return;
+    }
+
+    let targetNum = 0;
+    const cleanDigits = raw.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+    if (/^\d+$/.test(cleanDigits)) {
+      targetNum = parseInt(cleanDigits, 10);
+      document.getElementById('calcLabelTitle').textContent = 'درج شدہ عدد';
+    } else {
+      targetNum = calcAbjad(raw);
+      document.getElementById('calcLabelTitle').textContent = `حاصل شدہ ابجدِ قمری اعداد (${raw})`;
+    }
+
+    if (targetNum <= 0) {
+      showToast('درست حروف یا عدد درج کریں');
+      return;
+    }
+
+    document.getElementById('calcResultBox').style.display = 'flex';
+    document.getElementById('calcTotalVal').textContent = targetNum;
+
+    const combos = findAsmaCombosBySize(targetNum);
+    const listEl = document.getElementById('calcCombosList');
+
+    if (combos.length === 0) {
+      listEl.innerHTML = '<div style="text-align:center; color:#b71c1c; font-weight:800; padding:10px;">اس عدد کے مطابق کوئی غیر مکرر جوڑا دستیاب نہیں</div>';
+      return;
+    }
+
+    listEl.innerHTML = combos.map((c, index) => {
+      const pills = c.items.map(it => `<span class="asma-pill">${it.display} (${it.val})</span>`).join('');
+      const copyStr = c.items.map(it => it.display).join(' ');
+      return `
+        <div class="combo-card">
+          <div class="combo-header">
+            <span class="combo-badge">نمبر ${index + 1} — ${c.size} اسماء کا جوڑا</span>
+            <button type="button" class="combo-select-btn" onclick="copyText('${copyStr}')">کاپی کریں</button>
+          </div>
+          <div class="asma-pills">${pills}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function clearAsmaCalc() {
+    document.getElementById('calcInput').value = '';
+    document.getElementById('calcResultBox').style.display = 'none';
+  }
+
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('اسماء الہٰی کاپی ہو گئے'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('اسماء الہٰی کاپی ہو گئے');
+    }
+  }
+
+  // LocalStorage & Backup / Restore
+  const STORAGE_KEY = 'tilism_taskheer_records_v8';
+
+  function getRecords() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveRecords(arr) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+  }
+
+  function saveCurrentRecord() {
+    if (!currentState) return;
+    const recs = getRecords();
+    const existingIdx = recs.findIndex(r => r.id === currentState.id);
+    if (existingIdx >= 0) {
+      recs[existingIdx] = currentState;
+    } else {
+      recs.unshift(currentState);
+    }
+    saveRecords(recs);
+    showToast('ریکارڈ کامیابی سے محفوظ ہو گیا');
+  }
+
+  function renderRecords() {
+    const query = document.getElementById('searchRecord').value.trim().toLowerCase();
+    const recs = getRecords().filter(r =>
+      (r.talibName && r.talibName.toLowerCase().includes(query)) ||
+      (r.matloobFull && r.matloobFull.toLowerCase().includes(query)) ||
+      (r.star && r.star.includes(query))
+    );
+
+    const listEl = document.getElementById('recordsList');
+    if (recs.length === 0) {
+      listEl.innerHTML = '<div class="card" style="text-align:center; color:#666; font-weight:800;">کوئی محفوظ شدہ ریکارڈ موجود نہیں</div>';
+      return;
+    }
+
+    listEl.innerHTML = recs.map(r => `
+      <div class="record-item">
+        <div class="record-top">
+          <span>${r.talibName} ${r.talibMother ? '(' + r.talibMother + ')' : ''} ⬅ ${r.matloobFull}</span>
+          <span style="color:#b71c1c;">${r.totalFour}</span>
+        </div>
+        <div class="record-sub">برج: ${r.burj} | ستارہ: ${r.star} (${r.day}) | تاریخ: ${r.date}</div>
+        <div class="record-actions">
+          <button type="button" class="btn-sm" style="background:#0b6623;" onclick="loadRecord(${r.id})">کھولیں</button>
+          <button type="button" class="btn-sm" style="background:#b71c1c;" onclick="askDelete(${r.id})">حذف کریں</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function loadRecord(id) {
+    const recs = getRecords();
+    const found = recs.find(r => r.id === id);
+    if (!found) return;
+    currentState = found;
+    setMode(found.mode || 'purpose');
+    document.getElementById('talibName').value = found.talibName || '';
+    document.getElementById('talibMother').value = found.talibMother || '';
+    if (found.mode === 'person') {
+      const parts = (found.matloobFull || '').split(' ');
+      document.getElementById('matloobName').value = parts[0] || '';
+      document.getElementById('matloobMother').value = parts.slice(1).join(' ') || '';
+    } else {
+      document.getElementById('purposeText').value = found.matloobFull || '';
+    }
+    updateUIWithState();
+    switchTab('tab1', document.querySelectorAll('.tab-btn')[0]);
+    showToast('محفوظ ریکارڈ لوڈ ہو گیا');
+  }
+
+  function askDelete(id) {
+    pendingDeleteId = id;
+    document.getElementById('deleteModal').classList.add('show');
+  }
+
+  function closeDeleteModal() {
+    pendingDeleteId = null;
+    document.getElementById('deleteModal').classList.remove('show');
+  }
+
+  function confirmDelete() {
+    if (pendingDeleteId !== null) {
+      const recs = getRecords().filter(r => r.id !== pendingDeleteId);
+      saveRecords(recs);
+      renderRecords();
+      showToast('ریکارڈ حذف کر دیا گیا');
+    }
+    closeDeleteModal();
+  }
+
+  function exportBackup() {
+    const recs = getRecords();
+    const blob = new Blob([JSON.stringify(recs, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Tilism_Taskheer_Backup.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('بیک اپ فائل ڈاؤن لوڈ ہو گئی');
+  }
+
+  function importBackup(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        const imported = JSON.parse(evt.target.result);
+        if (Array.isArray(imported)) {
+          saveRecords(imported);
+          renderRecords();
+          showToast('بیک اپ کامیابی سے بحال ہو گیا');
+        } else {
+          showToast('غلط بیک اپ فائل');
+        }
+      } catch (err) {
+        showToast('فائل پڑھنے میں خرابی');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  // Initialize default chaal grid
+  renderNaqsh();
+</script>
+</body>
+</html>
