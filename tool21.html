@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>یا ملک الملک ذو الجلال والاکرام</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    background-color: #f4f7f5;
+    color: #111;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px 10px;
+  }
+
+  .header {
+    background: #ffffff;
+    border-radius: 14px;
+    border-bottom: 4px solid #1b7a3d;
+    padding: 8px 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    flex-shrink: 0;
+  }
+
+  .bismillah {
+    font-size: 21px;
+    font-weight: 800;
+    color: #1b7a3d;
+    letter-spacing: 0.5px;
+  }
+
+  .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 0;
+    overflow: hidden;
+  }
+
+  .wazifa-box {
+    background: #ffffff;
+    border: 2px solid #1b7a3d;
+    border-radius: 16px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    flex-shrink: 0;
+  }
+
+  .wazifa-text {
+    font-size: 26px;
+    font-weight: 900;
+    color: #111111;
+    line-height: 1.45;
+  }
+
+  .bracket-green {
+    color: #1b7a3d;
+    font-weight: 900;
+  }
+
+  .zuhal-text {
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #1b7a3d;
+  }
+
+  .stats-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    direction: ltr;
+    flex-shrink: 0;
+  }
+
+  .dial-container {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .dial-svg {
+    width: 96px;
+    height: 96px;
+    transform: rotate(-90deg);
+  }
+
+  .dial-bg {
+    fill: #ffffff;
+    stroke: #e2e8f0;
+    stroke-width: 7;
+  }
+
+  .dial-progress {
+    fill: none;
+    stroke: #d91e18;
+    stroke-width: 7;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.3s ease;
+  }
+
+  .percent-inside {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: #1b5e91;
+    direction: ltr;
+  }
+
+  .stat-card {
+    flex: 1;
+    max-width: 195px;
+    background: #ffffff;
+    border: 2px solid #1b5e91;
+    border-radius: 16px;
+    padding: 10px 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    direction: rtl;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #333333;
+    margin-bottom: 4px;
+  }
+
+  .remaining-num {
+    font-size: 30px;
+    font-weight: 900;
+    color: #d91e18;
+    direction: ltr;
+  }
+
+  .buttons-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 16px;
+    direction: ltr;
+    flex-shrink: 0;
+  }
+
+  .btn-round {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    font-size: 24px;
+    font-weight: 900;
+    color: #ffffff;
+    cursor: pointer;
+    direction: ltr;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.22), inset 0 2px 4px rgba(255,255,255,0.25);
+    touch-action: manipulation;
+    transition: transform 0.1s ease;
+  }
+
+  .btn-round:active {
+    transform: scale(0.93);
+  }
+
+  .btn-64 {
+    background: linear-gradient(145deg, #7b1fa2, #4a148c);
+  }
+
+  .btn-41 {
+    background: linear-gradient(145deg, #00897b, #004d40);
+  }
+
+  .history-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .history-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1b7a3d;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  .history-list {
+    list-style: none;
+    width: 235px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 10px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #dce4ec;
+    line-height: 1.25;
+  }
+
+  .hist-val {
+    color: #d91e18;
+    direction: ltr;
+  }
+
+  .hist-time {
+    color: #334155;
+    direction: ltr;
+    font-size: 11.5px;
+  }
+
+  .empty-msg {
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 8px 0;
+  }
+
+  /* فوٹر بالکل تصویر نمبر 2 کے مطابق لوگو کے ساتھ */
+  .footer {
+    background: #ffffff;
+    border: 2px solid #1b7a3d;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+  }
+
+  .footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 18px;
+    border-bottom: 1.5px solid #cbd5e1;
+    direction: ltr;
+  }
+
+  .footer-name {
+    font-size: 18px;
+    font-weight: 900;
+    color: #1b7a3d;
+    direction: rtl;
+  }
+
+  .icon-badge-email {
+    width: 26px;
+    height: 20px;
+    background-color: #d93025;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-badge-wa {
+    width: 26px;
+    height: 26px;
+    background-color: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr 1.15fr;
+    align-items: center;
+    text-align: center;
+    padding: 6px 2px;
+    direction: ltr;
+  }
+
+  .footer-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+  }
+
+  .footer-col.mid {
+    border-right: 1.5px solid #cbd5e1;
+    border-left: 1.5px solid #cbd5e1;
+  }
+
+  .f-val-email {
+    font-size: 11px;
+    font-weight: 800;
+    color: #111111;
+    direction: ltr;
+  }
+
+  .f-val-date {
+    font-size: 13px;
+    font-weight: 900;
+    color: #d91e18;
+  }
+
+  .f-val-phone {
+    font-size: 12px;
+    font-weight: 900;
+    color: #111111;
+    direction: ltr;
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+  </div>
+
+  <div class="main-content">
+
+    <div class="wazifa-box">
+      <div class="wazifa-text">
+        <span class="bracket-green">(</span>یا ملک الملک ذو الجلال والاکرام<span class="bracket-green">)</span>
+      </div>
+      <div class="zuhal-text">( زحل )</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="dial-container">
+        <svg class="dial-svg" viewBox="0 0 100 100">
+          <circle class="dial-bg" cx="50" cy="50" r="42"></circle>
+          <circle id="dialCircle" class="dial-progress" cx="50" cy="50" r="42"></circle>
+        </svg>
+        <div id="percentDisplay" class="percent-inside">100%</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">باقی تعداد</div>
+        <div id="remainingDisplay" class="remaining-num">1000</div>
+      </div>
+    </div>
+
+    <div class="buttons-row">
+      <button type="button" id="btn64" class="btn-round btn-64">- 64</button>
+      <button type="button" id="btn41" class="btn-round btn-41">- 41</button>
+    </div>
+
+    <div class="history-section">
+      <div class="history-title">آخری 5 مرتبہ کم کی گئی تعداد کا ریکارڈ</div>
+      <ul id="historyList" class="history-list">
+        <li class="empty-msg">ابھی تک کوئی تعداد کم نہیں کی گئی</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="icon-badge-email" aria-label="Email">
+        <svg width="16" height="12" viewBox="0 0 24 18" fill="none">
+          <path d="M2 2L12 10L22 2" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="1.5" y="1.5" width="21" height="15" rx="2" stroke="#ffffff" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="footer-name">سید اعجاز قادری</div>
+      <div class="icon-badge-wa" aria-label="WhatsApp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.46 16.12C17.23 16.77 16.12 17.36 15.58 17.44C15.1 17.51 14.49 17.54 13.82 17.33C13.41 17.2 12.89 17.03 12.22 16.74C9.4 15.52 7.56 12.68 7.42 12.49C7.28 12.3 6.27 10.96 6.27 9.57C6.27 8.18 7 7.5 7.26 7.21C7.52 6.92 7.83 6.85 8.02 6.85C8.21 6.85 8.4 6.85 8.57 6.86C8.75 6.87 8.99 6.79 9.23 7.36C9.47 7.95 10.05 9.37 10.12 9.51C10.19 9.65 10.24 9.82 10.15 10.01C10.06 10.2 10.01 10.32 9.87 10.48C9.73 10.64 9.58 10.84 9.45 10.96C9.31 11.1 9.16 11.25 9.33 11.54C9.5 11.83 10.08 12.78 10.94 13.55C12.05 14.54 12.98 14.85 13.27 14.99C13.56 15.13 13.73 15.11 13.9 14.92C14.07 14.73 14.62 14.08 14.81 13.79C15 13.5 15.19 13.55 15.45 13.65C15.71 13.75 17.11 14.43 17.4 14.57C17.69 14.71 17.88 14.78 17.95 14.9C18.02 15.02 18.02 15.6 17.46 16.12Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-col">
+        <span class="f-val-email">S.Ajaz.apps@gmail.com</span>
+      </div>
+      <div class="footer-col mid">
+        <span class="f-val-date">2026</span>
+      </div>
+      <div class="footer-col">
+        <span class="f-val-phone">923453232879</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+  (function() {
+    var TOTAL_TARGET = 1000;
+    var STORAGE_KEY_COUNT = 'malik_ul_mulk_remaining_v1';
+    var STORAGE_KEY_HIST = 'malik_ul_mulk_history_v1';
+
+    var remaining = TOTAL_TARGET;
+    var historyData = [];
+
+    try {
+      var savedCount = window.localStorage.getItem(STORAGE_KEY_COUNT);
+      if (savedCount !== null && !isNaN(parseInt(savedCount, 10))) {
+        remaining = parseInt(savedCount, 10);
+        if (remaining <= 0 || remaining > TOTAL_TARGET) {
+          remaining = TOTAL_TARGET;
+        }
+      }
+      var savedHist = window.localStorage.getItem(STORAGE_KEY_HIST);
+      if (savedHist) {
+        historyData = JSON.parse(savedHist);
+      }
+    } catch (e) {}
+
+    var circle = document.getElementById('dialCircle');
+    var radius = 42;
+    var circumference = 2 * Math.PI * radius;
+    if (circle) {
+      circle.style.strokeDasharray = String(circumference);
+    }
+
+    function getFormattedTime() {
+      var now = new Date();
+      var hours = now.getHours();
+      var minutes = now.getMinutes();
+      var seconds = now.getSeconds();
+      var ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      minutes = minutes < 10 ? '0' + minutes : minutes;
+      seconds = seconds < 10 ? '0' + seconds : seconds;
+      return hours + ':' + minutes + ':' + seconds + ' ' + ampm;
+    }
+
+    function renderHistory() {
+      var listEl = document.getElementById('historyList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      if (!historyData || historyData.length === 0) {
+        var emptyLi = document.createElement('li');
+        emptyLi.className = 'empty-msg';
+        emptyLi.textContent = 'ابھی تک کوئی تعداد کم نہیں کی گئی';
+        listEl.appendChild(emptyLi);
+        return;
+      }
+
+      for (var i = 0; i < historyData.length; i++) {
+        var item = historyData[i];
+        var li = document.createElement('li');
+        li.className = 'history-item';
+
+        var spanVal = document.createElement('span');
+        spanVal.className = 'hist-val';
+        spanVal.textContent = item.val;
+
+        var spanTime = document.createElement('span');
+        spanTime.className = 'hist-time';
+        spanTime.textContent = item.time;
+
+        li.appendChild(spanVal);
+        li.appendChild(spanTime);
+        listEl.appendChild(li);
+      }
+    }
+
+    function updateUI() {
+      var remEl = document.getElementById('remainingDisplay');
+      if (remEl) {
+        remEl.textContent = String(remaining);
+      }
+
+      var pct = Math.round((remaining / TOTAL_TARGET) * 100);
+      if (pct < 0) pct = 0;
+      if (pct > 100) pct = 100;
+
+      var pctEl = document.getElementById('percentDisplay');
+      if (pctEl) {
+        pctEl.textContent = pct + '%';
+      }
+
+      if (circle) {
+        var exactFraction = Math.max(0, Math.min(1, remaining / TOTAL_TARGET));
+        var offset = circumference - (exactFraction * circumference);
+        circle.style.strokeDashoffset = String(offset);
+      }
+
+      renderHistory();
+    }
+
+    function subtractCount(amount) {
+      var actualSubtracted = remaining >= amount ? amount : remaining;
+      remaining = remaining - actualSubtracted;
+
+      var entry = {
+        val: '- ' + actualSubtracted,
+        time: getFormattedTime()
+      };
+
+      historyData.unshift(entry);
+      if (historyData.length > 5) {
+        historyData = historyData.slice(0, 5);
+      }
+
+      /* جب ایک ہزار مکمل ہو جائے (یعنی باقی تعداد صفر ہو جائے) تو از خود دوبارہ ایک ہزار ہو جائے */
+      if (remaining <= 0) {
+        remaining = TOTAL_TARGET;
+      }
+
+      try {
+        window.localStorage.setItem(STORAGE_KEY_COUNT, String(remaining));
+        window.localStorage.setItem(STORAGE_KEY_HIST, JSON.stringify(historyData));
+      } catch (e) {}
+
+      updateUI();
+    }
+
+    var btn64 = document.getElementById('btn64');
+    var btn41 = document.getElementById('btn41');
+
+    if (btn64) {
+      btn64.addEventListener('click', function() {
+        subtractCount(64);
+      });
+    }
+
+    if (btn41) {
+      btn41.addEventListener('click', function() {
+        subtractCount(41);
+      });
+    }
+
+    updateUI();
+  })();
+</script>
+</body>
+</html>
