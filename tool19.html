@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>اعجازِ طلسمات</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8faf9;
+    color: #111;
+    padding: 8px;
+  }
+  header {
+    text-align: center;
+    padding: 4px 0 8px 0;
+    flex-shrink: 0;
+  }
+  .bismillah {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1b6b38;
+    margin-bottom: 4px;
+  }
+  .app-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: #5c2b0c;
+    letter-spacing: 0.5px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px 4px;
+    border: 2px solid #1b6b38;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1b6b38;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .tab-btn.active {
+    background-color: #1b6b38;
+    color: #ffffff;
+  }
+  main {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #1b6b38;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+  .view-section {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .view-section.active {
+    display: flex;
+  }
+  .search-box-wrap {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .search-input {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    text-align: center;
+  }
+  .search-input:focus {
+    border-color: #1b6b38;
+  }
+  .clear-btn {
+    padding: 0 14px;
+    background: #991b1b;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .stats-bar {
+    font-size: 13px;
+    font-weight: bold;
+    color: #1b6b38;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 0 4px;
+  }
+  .list-container {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+  .talisman-item {
+    background: #f8faf9;
+    border: 1.5px solid #cbd5e1;
+    border-right: 5px solid #1b6b38;
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+  }
+  .talisman-item:active {
+    background: #e6f4ea;
+  }
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .item-purpose {
+    font-size: 17px;
+    font-weight: 900;
+    color: #1b6b38;
+  }
+  .item-ism {
+    font-size: 14px;
+    font-weight: bold;
+    background: #ffffff;
+    color: #5c2b0c;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid #d4a373;
+  }
+  .item-preview {
+    font-size: 14px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .detail-card {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .detail-card.active {
+    display: flex;
+  }
+  .detail-header {
+    background: #1b6b38;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    margin-bottom: 8px;
+  }
+  .back-btn {
+    background: #fef08a;
+    color: #000;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .detail-body {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .field-box {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: #f8faf9;
+  }
+  .field-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #1b6b38;
+    margin-bottom: 4px;
+    border-bottom: 1px dashed #cbd5e1;
+    padding-bottom: 2px;
+  }
+  .field-value {
+    font-size: 17px;
+    font-weight: bold;
+    color: #111;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+  .talisman-box {
+    background: #fffbeb;
+    border: 2px solid #d97706;
+    text-align: center;
+  }
+  .talisman-box .field-value {
+    font-size: 20px;
+    font-weight: 900;
+    color: #991b1b;
+    letter-spacing: 1px;
+  }
+  .manage-container {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-panel {
+    background: #f8faf9;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .card-panel h3 {
+    font-size: 16px;
+    color: #1b6b38;
+    margin-bottom: 8px;
+  }
+  .action-btn {
+    width: 100%;
+    padding: 11px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 6px;
+    text-align: center;
+    display: block;
+  }
+  .btn-primary {
+    background: #1b6b38;
+    color: #fff;
+  }
+  .btn-secondary {
+    background: #1e40af;
+    color: #fff;
+  }
+  .btn-warning {
+    background: #b45309;
+    color: #fff;
+  }
+  .btn-danger {
+    background: #991b1b;
+    color: #fff;
+  }
+  .form-input {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 15px;
+    font-weight: bold;
+    border: 1.5px solid #94a3b8;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: #fff;
+  }
+  textarea.form-input {
+    resize: vertical;
+    min-height: 55px;
+  }
+  .empty-msg {
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #555;
+    line-height: 1.6;
+  }
+  footer {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+    flex-shrink: 0;
+  }
+  .footer-side {
+    width: 24%;
+    border: 2px solid #1b6b38;
+    border-radius: 10px;
+    background: #f0fdf4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #1b6b38;
+    line-height: 1.3;
+  }
+  .footer-left {
+    border-color: #d97706;
+    background: #fffbeb;
+    color: #92400e;
+  }
+  .footer-center {
+    flex: 1;
+    border: 2px solid #1b6b38;
+    border-radius: 10px;
+    background: #ffffff;
+    text-align: center;
+    padding: 4px 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .fc-name {
+    font-size: 15px;
+    font-weight: 900;
+    color: #1b6b38;
+  }
+  .fc-phone {
+    font-size: 14px;
+    font-weight: 900;
+    color: #991b1b;
+    direction: ltr;
+  }
+  .fc-email {
+    font-size: 12px;
+    font-weight: bold;
+    color: #111;
+    direction: ltr;
+  }
+  .fc-note {
+    font-size: 11px;
+    font-weight: bold;
+    color: #1b6b38;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+  <div class="app-title">اعجازِ طلسمات</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('searchTab', this)">تلاش کریں</button>
+  <button class="tab-btn" onclick="switchTab('manageTab', this)">اندراج و بیک اپ</button>
+</div>
+
+<main>
+  <div id="searchTab" class="view-section active">
+    <div id="listView" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+      <div class="search-box-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="مقصد، اسمِ الٰہی یا طریقہ لکھیں..." oninput="renderList()">
+        <button class="clear-btn" onclick="clearSearch()">صاف</button>
+      </div>
+      <div class="stats-bar">
+        <span id="totalCount">کل طلسمات: 0</span>
+        <span id="filteredCount">نظر آنے والے: 0</span>
+      </div>
+      <div id="talismanList" class="list-container"></div>
+    </div>
+
+    <div id="detailView" class="detail-card">
+      <div class="detail-header">
+        <span style="font-weight:900; font-size:16px;">مکمل تفصیل</span>
+        <button class="back-btn" onclick="closeDetail()">واپس فہرست</button>
+      </div>
+      <div class="detail-body">
+        <div class="field-box">
+          <div class="field-label">مقصد</div>
+          <div class="field-value" id="detPurpose"></div>
+        </div>
+        <div class="field-box">
+          <div class="field-label">اسمِ الٰہی</div>
+          <div class="field-value" id="detIsm"></div>
+        </div>
+        <div class="field-box talisman-box">
+          <div class="field-label">اصل طلسم</div>
+          <div class="field-value" id="detTalisman"></div>
+        </div>
+        <div class="field-box">
+          <div class="field-label">عبارت</div>
+          <div class="field-value" id="detIbarat"></div>
+        </div>
+        <div class="field-box">
+          <div class="field-label">طریقہ استعمال</div>
+          <div class="field-value" id="detMethod"></div>
+        </div>
+        <button class="action-btn btn-danger" onclick="deleteCurrentItem()">یہ طلسم حذف کریں</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="manageTab" class="view-section">
+    <div class="manage-container">
+      <div class="card-panel">
+        <h3>1. گوگل شیٹ کی فائل لوڈ کریں</h3>
+        <p style="font-size:13px; color:#444; margin-bottom:8px; font-weight:bold;">گوگل شیٹ کو محفوظ کر کے یہاں منتخب کریں، مطلوبہ پانچ کالم خودکار اٹھائے جائیں گے۔</p>
+        <input type="file" id="csvFileInput" accept=".csv" style="display:none;" onchange="handleCSVUpload(event)">
+        <button class="action-btn btn-primary" onclick="document.getElementById('csvFileInput').click()">شیٹ فائل منتخب کریں</button>
+      </div>
+
+      <div class="card-panel">
+        <h3>2. نیا طلسم خود لکھیں</h3>
+        <input type="text" id="newPurpose" class="form-input" placeholder="مقصد (مثلاً: دکان / کاروبار)">
+        <input type="text" id="newIsm" class="form-input" placeholder="اسمِ الٰہی (مثلاً: یا مالک)">
+        <textarea id="newTalisman" class="form-input" placeholder="طلسم کے حروف و اعداد"></textarea>
+        <textarea id="newIbarat" class="form-input" placeholder="عبارت"></textarea>
+        <textarea id="newMethod" class="form-input" placeholder="طریقہ استعمال"></textarea>
+        <button class="action-btn btn-primary" onclick="addManualTalisman()">طلسم محفوظ کریں</button>
+      </div>
+
+      <div class="card-panel">
+        <h3>3. بیک اپ اور بحالی</h3>
+        <button class="action-btn btn-secondary" onclick="exportBackup()">بیک اپ فائل محفوظ کریں</button>
+        <input type="file" id="jsonFileInput" accept=".json" style="display:none;" onchange="importBackup(event)">
+        <button class="action-btn btn-warning" onclick="document.getElementById('jsonFileInput').click()">بیک اپ واپس لوڈ کریں</button>
+      </div>
+
+      <div class="card-panel">
+        <h3>4. تمام ڈیٹا صاف کریں</h3>
+        <button class="action-btn btn-danger" onclick="clearAllData()">پورا ریکارڈ ختم کریں</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-side">
+    پیشکش<br>و<br>ترتیب
+  </div>
+  <div class="footer-center">
+    <div class="fc-name">سید اعجاز قادری</div>
+    <div class="fc-phone">923453232879</div>
+    <div class="fc-email">S.Ajaz.apps@gmail.com</div>
+    <div class="fc-note">واٹس ایپ یا ای میل پر رابطہ کریں</div>
+  </div>
+  <div class="footer-side footer-left">
+    دسمبر<br>2026
+  </div>
+</footer>
+
+<script>
+  const STORAGE_KEY = 'ijaz_talismat_db_final';
+  let talismatList = [];
+  let currentViewingIndex = -1;
+
+  function loadData() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        talismatList = JSON.parse(saved);
+      } catch (e) {
+        talismatList = [];
+      }
+    }
+    renderList();
+  }
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(talismatList));
+    renderList();
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    if (tabId === 'searchTab') {
+      closeDetail();
+    }
+  }
+
+  function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    renderList();
+  }
+
+  function renderList() {
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    const listContainer = document.getElementById('talismanList');
+    document.getElementById('totalCount').innerText = 'کل طلسمات: ' + talismatList.length;
+
+    if (talismatList.length === 0) {
+      document.getElementById('filteredCount').innerText = 'نظر آنے والے: 0';
+      listContainer.innerHTML = '<div class="empty-msg">ابھی کوئی طلسم محفوظ نہیں ہے۔<br>اوپر "اندراج و بیک اپ" کے بٹن سے اپنی شیٹ لوڈ کریں۔</div>';
+      return;
+    }
+
+    const filtered = [];
+    talismatList.forEach((item, index) => {
+      const searchStr = (item.purpose + ' ' + item.ism + ' ' + item.method + ' ' + item.talisman + ' ' + item.ibarat).toLowerCase();
+      if (!query || searchStr.includes(query)) {
+        filtered.push({ item, index });
+      }
+    });
+
+    document.getElementById('filteredCount').innerText = 'نظر آنے والے: ' + filtered.length;
+
+    if (filtered.length === 0) {
+      listContainer.innerHTML = '<div class="empty-msg">اس لفظ سے متعلق کوئی طلسم نہیں ملا۔</div>';
+      return;
+    }
+
+    let html = '';
+    filtered.forEach(obj => {
+      const it = obj.item;
+      html += `
+        <div class="talisman-item" onclick="openDetail(${obj.index})">
+          <div class="item-top">
+            <span class="item-purpose">${escapeHTML(it.purpose || 'بغیر عنوان')}</span>
+            <span class="item-ism">${escapeHTML(it.ism || '-')}</span>
+          </div>
+          <div class="item-preview">${escapeHTML(it.method || it.talisman || '')}</div>
+        </div>
+      `;
+    });
+    listContainer.innerHTML = html;
+  }
+
+  function openDetail(index) {
+    currentViewingIndex = index;
+    const it = talismatList[index];
+    document.getElementById('detPurpose').innerText = it.purpose || '-';
+    document.getElementById('detIsm').innerText = it.ism || '-';
+    document.getElementById('detTalisman').innerText = it.talisman || '-';
+    document.getElementById('detIbarat').innerText = it.ibarat || '-';
+    document.getElementById('detMethod').innerText = it.method || '-';
+
+    document.getElementById('listView').style.display = 'none';
+    document.getElementById('detailView').classList.add('active');
+  }
+
+  function closeDetail() {
+    currentViewingIndex = -1;
+    document.getElementById('detailView').classList.remove('active');
+    document.getElementById('listView').style.display = 'flex';
+  }
+
+  function deleteCurrentItem() {
+    if (currentViewingIndex > -1) {
+      if (confirm('کیا آپ واقعی یہ طلسم ختم کرنا چاہتے ہیں؟')) {
+        talismatList.splice(currentViewingIndex, 1);
+        saveData();
+        closeDetail();
+      }
+    }
+  }
+
+  function addManualTalisman() {
+    const purpose = document.getElementById('newPurpose').value.trim();
+    const ism = document.getElementById('newIsm').value.trim();
+    const talisman = document.getElementById('newTalisman').value.trim();
+    const ibarat = document.getElementById('newIbarat').value.trim();
+    const method = document.getElementById('newMethod').value.trim();
+
+    if (!purpose && !talisman && !method) {
+      alert('براہ کرم کم از کم مقصد یا طلسم ضرور لکھیں۔');
+      return;
+    }
+
+    talismatList.unshift({ ism, purpose, ibarat, talisman, method });
+    saveData();
+
+    document.getElementById('newPurpose').value = '';
+    document.getElementById('newIsm').value = '';
+    document.getElementById('newTalisman').value = '';
+    document.getElementById('newIbarat').value = '';
+    document.getElementById('newMethod').value = '';
+
+    alert('نیا طلسم کامیابی سے محفوظ ہو گیا ہے۔');
+    switchTab('searchTab', document.querySelectorAll('.tab-btn')[0]);
+  }
+
+  function parseCSV(text) {
+    const rows = [];
+    let currentRow = [];
+    let currentCell = '';
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+      const nextChar = text[i + 1];
+
+      if (char === '"') {
+        if (inQuotes && nextChar === '"') {
+          currentCell += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (char === ',' && !inQuotes) {
+        currentRow.push(currentCell.trim());
+        currentCell = '';
+      } else if ((char === '\r' || char === '\n') && !inQuotes) {
+        if (char === '\r' && nextChar === '\n') {
+          i++;
+        }
+        currentRow.push(currentCell.trim());
+        rows.push(currentRow);
+        currentRow = [];
+        currentCell = '';
+      } else {
+        currentCell += char;
+      }
+    }
+    if (currentCell !== '' || currentRow.length > 0) {
+      currentRow.push(currentCell.trim());
+      rows.push(currentRow);
+    }
+    return rows;
+  }
+
+  function handleCSVUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const content = e.target.result;
+      const rows = parseCSV(content);
+      let addedCount = 0;
+
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        if (r.length >= 12) {
+          const ism = (r[10] || '').trim();
+          const purpose = (r[11] || '').trim();
+          const ibarat = (r[12] || '').trim();
+          const talisman = (r[13] || '').trim();
+          const method = (r[14] || '').trim();
+
+          if (ism === 'اسم الٰہی' || purpose === 'مقصد' || method === 'طریقہ استعمال') {
+            continue;
+          }
+
+          if (purpose || talisman || method) {
+            talismatList.push({ ism, purpose, ibarat, talisman, method });
+            addedCount++;
+          }
+        }
+      }
+
+      if (addedCount > 0) {
+        saveData();
+        alert('مبارک ہو! کل ' + addedCount + ' طلسمات کامیابی سے لوڈ ہو گئے ہیں۔');
+        switchTab('searchTab', document.querySelectorAll('.tab-btn')[0]);
+      } else {
+        alert('اس فائل میں مطلوبہ کالموں کا ڈیٹا نہیں مل سکا۔ براہ کرم درست فائل منتخب کریں۔');
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function exportBackup() {
+    if (talismatList.length === 0) {
+      alert('بیک اپ لینے کے لیے کوئی ڈیٹا موجود نہیں ہے۔');
+      return;
+    }
+    const dataStr = JSON.stringify(talismatList, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ijaz_talismat_backup.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function importBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (Array.isArray(imported)) {
+          talismatList = imported;
+          saveData();
+          alert('بیک اپ کامیابی سے بحال ہو گیا ہے۔ کل طلسمات: ' + talismatList.length);
+          switchTab('searchTab', document.querySelectorAll('.tab-btn')[0]);
+        } else {
+          alert('بیک اپ فائل درست نہیں ہے۔');
+        }
+      } catch (err) {
+        alert('فائل پڑھنے میں خرابی پیش آئی۔');
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function clearAllData() {
+    if (confirm('کیا آپ واقعی تمام محفوظ شدہ طلسمات ختم کرنا چاہتے ہیں؟')) {
+      talismatList = [];
+      saveData();
+      alert('تمام ریکارڈ صاف کر دیا گیا ہے۔');
+    }
+  }
+
+  function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, function(tag) {
+      const chars = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      };
+      return chars[tag] || tag;
+    });
+  }
+
+  loadData();
+</script>
+</body>
+</html>
