@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>ضرب از سکن</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100dvh;overflow:hidden;background:#f4f1ea;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;color:#111}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:500px;margin:0 auto;padding:4px 6px;gap:4px;justify-content:space-between}
+.hdr{background:#fff;border:1.5px solid #1b5e20;border-radius:8px;padding:4px 6px;text-align:center;flex-shrink:0}
+.bism{font-size:15px;font-weight:900;color:#1b5e20;line-height:1.25}
+.title{font-size:20px;font-weight:900;color:#c62828;line-height:1.25}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex-shrink:0}
+.tbtn{background:#e0dcd3;border:1.5px solid #8d6e63;border-radius:6px;padding:6px 4px;font-size:13px;font-weight:900;color:#222;cursor:pointer;text-align:center}
+.tbtn.active{background:#1b5e20;color:#fff;border-color:#1b5e20}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;gap:4px;justify-content:space-between}
+.board{flex:1;max-height:280px;display:flex;flex-direction:column;border:1.8px solid #000;background:#fff;border-radius:5px;overflow:hidden}
+.zrow{display:flex;flex:1;border-bottom:1.4px solid #000}
+.zrow:last-child{border-bottom:none}
+.zh{flex:1;border-left:1.4px solid #000;position:relative;display:flex;align-items:center;justify-content:center;padding:2px;padding-top:12px;cursor:pointer}
+.zh:last-child{border-left:none}
+.zh:active{background:#e8f5e9}
+.hnum{position:absolute;top:1px;right:3px;font-size:11px;font-weight:900;color:#000}
+.zrow4{display:flex;flex:1;position:relative;align-items:center;justify-content:center}
+.h15-center{width:25%;height:100%;border-left:1.5px solid #1b5e20;border-right:1.5px solid #1b5e20;position:relative;display:flex;align-items:center;justify-content:center;padding-top:12px;background:#f1f8e9;cursor:pointer}
+.h16-left{position:absolute;left:6px;top:6%;width:24%;height:88%;border:2px solid #1565c0;background:#f5f9ff;display:flex;align-items:center;justify-content:center;padding-top:12px;cursor:pointer;border-radius:4px}
+.h16-left .hnum{color:#1565c0}
+.h16-left .dm{background:#1565c0}
+.fig{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+.frow{display:flex;gap:4px;justify-content:center;align-items:center;height:8px}
+.dm{width:7px;height:7px;background:#000;transform:rotate(45deg);display:inline-block}
+.pgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:#e8e4da;padding:3px;border-radius:6px;border:1px solid #bcaaa4;flex-shrink:0}
+.pbtn{background:#fff;border:1px solid #888;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:3px 1px;cursor:pointer}
+.pbtn:active{background:#c8e6c9;transform:scale(0.95)}
+.pgrid .frow{height:5px;gap:2px}
+.pgrid .dm{width:4.5px;height:4.5px}
+.ctrls{display:flex;gap:4px;flex-shrink:0}
+.btn{flex:1;border:none;border-radius:6px;padding:7px 4px;font-size:13px;font-weight:900;color:#fff;cursor:pointer;text-align:center}
+.bg{background:#1b5e20}.br{background:#c62828}.bb{background:#1565c0}
+.hint{background:#fff;border:1px solid #8d6e63;border-radius:5px;padding:3px 6px;font-size:11px;font-weight:900;color:#333;text-align:center;flex-shrink:0}
+.ftr{background:#fff;border:1.5px solid #8d6e63;border-radius:8px;padding:4px 8px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.f-right{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:900;color:#4e342e;line-height:1.15;border-left:1.5px solid #bcaaa4;padding-left:8px}
+.f-mid{flex:1;text-align:center;line-height:1.2;padding:0 4px}
+.f-name{font-size:15px;font-weight:900;color:#000}
+.f-num{font-size:14px;font-weight:900;color:#c62828;direction:ltr}
+.f-wa{font-size:11px;font-weight:900;color:#1b5e20}
+.f-left{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:900;color:#1565c0;line-height:1.2;border-right:1.5px solid #bcaaa4;padding-right:8px}
+.m-ov{position:fixed;inset:0;background:rgba(0,0,0,0.65);display:none;align-items:center;justify-content:center;z-index:99;padding:10px}
+.m-box{background:#fff;width:100%;max-width:380px;max-height:92dvh;overflow-y:auto;border-radius:10px;border:2px solid #111;display:flex;flex-direction:column;gap:6px;padding:8px}
+.sec-red{background:#e57373;color:#fff;font-size:17px;font-weight:900;text-align:center;padding:5px;border-radius:6px}
+.sec-blue{background:#5c6bc0;color:#fff;font-size:16px;font-weight:900;text-align:center;padding:5px;border-radius:6px}
+.sec-green{background:#66bb6a;color:#fff;font-size:16px;font-weight:900;text-align:center;padding:5px;border-radius:6px}
+.attr-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.attr-row{display:flex;align-items:center;border:1px solid #999;border-radius:4px;overflow:hidden;font-size:12px;font-weight:900}
+.attr-k{background:#eee;padding:4px 5px;color:#333;min-width:48px;text-align:center;border-left:1px solid #999}
+.attr-v{flex:1;padding:4px;text-align:center;color:#000;background:#fff}
+.desc-box{border:1.5px solid #5c6bc0;border-radius:6px;padding:6px;font-size:13px;font-weight:900;line-height:1.45;text-align:center;color:#111;background:#f8f9ff}
+.hukm-box{border:1.5px solid #2e7d32;border-radius:6px;padding:8px;font-size:15px;font-weight:900;line-height:1.5;text-align:center;color:#000;background:#f1f8e9}
+.witness-box{border:1.5px solid #ef6c00;border-radius:6px;padding:6px;font-size:13px;font-weight:900;line-height:1.45;text-align:center;color:#b71c1c;background:#fff3e0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <div class="bism">بسم اللہ الرحمن الرحیم</div>
+    <div class="title">ضرب از سکن</div>
+  </div>
+  <div class="tabs">
+    <button class="tbtn active" id="tb1" onclick="goTab(1)">زائچہ و احکامات</button>
+    <button class="tbtn" id="tb2" onclick="goTab(2)">ضرب از سکن</button>
+  </div>
+  <div class="main" id="v1">
+    <div class="hint" id="h1hint">نیچے سے چار امہات (خانہ 1 تا 4) منتخب کریں، پھر شکل پر کلک کر کے حکم پڑھیں</div>
+    <div class="board" id="b1"></div>
+    <div class="pgrid" id="picker"></div>
+    <div class="ctrls">
+      <button class="btn bb" onclick="goTab(2)">ضرب از سکن دیکھیں</button>
+      <button class="btn br" onclick="resetAll()">صاف کریں</button>
+    </div>
+  </div>
+  <div class="main hidden" id="v2">
+    <div class="hint">موجودہ زائچہ × دائرہ سکن = نیا زائچہ (کسی بھی شکل پر کلک کر کے احکام پڑھیں)</div>
+    <div class="board" id="b2"></div>
+    <div class="ctrls">
+      <button class="btn bg" onclick="goTab(1)">واپس اصل زائچہ</button>
+      <button class="btn br" onclick="resetAll()">صاف کریں</button>
+    </div>
+  </div>
+  <div class="ftr">
+    <div class="f-right"><span>پیشکش</span><span>و</span><span>ترتیب</span></div>
+    <div class="f-mid">
+      <div class="f-name">سید اعجاز قادری</div>
+      <div class="f-num">923453232879</div>
+      <div class="f-wa">[ صرف واٹس ایپ پر رابطہ کریں ]</div>
+    </div>
+    <div class="f-left"><span id="fMonth">دسمبر</span><span id="fYear">2026</span></div>
+  </div>
+</div>
+
+<div class="m-ov" id="detailModal" onclick="if(event.target===this)closeModal()">
+  <div class="m-box">
+    <div class="sec-red" id="mFigName"></div>
+    <div class="attr-grid" id="mFigAttrs"></div>
+    <div class="sec-blue" id="mHouseName"></div>
+    <div class="desc-box" id="mHouseDesc"></div>
+    <div class="attr-grid" id="mHouseAttrs"></div>
+    <div class="witness-box hidden" id="mWitnessBox"></div>
+    <div id="mHukmWrap">
+      <div class="sec-green">جواب / حکم</div>
+      <div class="hukm-box" id="mHukmText"></div>
+    </div>
+    <button class="btn" style="background:#111;padding:9px;font-size:15px" onclick="closeModal()">بند کریں</button>
+  </div>
+</div>
+
+<script>
+const SHAPES = [
+  {id:1, name:"لحیان", code:"1222", qism:"سعد اکبر", harakat:"خارج", jins:"مذکر", halat:"زندہ", samt:"مشرقی", unsur:"آتشی", burj:"قوس", sitara:"مشتری",
+   ahkam:["صحت و سلامتی و سعادت نفس کی دلیل ہے","خرچ کرنا ، اپنی مرضی سے خوشی سے","نقل و حرکت و سفر نزدیک سے فائدہ ہو","موجودہ مقام کو اپنی مرضی سے چھوڑنا ، گھر سے بخوشی جائے","اولاد ، معشوق سے خبر خوش ملے","بیماری سے شفاء ہو ، تنگی روزگار","جدائی عورت سے ، طلاق ہو ، آمد مسافر","دشمنوں سے نقصان ، قرض ادا ہو","دور دراز کے سفر سے فائدہ ہو ، خواب سچے دیکھے","مقدمہ خارج ہو ، کیس سے بری ہو ، نوکری نہ ملے","دوستوں سے امیدیں پوری نہ ہوں","قیدی رہا ہو ، چار پایہ و جانور ضائع ہوں"]},
+  {id:2, name:"حمرہ", code:"2122", qism:"نحس اکبر", harakat:"ثابت", jins:"مذکر", halat:"مردہ", samt:"مغرب", unsur:"بادی", burj:"حمل", sitara:"مریخ",
+   ahkam:["نحوست طالع ، سائل جو کام کرے وہ پورا نہ ہو","مال حرام کا آئے اور پھر چوری ہو جائے ، مال ضائع ہو","نقل و حرکت بے فائدہ ، بھائیوں سے لڑائی جھگڑا ، نقصان ہو","گھر میں بے سکونی ، لڑائی جھگڑا ، گھر آسیبی ہو","اولاد معشوق سے پریشانی ہو ، جھوٹی خبر ملے","بندش روزگار کاروبار ، شدت مرض ، مریض آسیبی مرض کا شکار ہے","دشمنوں سے خوف ، عورت سے لڑائی جھگڑا ہو","دشمنوں کی طرف سے خطرہ ، ناگہانی موت ، مال حرام کا ملے","سفر دور دراز بے فائدہ ، سائل آسیبی مریض ہو","حکام سے خوف و اندیشہ ، ملازمت سے برخاست ہو ، کوئی کیس بنے","دوست دشمن ہوں ، امیدوں میں ناکامی کی علامت ہے","دشمنوں سے خوف ، قیدی رہا ہرگز نہ ہو"]},
+  {id:3, name:"نصرۃ الخارج", code:"2211", qism:"سعد اکبر", harakat:"خارج", jins:"مذکر", halat:"مردہ", samt:"مشرقی", unsur:"آتشی", burj:"اسد", sitara:"شمس",
+   ahkam:["طالع سعادت کی دلیل ہے","خرچ کرنا مال کا ، اپنی خوشی سے","نقل و حرکت و سفر بڑوں کے ساتھ","موجودہ مقام سے بخوشی جانا","قوت اولاد ، غائب کی خبر ملے","شفائے مرض ، ہر قسم کی بندش ختم ہو گی","شادی میں ناکامی ، عورت کرنا بہتر نہیں","دشمنوں سے ڈر خوف نہ ہو","سفر سے فائدہ ہو ، خواب خوش دیکھے","ماں و ساس سے مراد حاصل نہ ہو","دوست و معشوق سے امیدیں پوری نہ ہوں","قیدی رہا ہو"]},
+  {id:4, name:"بیاض", code:"2212", qism:"سعد اصغر", harakat:"ثابت", jins:"مونث", halat:"مردہ", samt:"شمال", unsur:"آبی", burj:"سرطان", sitara:"قمر",
+   ahkam:["سائل کے اندر حد درجہ روحانیت کی علامت ہے","ترقی مال ، دوستوں سے حصول امید کی علامت ہے","فائدہ بہن بھائیوں سے ، سفر نزدیک پیش آئے","ترقی آمدنی زراعت ، نیک خبر ملے","سعادت حال فرزندان ، ملاقات معشوقان","شدت مرض ، طلاق عورت","زیادتی مال شراکت ، نکاح","مال دعوے سے حاصل ہو ، خوف سے امن ہو","سائل سچ گو ہے ، ہمیشہ سچ بولنے کی کوشش کرتا ہے ، سچ گو ہونے کے سبب مار کھاتا ہے","ترقی کاروبار ، حصول مراد سفر سے","حصول مراد ، عورتوں سے","قید میں پھنسنے کی دلیل ہے ، اغوا ہو کر یا ملکی قوانین کی زد میں آ کر پھنسنے کی دلیل ہے ، قیدی کی رہائی دشوار ہے"]},
+  {id:5, name:"قبض الخارج", code:"2121", qism:"نحس اصغر", harakat:"خارج", jins:"مذکر", halat:"مردہ", samt:"شرقی", unsur:"آتشی", burj:"دلو", sitara:"راس",
+   ahkam:["نقل و حرکت ، سفر بے اختیار ، نقصان کی دلیل ہے","نقصان مال و اسباب ، پیسہ ضائع ہو","سفر نزدیک میں پریشانی ہو","نقصان املاک ، پریشانی مکان","اولاد سے رنج ہو ، جھوٹی خبریں سننے کی دلیل ہے","مخفی بھید ظاہر ہونے کی دلیل ہے","زن و شوہر میں جھگڑا ہونے کی دلیل ہے","چوری شدہ مال ملنے کی علامت ہے","سفر بے فائدہ ہو ، نقصان عبادت و علم","ماں سے جدا ہونے کی دلیل ہے","دوستوں سے نا امیدی کی دلیل ہے","قیدی مشکل سے رہا ہو"]},
+  {id:6, name:"اجتماع", code:"2112", qism:"ممتزج", harakat:"ثابت", jins:"مونث", halat:"زندہ", samt:"غربی", unsur:"بادی", burj:"جوزا", sitara:"عطارد",
+   ahkam:["سائل کی روحانی قوتیں بیدار ہونے کی دلیل ہے","شراکت سے نفع و تجارت میں فائدہ ہونے کی دلیل ہے","نقل و حرکت دلیل نفع کی ہے","سائل کا گھر آسیبی ہے","قوت مال اولاد و محبوب ، دشمن دوست ہوں","بندش کاروبار ، مریض آسیبی مرض کا شکار ہو","قوت نکاح ، شراکت سے نفع کی دلیل ہے","موت مریض ، خوف دیر تک رہے","سفر ہرگز نہ ہو ، سائل کے اوپر حاضرات ہو","ماں کی طرف سے خوشی حاصل ہو","امیدیں دوستوں سے توقف سے پوری ہوں","دشمن پوشیدہ ہوں"]},
+  {id:7, name:"عتبۃ الخارج", code:"2111", qism:"نحس اکبر", harakat:"خارج", jins:"مذکر", halat:"زندہ", samt:"شرقی", unsur:"آتشی", burj:"دلو", sitara:"ذنب",
+   ahkam:["پریشانی و اندیشہ دشمنوں سے ہو","نقصان مال ، روپیہ پیسہ ضائع ہو","نقل و حرکت بے نفع ، بھائی بہنوں سے جدائی کی دلیل ہے","ویرانی مکان ، نقصان املاک","جدائی اولاد و معشوق سے بری خبریں سننا","بھید ظاہر ہو ، نوکر فرار ہو","عورت سے جھگڑا ، گفتگو ، طلاق","قرض مشکل سے ادا ہو","سفر بے فائدہ","ماں و حاکم وقت سے مراد حاصل نہ ہو","امیدیں دوستوں سے پوری ہرگز نہ ہوں","قیدی دیر کے بعد رہا ہو"]},
+  {id:8, name:"انکیس", code:"2221", qism:"نحس اکبر", harakat:"داخل", jins:"مونث", halat:"مردہ", samt:"جنوبی", unsur:"خاکی", burj:"جدی", sitara:"زحل",
+   ahkam:["نحوست طالع ، فکر و اندیشہ غائب و زوجہ سے","مال مشکل سے ملے","سفر بے فائدہ ، بھائیوں سے تفرقہ","مکان میں قبر ہے","غائب کی خبر ملے ، عورتوں سے دوستی ہو","شدت مرض کی علامت ہے","شراکت سے نقصان ، گم شدہ مال ملنے کی علامت ہے","دعویٰ املاک ، کثرت خوف ، بد حالی مریض","سفر ہرگز نہ ہو","حاکم و ماں سے حصول مراد دیر سے ہو","دوستوں سے امیدیں دیر سے پوری ہوں","قیدی رہا نہ ہو"]},
+  {id:9, name:"عقلہ", code:"1221", qism:"نحس اکبر", harakat:"منقلب", jins:"مونث", halat:"مردہ", samt:"جنوبی", unsur:"خاکی", burj:"جدی", sitara:"زحل",
+   ahkam:["نحوست طالع کی علامت ہے","خرید و فروخت میں انقلاب ہو (یعنی نقصان بھی ہو سکتا ہے ، نفع بھی ، نقصان کے امکانات زیادہ ہیں)","بھائیوں ، عزیزوں سے تفرقہ و رنجش کی دلیل ہے","مکان میں قبر یا خزانہ ہے","اولاد و معشوق سے رنج ہو","مرض تفرقہ و زحمت کی دلیل ہے","حال چور و چوری کا مال منقلب ہونے کی دلیل ہے","چوری شدہ مال ملنے کی دلیل ہے","قوت سفر ، پریشان خواب دیکھے","بزرگوں ، ماں اور ملازمین سے فائدہ ہو","دوستوں سے خوف ، گم شدہ چیز کا ملنا","قید و رنج و اندیشہ دشمنوں کی طرف سے"]},
+  {id:10, name:"قبض الداخل", code:"1212", qism:"سعد اکبر", harakat:"داخل", jins:"مونث", halat:"مردہ", samt:"جنوبی", unsur:"خاکی", burj:"اسد", sitara:"شمس",
+   ahkam:["حصول مراد ، سعادت طالع کی دلیل ہے","مال ملنے کی دلیل ہے ، فائدہ خرید","بھائی اور بہنوں سے مفاد ملے","سعادت مکان ، باپ سے حصول مراد کی دلیل ہے","اولاد و معشوق سے مراد حاصل ہو","راز پوشیدہ رہے ، زیادتی مرض","حصول مراد ، نکاح","تنازعہ دوستوں سے ، مریض کو خوف و خطر کی دلیل ہے","سفر دور دراز کا نہ ہو","والدہ سے حصول مراد کی دلیل ہے","دوستوں سے امیدیں پوری ہونے کی دلیل ہے","قیدی دیر تک جیل میں رہے"]},
+  {id:11, name:"فرح", code:"1112", qism:"سعد اصغر", harakat:"منقلب", jins:"مذکر", halat:"زندہ", samt:"غربی", unsur:"بادی", burj:"میزان", sitara:"زہرہ",
+   ahkam:["اولاد و دوستوں سے مراد پائے","خط و خبر غائب کے آنے کی دلیل ہے","نفع سفر نزدیک سے ، نفع بہن بھائیوں سے","والد سے حصول مراد کی دلیل ہے","دوست و معشوق سے مراد پائے ، خوشی کی خبر ملے","عشق بازی لڑکوں و لڑکیوں سے ، بیمار صحت پائے","زن و شوہر کی محبت","قرض ادا ہو ، دوست و عورت سے مفاد ملے","زوجہ کے بہن بھائیوں سے مراد حاصل ہو","ماں سے فائدہ پانے کی دلیل ہے","دوستوں سے حصول مراد کی دلیل ہے","دوست دشمن ہوں ، دشمن دوست ، رہائی قیدی"]},
+  {id:12, name:"نصرۃ الداخل", code:"1122", qism:"سعد اصغر", harakat:"داخل", jins:"مونث", halat:"زندہ", samt:"شمالی", unsur:"بادی", burj:"حوت", sitara:"مشتری",
+   ahkam:["حصول مراد ، عورتوں و دوستوں سے","مال ملنے کی دلیل ہے","بھائیوں سے نفع کی دلیل ہے","باپ سے حصول مراد کی دلیل ہے","اولاد و معشوق سے نفع پانے کی دلیل ہے","چار پائے و ملازمین سے فائدہ","حصول مراد و نکاح عورتوں سے","دشمنوں سے ڈر ، خوف ہو","سفر دور دراز کا نہ ہو","والدہ و حاکم سے نفع ملنے کی دلیل ہے","عورتوں و دوستوں سے امیدیں پوری ہوں","قیدی دیر تک رہا نہ ہو"]},
+  {id:13, name:"نقی", code:"1211", qism:"نحس اصغر", harakat:"منقلب", jins:"مونث", halat:"مردہ", samt:"شمالی", unsur:"آبی", burj:"عقرب", sitara:"مریخ",
+   ahkam:["نحوست طالع کی دلیل ہے","انقلاب مال ، کسی سے مال ملنے کی امید ہے","لڑائی جھگڑا بہن بھائیوں سے","نقصان املاک ، گھر میں بے سکونی","حصول مراد معشوق ، خوشی کی خبر ملے","مریض ٹھیک ہو کر بیمار ہو جائے","کسی عورت سے محبت ہو یا نکاح ہو","ادائیگی قرض ، لڑائی جھگڑے برائے مال","سفر میں نقصان کی دلیل ہے","والدہ سے حصول مراد میں ناکامی","دوستوں سے لڑائی جھگڑے کی دلیل ہے","قیدی رہا ہو کر پھر گرفتار ہو جائے"]},
+  {id:14, name:"عتبۃ الداخل", code:"1112_alt", qism:"سعد اکبر", harakat:"داخل", jins:"مذکر", halat:"زندہ", samt:"غربی", unsur:"بادی", burj:"ثور", sitara:"زہرہ",
+   ahkam:["سعادت طالع ، عورتوں سے حصول مراد","زیادتی مال ، کاروبار میں منافع ہو","بہن بھائیوں سے حصول مراد کی دلیل ہے","باپ سے حصول مراد کی دلیل ہے","حصول مراد اولاد سے ، زیادتی محبت","بھید پوشیدہ رہے ، بیمار ٹھیک نہ ہو","حصول امید عورت و نکاح","شراکت و لین دین میں نفع ہو","زوجہ کے بہن بھائیوں سے حصول امید کی دلیل ہے","نفع والدہ سے ہو","امیدیں و خواہشات دوستوں سے پوری ہوں","قید کی زیادتی ، مگر آسانی سے رہائی پائے"]},
+  {id:15, name:"طریق", code:"1111", qism:"سعد اصغر", harakat:"منقلب", jins:"مذکر", halat:"مردہ", samt:"شمالی", unsur:"آبی", burj:"سرطان", sitara:"قمر",
+   ahkam:["سائل کی روحانی قوتیں بیدار ہونے کی دلیل ہے","انقلاب خانہ مال ، زیادتی معاش","نقل و حرکت و سفر فائدہ مند","مکان نحس ہے ، جادو ، سحر و اثرات","حصول مراد اولاد و معشوق سے","صحت مریض ، مگر بیمار ہو کر پھر شفاء پائے","سلامتی غائب ، شراکت میں نفع ہو","دشمنوں کی طرف سے ڈر ، خوف کی علامت ہے","روحانی قوتیں متحرک ہونے کی دلیل ہے","سائل کو والدہ سے نفع ہو","حصول مراد دوستوں سے","قیدی رہا ہو کر پھر گرفتار ہو جائے"]},
+  {id:16, name:"جماعت", code:"2222", qism:"ممتزج", harakat:"ثابت", jins:"مونث", halat:"مردہ", samt:"جنوبی", unsur:"خاکی", burj:"سنبلہ", sitara:"عطارد",
+   ahkam:["نحوست طالع ، بندش ، سائل جو کام کرے وہ کبھی بھی نہ ہو","حصول مال میں توقف کی دلیل ہے","بھائی اور بہنوں سے عداوت ، لڑائی جھگڑا","سائل کا مکان نحس ہے","اولاد و معشوق سے رنج ہو","بندش روزگار ، کاروبار ، مریض کو آسیبی مریض ہے","سائل کی بیوی آسیبی مریض ہے","چوری شدہ مال نہ ملے ، قرض دیر سے ادا ہو","سائل کے اوپر جادو ، سحر کے اثرات کی دلیل ہے","سائل کی والدہ آسیبی مریض ہے","دوستوں سے امیدیں توقف سے پوری ہونے کی دلیل ہے","دوست دشمن ہو جانے کی دلیل ہے"]}
+];
+
+// Proper 16 Raml binary patterns mapped to the 16 shapes
+const PATTERNS = {
+  "لحیان":"1222", "حمرہ":"2122", "نصرۃ الخارج":"2211", "بیاض":"2212",
+  "قبض الخارج":"2121", "اجتماع":"2112", "عتبۃ الخارج":"2111", "انکیس":"2221",
+  "عقلہ":"1221", "قبض الداخل":"1212", "فرح":"1112", "نصرۃ الداخل":"1122",
+  "نقی":"1211", "عتبۃ الداخل":"2221_x", "طریق":"1111", "جماعت":"2222"
+};
+// Standard Raml 16 unique 4-bit codes:
+const RAML_CODES = [
+  {name:"لحیان", bits:[1,2,2,2]},
+  {name:"حمرہ", bits:[2,1,2,2]},
+  {name:"نصرۃ الخارج", bits:[2,2,1,1]},
+  {name:"بیاض", bits:[2,2,1,2]},
+  {name:"قبض الخارج", bits:[2,1,2,1]},
+  {name:"اجتماع", bits:[2,1,1,2]},
+  {name:"عتبۃ الخارج", bits:[2,1,1,1]},
+  {name:"انکیس", bits:[2,2,2,1]},
+  {name:"عقلہ", bits:[1,2,2,1]},
+  {name:"قبض الداخل", bits:[1,2,1,2]},
+  {name:"فرح", bits:[1,1,1,2]},
+  {name:"نصرۃ الداخل", bits:[1,1,2,2]},
+  {name:"نقی", bits:[1,2,1,1]},
+  {name:"عتبۃ الداخل", bits:[1,1,2,1]},
+  {name:"طریق", bits:[1,1,1,1]},
+  {name:"جماعت", bits:[2,2,2,2]}
+];
+
+const DAIRA_SUKAN = [
+  "لحیان","قبض الداخل","قبض الخارج","جماعت",
+  "فرح","عقلہ","انکیس","حمرہ",
+  "بیاض","نصرت الخارج","نصرت الداخل","عتبۃ الخارج",
+  "نقی","عتبۃ الداخل","اجتماع","طریق"
+];
+
+const HOUSES = [
+  {num:1, name:"بیت الطالع", burj:"حمل", sitara:"مریخ", unsur:"آتشی", zamana:"حال", witness:"", desc:"سائل کے طالع کی سعادت و نحوست، روح، جسم، ہمت، زندگی و موت، تندرستی، غم و خوشی، ترقی و تنزلی، ارادہ، حرکت و سکون۔"},
+  {num:2, name:"بیت المال", burj:"ثور", sitara:"زہرہ", unsur:"بادی", zamana:"مستقبل", witness:"", desc:"حال معاش، حال آمد و خرچ، رزق، غذا، دوائے مریض، قدوم غائب، خرید و فروخت، نفع و نقصان، قرض دینا، قرض لینا، طالع فرزند شیر خوار۔"},
+  {num:3, name:"بیت الاقارب", burj:"جوزا", sitara:"عطارد", unsur:"آبی", zamana:"ماضی", witness:"", desc:"نقل و حرکت، بہن اور بھائی عزیز و اقارب، نقل مکانی، تعبیر خواب دن، نزدیک کا سفر، سرکاری ملازمین کا تبادلہ، اتفاق و نفاق بھائی بہنوں سے۔"},
+  {num:4, name:"بیت الارض", burj:"سرطان", sitara:"قمر", unsur:"خاکی", zamana:"حال", witness:"", desc:"گھر، مکان، موجودہ مقام، دفینہ کا مکان، زمین و مکان کی خرید و فروخت، حویلی، دوکان، سعادت و نحوست مکان، طالع باپ، عمر سائل۔"},
+  {num:5, name:"بیت الاولاد", burj:"اسد", sitara:"شمس", unsur:"آتشی", zamana:"مستقبل", witness:"", desc:"اولاد، حمل، عشق و محبت، خط و خبر، آمد منی آرڈر و وی پی، معشوق، جوا، سٹہ و لاٹری، حیض عورت۔"},
+  {num:6, name:"بیت الامراض", burj:"سنبلہ", sitara:"عطارد", unsur:"بادی", zamana:"ماضی", witness:"", desc:"مرض، جادو سحر، نوکر، کیفیت حمل، مرض جسمانی یا کہ روحانی، چور اشیاء، گم شدہ، بھید پوشیدہ، باپ کی نقل و حرکت، باپ کا نزدیک کا سفر۔"},
+  {num:7, name:"بیت النساء", burj:"میزان", sitara:"زہرہ", unsur:"آبی", zamana:"حال", witness:"", desc:"شادی و نکاح، حالت پوشیدہ، حالت غائب کے، مقدمہ، چوری، حالات مخالفین کے، حالات زوجہ کے، آنا یا نہ آنا غائب کا، حالات پردادا، حصہ چور۔"},
+  {num:8, name:"بیت الخوف", burj:"عقرب", sitara:"مریخ", unsur:"خاکی", zamana:"مستقبل", witness:"", desc:"احوال مرگ، بیمار و قتل و خونریزی، حال غیب، خطرات و موت، حال غائب رنجور کا، امور متعلق پدر کا، لوٹ مار، حال عدوت، قرض لینا، لڑائی جھگڑا، خون بہانا۔"},
+  {num:9, name:"بیت السفر", burj:"قوس", sitara:"مشتری", unsur:"آتشی", zamana:"حال", witness:"", desc:"سفر دور دراز، تعبیر خواب شب کی، نکاح، حال مسافر، صدقہ و خیرات، حج و زیارت، زہد و تقویٰ، عبادت، مرض پدر، سعادت و نحوست سفر، حاضرات آسیب و جنات، الہام، حالات جادوگر و نبیولی۔"},
+  {num:10, name:"بیت الرزق", burj:"جدی", sitara:"زحل", unsur:"بادی", zamana:"حال", witness:"", desc:"جاہ و مرتبہ و منزلت، طلب ملازمت، حال حاکم و استاد، علاج طبیب، پرہیز مریض، حال پیر و مرشد، زن غائب، مقام چور، بیماری اولاد، سائل کی زوجہ کا مکان، سوتیلی ماں کے حالات۔"},
+  {num:11, name:"بیت الامید", burj:"دلو", sitara:"زحل", unsur:"آبی", zamana:"حال", witness:"", desc:"امید، دوست قدیم، بڑا بھائی، بہن، داماد، لڑکے کی شادی، حالت شوہر و دختر، حال آنے یا نہ آنے غائب کا، تعمیر عمارت، حال پدر، زکوٰۃ و نقش و نتیجہ عملیات۔"},
+  {num:12, name:"بیت الاعداء", burj:"حوت", sitara:"مشتری", unsur:"خاکی", zamana:"ماضی", witness:"", desc:"حالت قیدی، رہائی و مشقت قیدی، دشمن، حاسد، قرض خواہ، حالت چار پایہ، حالت قید خانہ، دفن عورت، حالت صلح و اتفاق اعداء، لین دین قرض۔"},
+  {num:13, name:"بیت السعی", burj:"حمل", sitara:"مریخ", unsur:"آتشی", zamana:"حال", witness:"یہ خانہ اول (1)، پنجم (5) اور نہم (9) کا گواہ ہے (جو کہ آتشی خانے ہیں)۔", desc:"سعی و تدبیر، طلب طالب، حالت سفر فرزند، حالت دشمن کے دل کے، حالت شوہر کے دوسرے نکاح کے۔ یہ خانہ حکم خانہ اول رکھتا ہے اور موافق طبع و منسوبات خانہ اول ہے۔"},
+  {num:14, name:"بیت المطلوب", burj:"ثور", sitara:"زہرہ", unsur:"بادی", zamana:"مستقبل", witness:"یہ خانہ دوم (2)، ششم (6) اور دہم (10) کا گواہ ہے (جو کہ بادی خانے ہیں)۔", desc:"سائل و نفس خبر کے اور جو چیز کہ سائل سے سوال کی جائے، حالت گفت و شنید، ہر قسم کے امور خبر ہائے غیبی، رنج و صعوبت سفر۔ موافق طبع و منسوبات خانہ چہارم ہے۔"},
+  {num:15, name:"بیت القاضی", burj:"جوزا", sitara:"عطارد", unsur:"آبی", zamana:"حال", witness:"یہ خانہ سوم (3)، ہفتم (7) اور یازدہم (11) کا گواہ ہے (جو کہ آبی خانے ہیں)۔", desc:"سائل و فرم اکبر کے، میزان الرمل و آئینہ رمل اسے کہتے ہیں۔ اگر سوال ہو کہ دعویٰ کروں یا نہ کروں اس خانے سے حکم کریں۔ مقدمہ یا مشورہ کرنے کی حالت۔"},
+  {num:16, name:"بیت الانجام (بیت العاقبت)", burj:"سرطان", sitara:"قمر", unsur:"خاکی", zamana:"حال", witness:"یہ خانہ چہارم (4)، ہشتم (8) اور دوازدہم (12) کا گواہ ہے (جو کہ خاکی خانے ہیں)۔", desc:"سائل و انجام کاروں کے اور عاقبت کا سب امروں کا، یہ کام کروں یا نہ کروں، یا جو میرے حق میں بہتر ہو وہ کروں، نفع و نقصان ہر کام۔"}
+];
+
+let mothers = [];
+let z1 = Array(16).fill(null);
+let z2 = Array(16).fill(null);
+
+function normalizeName(n) {
+  return n.replace("نصرت", "نصرۃ");
+}
+
+function getShapeByName(name) {
+  const norm = normalizeName(name);
+  return SHAPES.find(s => normalizeName(s.name) === norm);
+}
+
+function getBitsByName(name) {
+  const norm = normalizeName(name);
+  return RAML_CODES.find(r => normalizeName(r.name) === norm).bits;
+}
+
+function getNameByBits(bits) {
+  const key = bits.join('');
+  return RAML_CODES.find(r => r.bits.join('') === key).name;
+}
+
+function multiplyBits(b1, b2) {
+  return [
+    (b1[0] + b2[0]) % 2 === 0 ? 2 : 1,
+    (b1[1] + b2[1]) % 2 === 0 ? 2 : 1,
+    (b1[2] + b2[2]) % 2 === 0 ? 2 : 1,
+    (b1[3] + b2[3]) % 2 === 0 ? 2 : 1
+  ];
+}
+
+function renderFig(name) {
+  if (!name) return '';
+  const bits = getBitsByName(name);
+  let h = '<div class="fig">';
+  for (let i = 0; i < 4; i++) {
+    h += '<div class="frow"><span class="dm"></span>';
+    if (bits[i] === 2) h += '<span class="dm"></span>';
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+
+function buildBoardHTML(prefix) {
+  let html = '<div class="zrow">';
+  for (let i = 1; i <= 8; i++) {
+    html += `<div class="zh" onclick="openDetail('${prefix}',${i-1})"><span class="hnum">${i}</span><div id="${prefix}_h${i}"></div></div>`;
+  }
+  html += '</div><div class="zrow">';
+  for (let i = 9; i <= 12; i++) {
+    html += `<div class="zh" onclick="openDetail('${prefix}',${i-1})"><span class="hnum">${i}</span><div id="${prefix}_h${i}"></div></div>`;
+  }
+  html += '</div><div class="zrow">';
+  for (let i = 13; i <= 14; i++) {
+    html += `<div class="zh" onclick="openDetail('${prefix}',${i-1})"><span class="hnum">${i}</span><div id="${prefix}_h${i}"></div></div>`;
+  }
+  html += `</div><div class="zrow4">
+    <div class="h15-center" onclick="openDetail('${prefix}',14)"><span class="hnum">15</span><div id="${prefix}_h15"></div></div>
+    <div class="h16-left" onclick="openDetail('${prefix}',15)"><span class="hnum">16</span><div id="${prefix}_h16"></div></div>
+  </div>`;
+  return html;
+}
+
+function computeZaaicha(mNames) {
+  const b = mNames.map(getBitsByName);
+  for (let r = 0; r < 4; r++) {
+    b.push([b[0][r], b[1][r], b[2][r], b[3][r]]);
+  }
+  b.push(multiplyBits(b[0], b[1]));
+  b.push(multiplyBits(b[2], b[3]));
+  b.push(multiplyBits(b[4], b[5]));
+  b.push(multiplyBits(b[6], b[7]));
+  b.push(multiplyBits(b[8], b[9]));
+  b.push(multiplyBits(b[10], b[11]));
+  b.push(multiplyBits(b[12], b[13]));
+  b.push(multiplyBits(b[14], b[0]));
+  return b.map(getNameByBits);
+}
+
+function computeSukanZaaicha(baseNames) {
+  if (!baseNames[15]) return Array(16).fill(null);
+  return baseNames.map((nm, idx) => {
+    const b1 = getBitsByName(nm);
+    const b2 = getBitsByName(DAIRA_SUKAN[idx]);
+    return getNameByBits(multiplyBits(b1, b2));
+  });
+}
+
+function updateBoards() {
+  for (let i = 0; i < 16; i++) {
+    document.getElementById('z1_h' + (i + 1)).innerHTML = renderFig(z1[i]);
+    document.getElementById('z2_h' + (i + 1)).innerHTML = renderFig(z2[i]);
+  }
+  const hint = document.getElementById('h1hint');
+  if (mothers.length < 4) {
+    hint.textContent = `خانہ نمبر ${mothers.length + 1} کی شکل منتخب کریں (${mothers.length}/4)`;
+  } else {
+    hint.textContent = "زائچہ مکمل ہے! کسی بھی خانے (1 تا 16) پر کلک کر کے تفصیل و حکم پڑھیں";
+  }
+}
+
+function pickMother(name) {
+  if (mothers.length >= 4) {
+    mothers = [];
+    z1 = Array(16).fill(null);
+    z2 = Array(16).fill(null);
+  }
+  mothers.push(name);
+  z1[mothers.length - 1] = name;
+  if (mothers.length === 4) {
+    z1 = computeZaaicha(mothers);
+    z2 = computeSukanZaaicha(z1);
+  }
+  updateBoards();
+}
+
+function resetAll() {
+  mothers = [];
+  z1 = Array(16).fill(null);
+  z2 = Array(16).fill(null);
+  updateBoards();
+}
+
+function goTab(t) {
+  document.getElementById('tb1').classList.toggle('active', t === 1);
+  document.getElementById('tb2').classList.toggle('active', t === 2);
+  document.getElementById('v1').classList.toggle('hidden', t !== 1);
+  document.getElementById('v2').classList.toggle('hidden', t !== 2);
+}
+
+function openDetail(prefix, idx) {
+  const arr = prefix === 'z1' ? z1 : z2;
+  const shapeName = arr[idx];
+  if (!shapeName) return;
+  const sh = getShapeByName(shapeName);
+  const hs = HOUSES[idx];
+
+  document.getElementById('mFigName').textContent = `${sh.name} (خانہ نمبر ${hs.num})`;
+  document.getElementById('mFigAttrs').innerHTML = `
+    <div class="attr-row"><span class="attr-k">قسم</span><span class="attr-v">${sh.qism}</span></div>
+    <div class="attr-row"><span class="attr-k">عنصر</span><span class="attr-v">${sh.unsur}</span></div>
+    <div class="attr-row"><span class="attr-k">حالت</span><span class="attr-v">${sh.halat}</span></div>
+    <div class="attr-row"><span class="attr-k">جنس</span><span class="attr-v">${sh.jins}</span></div>
+    <div class="attr-row"><span class="attr-k">حرکت</span><span class="attr-v">${sh.harakat}</span></div>
+    <div class="attr-row"><span class="attr-k">سمت</span><span class="attr-v">${sh.samt}</span></div>
+    <div class="attr-row"><span class="attr-k">برج</span><span class="attr-v">${sh.burj}</span></div>
+    <div class="attr-row"><span class="attr-k">ستارہ</span><span class="attr-v">${sh.sitara}</span></div>
+  `;
+
+  document.getElementById('mHouseName').textContent = `${hs.name} (خانہ نمبر ${hs.num})`;
+  document.getElementById('mHouseDesc').textContent = hs.desc;
+  document.getElementById('mHouseAttrs').innerHTML = `
+    <div class="attr-row"><span class="attr-k">برج</span><span class="attr-v">${hs.burj}</span></div>
+    <div class="attr-row"><span class="attr-k">ستارہ</span><span class="attr-v">${hs.sitara}</span></div>
+    <div class="attr-row"><span class="attr-k">عنصر</span><span class="attr-v">${hs.unsur}</span></div>
+    <div class="attr-row"><span class="attr-k">زمانہ</span><span class="attr-v">${hs.zamana}</span></div>
+  `;
+
+  const wBox = document.getElementById('mWitnessBox');
+  const hWrap = document.getElementById('mHukmWrap');
+  if (idx < 12) {
+    wBox.classList.add('hidden');
+    hWrap.classList.remove('hidden');
+    document.getElementById('mHukmText').textContent = sh.ahkam[idx];
+  } else {
+    wBox.classList.remove('hidden');
+    wBox.textContent = hs.witness;
+    hWrap.classList.add('hidden');
+  }
+
+  document.getElementById('detailModal').style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('detailModal').style.display = 'none';
+}
+
+(function init() {
+  document.getElementById('b1').innerHTML = buildBoardHTML('z1');
+  document.getElementById('b2').innerHTML = buildBoardHTML('z2');
+  const p = document.getElementById('picker');
+  RAML_CODES.forEach(r => {
+    const btn = document.createElement('div');
+    btn.className = 'pbtn';
+    btn.title = r.name;
+    btn.innerHTML = renderFig(r.name);
+    btn.onclick = () => pickMother(r.name);
+    p.appendChild(btn);
+  });
+  const months = ["جنوری","فروری","مارچ","اپریل","مئی","جون","جولائی","اگست","ستمبر","اکتوبر","نومبر","دسمبر"];
+  const d = new Date();
+  document.getElementById('fMonth').textContent = months[d.getMonth()];
+  document.getElementById('fYear').textContent = d.getFullYear();
+  updateBoards();
+})();
+</script>
+</body>
+</html>
