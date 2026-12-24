@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اعجازِ ابجد</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+  body { background: #eef5ee; color: #111; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  .header { background: #fff; text-align: center; padding: 6px 8px; border-bottom: 2px solid #0a6e2d; flex-shrink: 0; }
+  .bismillah { color: #0a6e2d; font-size: 20px; font-weight: bold; }
+  .app-title { color: #c40000; font-size: 22px; font-weight: bold; margin-top: 2px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px 8px; background: #dfece0; border-bottom: 2px solid #0a6e2d; flex-shrink: 0; }
+  .tab-btn { background: #0a6e2d; color: #fff; border: 2px solid #074f20; border-radius: 8px; padding: 8px 4px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: center; }
+  .tab-btn.active { background: #ffdf00; color: #000; border-color: #b39b00; }
+  .main-content { flex: 1; overflow-y: auto; padding: 8px; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+  .card { background: #fff; border: 2px solid #0a6e2d; border-radius: 10px; padding: 8px; margin-bottom: 8px; }
+  .input-box { width: 100%; border: 2px solid #0a6e2d; border-radius: 8px; padding: 8px; font-size: 20px; font-weight: bold; text-align: center; background: #f9fff9; color: #000; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .btn { border: none; border-radius: 8px; padding: 8px; font-size: 15px; font-weight: bold; color: #fff; cursor: pointer; text-align: center; }
+  .btn-blue { background: #0056b3; }
+  .btn-red { background: #c40000; }
+  .btn-green { background: #0a6e2d; }
+  .btn-dark { background: #222; }
+  .btn-orange { background: #d96b00; }
+  .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .res-box { background: #f4fbf4; border: 2px solid #0a6e2d; border-radius: 8px; padding: 6px; text-align: center; }
+  .res-label { font-size: 14px; font-weight: bold; color: #0a6e2d; }
+  .res-val { font-size: 22px; font-weight: bold; color: #c40000; margin-top: 2px; }
+  .select-box { width: 100%; border: 2px solid #0a6e2d; border-radius: 6px; padding: 6px; font-size: 15px; font-weight: bold; background: #fff; color: #000; margin-top: 4px; }
+  .maker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 240px; overflow-y: auto; border: 1px solid #ccc; padding: 6px; border-radius: 6px; margin-top: 6px; }
+  .maker-item { display: flex; align-items: center; justify-content: space-between; background: #f4fbf4; border: 1px solid #0a6e2d; padding: 4px 8px; border-radius: 6px; font-weight: bold; font-size: 16px; }
+  .maker-item input { width: 65px; text-align: center; font-size: 15px; font-weight: bold; border: 1px solid #888; border-radius: 4px; padding: 2px; }
+  .naqsh-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .naqsh-wrapper { background: #fff; border: 2px solid #000; padding: 10px; margin-top: 8px; text-align: center; border-radius: 8px; color: #000; }
+  .naqsh-wrapper.zafrani { background: #fffdf5; border-color: #d95f00; color: #d95f00; }
+  .naqsh-wrapper.red { background: #fff8f8; border-color: #c40000; color: #c40000; }
+  .naqsh-table { width: 100%; border-collapse: collapse; direction: rtl; margin: 6px auto; }
+  .naqsh-table td { border: 2px solid #000; height: 46px; font-size: 19px; font-weight: bold; text-align: center; }
+  .naqsh-wrapper.zafrani .naqsh-table td { border-color: #d95f00; }
+  .naqsh-wrapper.red .naqsh-table td { border-color: #c40000; }
+  .kasr-red { background: #ffcccc !important; color: #b30000 !important; border: 2px solid #c40000 !important; }
+  .naqsh-wrapper.red .kasr-red { background: #fff099 !important; color: #8a0000 !important; border: 2px solid #8a0000 !important; }
+  .chaal-box { margin-top: 8px; border-top: 2px dashed #0a6e2d; padding-top: 6px; }
+  .chaal-table { width: 160px; border-collapse: collapse; direction: rtl; margin: 4px auto; }
+  .chaal-table td { border: 1px solid #0a6e2d; height: 26px; font-size: 14px; font-weight: bold; color: #0056b3; text-align: center; }
+  .asma-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: #f9fff9; border: 2px solid #0a6e2d; border-radius: 8px; padding: 7px 10px; margin-top: 6px; font-size: 16px; font-weight: bold; color: #000; }
+  .asma-text { text-align: right; flex: 1; line-height: 1.4; }
+  .copy-mini-btn { background: #0056b3; color: #fff; border: none; border-radius: 6px; padding: 5px 10px; font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
+  .zakat-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; font-weight: bold; }
+  .zakat-table th { background: #0a6e2d; color: #fff; padding: 6px 4px; border: 1px solid #074f20; }
+  .zakat-table td { border: 1px solid #0a6e2d; padding: 5px 4px; text-align: center; }
+  .zakat-table tr:nth-child(even) { background: #f0f8f0; }
+  .footer { display: grid; grid-template-columns: 0.75fr 2.5fr 0.75fr; gap: 4px; padding: 5px 6px; background: #fff; border-top: 2px solid #0a6e2d; flex-shrink: 0; align-items: center; text-align: center; }
+  .f-right { background: #e8f5e9; border: 1.5px solid #0a6e2d; border-radius: 6px; padding: 3px 2px; font-size: 12px; font-weight: bold; color: #0a6e2d; line-height: 1.25; }
+  .f-mid { border: 1.5px solid #ccc; border-radius: 6px; padding: 3px 4px; }
+  .f-name { font-size: 15px; font-weight: bold; color: #000; }
+  .f-num { font-size: 14px; font-weight: bold; color: #c40000; direction: ltr; margin: 1px 0; }
+  .f-wa { font-size: 12px; font-weight: bold; color: #0a6e2d; }
+  .f-left { background: #fffde7; border: 1.5px solid #d4b106; border-radius: 6px; padding: 4px 2px; font-size: 13px; font-weight: bold; color: #7a6200; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+  <div class="app-title">اعجازِ ابجد</div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="openTab('tab1', this)">ابجد کیلکولیٹر</button>
+  <button class="tab-btn" onclick="openTab('tab2', this)">نقش ساز</button>
+  <button class="tab-btn" onclick="openTab('tab3', this)">اسماء الحسنیٰ</button>
+  <button class="tab-btn" onclick="openTab('tab4', this)">زکوٰۃ کیلکولیٹر</button>
+</div>
+
+<div class="main-content">
+
+  <div id="tab1" class="tab-pane active">
+    <div id="calcView" class="card">
+      <input type="text" id="abjadInput" class="input-box" placeholder="یہاں نام یا عبارت لکھیں..." oninput="calcAbjad()">
+      <div class="btn-row">
+        <button class="btn btn-blue" onclick="backspaceAbjad()">ایک حرف مٹائیں ⌫</button>
+        <button class="btn btn-red" onclick="clearAbjad()">مکمل صاف کریں</button>
+      </div>
+      <div class="res-grid">
+        <div class="res-box"><div class="res-label">ابجد قمری</div><div class="res-val" id="resQamari">0</div></div>
+        <div class="res-box"><div class="res-label">مفرد عدد (قمری)</div><div class="res-val" id="resMufrad">0</div></div>
+        <div class="res-box"><div class="res-label">ابجد شمسی</div><div class="res-val" id="resShamsi">0</div></div>
+        <div class="res-box"><div class="res-label">عنصر / مزاج</div><div class="res-val" id="resElement">-</div></div>
+      </div>
+      <div class="res-grid">
+        <div class="res-box">
+          <div class="res-label">ابجد منتخب کریں</div>
+          <select id="customAbjadSelect" class="select-box" onchange="calcAbjad()"></select>
+          <div class="res-val" id="resCustom">0</div>
+        </div>
+        <div class="res-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <button class="btn btn-dark" onclick="toggleMaker(true)">ابجد میکر</button>
+          <button class="btn btn-orange" style="margin-top:6px;" onclick="sendToNaqsh()">نقش بنائیں</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="makerView" class="card" style="display:none;">
+      <div class="btn-row">
+        <button class="btn btn-dark" onclick="toggleMaker(false)">واپس کیلکولیٹر</button>
+        <button class="btn btn-blue" onclick="newAbjadForm()">نئی ابجد</button>
+      </div>
+      <div style="margin-top:6px;">
+        <select id="makerSavedSelect" class="select-box" onchange="loadSelectedAbjadForEdit()"></select>
+        <input type="text" id="makerNameInput" class="input-box" style="margin-top:6px; font-size:16px;" placeholder="نئی ابجد کا نام لکھیں...">
+      </div>
+      <div id="makerLettersGrid" class="maker-grid"></div>
+      <div class="btn-row" style="grid-template-columns: 1fr 1fr 1fr;">
+        <button class="btn btn-green" onclick="saveCustomAbjad()">محفوظ کریں</button>
+        <button class="btn btn-red" onclick="deleteCustomAbjad()">حذف کریں</button>
+        <button class="btn btn-orange" onclick="exportBackup()">بیک اپ</button>
+      </div>
+      <div style="margin-top:6px; text-align:center;">
+        <input type="file" id="restoreFile" accept=".json" style="display:none;" onchange="importBackup(event)">
+        <button class="btn btn-blue" style="width:100%;" onclick="document.getElementById('restoreFile').click()">JSON فائل سے ریسٹور کریں</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab2" class="tab-pane">
+    <div class="card">
+      <input type="text" id="naqshInput" class="input-box" placeholder="عبارت یا براہِ راست عدد لکھیں..." oninput="generateNaqsh()">
+      <div class="naqsh-controls">
+        <select id="naqshType" class="select-box" onchange="generateNaqsh()">
+          <option value="musallas">مثلث نقش (3x3)</option>
+          <option value="murabba">مربع نقش (4x4)</option>
+          <option value="zulkitabat">مثلث ذوالکتابت</option>
+        </select>
+        <select id="naqshChaal" class="select-box" onchange="generateNaqsh()">
+          <option value="aatishi">آتشی چال</option>
+          <option value="badi">بادی چال</option>
+          <option value="aabi">آبی چال</option>
+          <option value="khaki">خاکی چال</option>
+        </select>
+        <select id="naqshColor" class="select-box" onchange="generateNaqsh()">
+          <option value="black">سیاہ نقش (کالا)</option>
+          <option value="zafrani">زعفرانی نقش</option>
+          <option value="red">لال نقش</option>
+        </select>
+        <select id="naqshDigits" class="select-box" onchange="generateNaqsh()">
+          <option value="ar">عربی ہندسے (١، ٢، ٣)</option>
+          <option value="en">انگریزی ہندسے (1, 2, 3)</option>
+        </select>
+      </div>
+      <div id="naqshDisplayArea"></div>
+    </div>
+  </div>
+
+  <div id="tab3" class="tab-pane">
+    <div class="card">
+      <input type="text" id="asmaInput" class="input-box" placeholder="نام یا عدد لکھیں..." oninput="findAsma()">
+      <div style="margin-top:6px; text-align:center;">
+        <label style="font-size:15px; font-weight:bold; color:#0a6e2d;">
+          <input type="checkbox" id="asmaAllElements" onchange="findAsma()"> تمام عناصر کے اسماء بھی دکھائیں
+        </label>
+      </div>
+      <div id="asmaSummary" style="margin-top:8px; text-align:center; font-weight:bold; color:#c40000; font-size:15px;"></div>
+      <div id="asmaCopyAllWrap" style="display:none; margin-top:6px;">
+        <button class="btn btn-green" style="width:100%;" onclick="copyAllAsma()">تمام اسماء مع حساب کاپی کریں</button>
+      </div>
+      <div id="asmaResults"></div>
+    </div>
+  </div>
+
+  <div id="tab4" class="tab-pane">
+    <div class="card">
+      <input type="text" id="zakatInput" class="input-box" placeholder="اسمِ الٰہی یا آیت لکھیں..." oninput="calcZakat()">
+      <div id="zakatSummary" style="margin-top:6px; text-align:center; font-weight:bold; color:#0a6e2d; font-size:15px;"></div>
+      <div id="zakatResults"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="f-right">پیشکش<br>و<br>ترتیب</div>
+  <div class="f-mid">
+    <div class="f-name">سید اعجاز قادری</div>
+    <div class="f-num">923453232879</div>
+    <div class="f-wa">[ صرف واٹس ایپ پر رابطہ کریں ]</div>
+  </div>
+  <div class="f-left">نومبر<br>2026</div>
+</div>
+
+<script>
+const LETTERS = ['ا','آ','أ','ء','ب','پ','ج','چ','د','ڈ','ہ','ۂ','ۃ','ھ','و','ؤ','ز','ژ','ح','ط','ی','ئ','ے','ۓ','ک','گ','ل','م','ن','ں','س','ع','ف','ص','ق','ر','ڑ','ش','ت','ٹ','ث','خ','ذ','ض','ظ','غ'];
+
+const QAMARI_VALS = "1,1,1,1,2,2,3,3,4,4,5,5,5,5,6,6,7,7,8,9,10,10,10,10,20,20,30,40,50,50,60,70,80,90,100,200,200,300,400,400,500,600,700,800,900,1000".split(',').map(Number);
+
+const SHAMSI_VALS = "1,1,1,1,2,2,5,5,8,8,900,900,900,900,800,800,20,20,6,70,1000,1000,1000,1000,400,400,500,600,700,700,30,90,200,50,300,10,10,40,3,3,4,7,9,60,80,100".split(',').map(Number);
+
+const SHAFI_VALS = "1915,1915,1915,1915,3830,3830,5745,5745,7660,7660,9575,9575,9575,9575,11490,11490,13405,13405,15320,17235,19150,19150,19150,19150,21065,21065,22980,24895,26810,26810,28725,30640,32555,34470,36385,38300,38300,40215,42130,42130,44045,45960,47875,49790,51705,53620".split(',').map(Number);
+
+const ASMA_LIST = [
+  'اللہ','رحمن','رحیم','ملک','قدوس','سلام','مؤمن','مہیمن','عزیز','جبار',
+  'متکبر','خالق','بارئ','مصور','غفار','قہار','وہاب','رزاق','فتاح','علیم',
+  'قابض','باسط','خافض','رافع','معز','مذل','سمیع','بصیر','حکم','عدل',
+  'لطیف','خبیر','حلیم','عظیم','غفور','شکور','علی','کبیر','حفیظ','مقیت',
+  'حسیب','جلیل','کریم','رقیب','مجیب','واسع','حکیم','ودود','مجید','باعث',
+  'شہید','حق','وکیل','قوی','متین','ولی','حمید','محصی','مبدئ','معید',
+  'محیی','ممیت','حی','قیوم','واجد','ماجد','واحد','احد','صمد','قادر',
+  'مقتدر','مقدم','مؤخر','اول','آخر','ظاہر','باطن','والی','متعال','بر',
+  'تواب','منتقم','عفو','رؤوف','مالک الملک','ذوالجلال والاکرام','مقسط','جامع','غنی','مغنی',
+  'مانع','ضار','نافع','نور','ہادی','بدیع','باقی','وارث','رشید','صبور'
+];
+
+const ELEMENTS = {
+  'آتشی': ['ا','آ','أ','ء','ہ','ۂ','ۃ','ھ','ط','م','ف','ش','ذ'],
+  'بادی': ['ب','پ','و','ؤ','ی','ئ','ے','ۓ','ن','ں','ص','ت','ٹ','ض'],
+  'آبی': ['ج','چ','ز','ژ','ک','گ','س','ق','ث','ظ'],
+  'خاکی': ['د','ڈ','ح','ل','ع','ر','ڑ','خ','غ']
+};
+
+let customAbjads = JSON.parse(localStorage.getItem('aijaz_custom_abjads') || '{}');
+if (!customAbjads['ابجد اسم شافی']) {
+  customAbjads['ابجد اسم شافی'] = [...SHAFI_VALS];
+  localStorage.setItem('aijaz_custom_abjads', JSON.stringify(customAbjads));
+}
+
+function getElement(str) {
+  for (let ch of str) {
+    for (let el in ELEMENTS) {
+      if (ELEMENTS[el].includes(ch)) return el;
+    }
+  }
+  return '-';
+}
+
+function getAbjadTotal(str, valArr) {
+  let total = 0;
+  for (let ch of str) {
+    let idx = LETTERS.indexOf(ch);
+    if (idx !== -1) total += Number(valArr[idx] || 0);
+  }
+  return total;
+}
+
+function getMufrad(num) {
+  if (num === 0) return 0;
+  let m = num % 9;
+  return m === 0 ? 9 : m;
+}
+
+function openTab(tabId, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+function calcAbjad() {
+  let str = document.getElementById('abjadInput').value;
+  let q = getAbjadTotal(str, QAMARI_VALS);
+  let s = getAbjadTotal(str, SHAMSI_VALS);
+  document.getElementById('resQamari').innerText = q;
+  document.getElementById('resMufrad').innerText = getMufrad(q);
+  document.getElementById('resShamsi').innerText = s;
+  document.getElementById('resElement').innerText = getElement(str);
+  let sel = document.getElementById('customAbjadSelect').value;
+  let cVal = (sel && customAbjads[sel]) ? getAbjadTotal(str, customAbjads[sel]) : 0;
+  document.getElementById('resCustom').innerText = cVal;
+}
+
+function backspaceAbjad() {
+  let inp = document.getElementById('abjadInput');
+  inp.value = inp.value.slice(0, -1);
+  calcAbjad();
+}
+
+function clearAbjad() {
+  document.getElementById('abjadInput').value = '';
+  calcAbjad();
+}
+
+function sendToNaqsh() {
+  let q = document.getElementById('resQamari').innerText;
+  document.getElementById('naqshInput').value = q;
+  openTab('tab2', document.querySelectorAll('.tab-btn')[1]);
+  generateNaqsh();
+}
+
+function toggleMaker(show) {
+  document.getElementById('calcView').style.display = show ? 'none' : 'block';
+  document.getElementById('makerView').style.display = show ? 'block' : 'none';
+  if (show) renderMakerGrid();
+}
+
+function refreshAbjadDropdowns() {
+  let sel1 = document.getElementById('customAbjadSelect');
+  let sel2 = document.getElementById('makerSavedSelect');
+  sel1.innerHTML = '';
+  sel2.innerHTML = '<option value="">-- ترمیم کے لیے منتخب کریں --</option>';
+  for (let name in customAbjads) {
+    sel1.innerHTML += `<option value="${name}">${name}</option>`;
+    sel2.innerHTML += `<option value="${name}">${name}</option>`;
+  }
+  calcAbjad();
+}
+
+function renderMakerGrid(vals) {
+  let grid = document.getElementById('makerLettersGrid');
+  grid.innerHTML = '';
+  LETTERS.forEach((ch, i) => {
+    let v = vals ? vals[i] : 0;
+    grid.innerHTML += `<div class="maker-item"><span>${ch}</span><input type="number" id="m_val_${i}" value="${v}"></div>`;
+  });
+}
+
+function newAbjadForm() {
+  document.getElementById('makerSavedSelect').value = '';
+  document.getElementById('makerNameInput').value = '';
+  renderMakerGrid();
+}
+
+function loadSelectedAbjadForEdit() {
+  let name = document.getElementById('makerSavedSelect').value;
+  if (!name) return newAbjadForm();
+  document.getElementById('makerNameInput').value = name;
+  renderMakerGrid(customAbjads[name]);
+}
+
+function saveCustomAbjad() {
+  let name = document.getElementById('makerNameInput').value.trim();
+  if (!name) return alert('براہ کرم ابجد کا نام لکھیں');
+  let arr = [];
+  for (let i = 0; i < LETTERS.length; i++) {
+    arr.push(Number(document.getElementById('m_val_' + i).value || 0));
+  }
+  customAbjads[name] = arr;
+  localStorage.setItem('aijaz_custom_abjads', JSON.stringify(customAbjads));
+  refreshAbjadDropdowns();
+  alert('ابجد محفوظ ہو گئی!');
+}
+
+function deleteCustomAbjad() {
+  let name = document.getElementById('makerNameInput').value.trim();
+  if (!name || !customAbjads[name]) return alert('کوئی محفوظ ابجد منتخب نہیں');
+  if (confirm('کیا آپ واقعی اسے حذف کرنا چاہتے ہیں؟')) {
+    delete customAbjads[name];
+    localStorage.setItem('aijaz_custom_abjads', JSON.stringify(customAbjads));
+    newAbjadForm();
+    refreshAbjadDropdowns();
+  }
+}
+
+function exportBackup() {
+  let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(customAbjads));
+  let a = document.createElement('a');
+  a.href = dataStr;
+  a.download = "aijaz_abjad_backup.json";
+  a.click();
+}
+
+function importBackup(e) {
+  let file = e.target.files[0];
+  if (!file) return;
+  let reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      let parsed = JSON.parse(ev.target.result);
+      customAbjads = { ...customAbjads, ...parsed };
+      localStorage.setItem('aijaz_custom_abjads', JSON.stringify(customAbjads));
+      refreshAbjadDropdowns();
+      alert('بیک اپ کامیابی سے بحال ہو گیا!');
+    } catch (err) { alert('غلط فائل!'); }
+  };
+  reader.readAsText(file);
+}
+
+function makeGrid(str, cols) {
+  let arr = str.split(',').map(Number);
+  let res = [];
+  for (let i = 0; i < arr.length; i += cols) {
+    res.push(arr.slice(i, i + cols));
+  }
+  return res;
+}
+
+const CHAAL_MUSALLAS = {
+  aatishi: makeGrid("6,1,8,7,5,3,2,9,4", 3),
+  badi:    makeGrid("6,7,2,1,5,9,8,3,4", 3),
+  aabi:    makeGrid("2,7,6,9,5,1,4,3,8", 3),
+  khaki:   makeGrid("2,9,4,7,5,3,6,1,8", 3)
+};
+
+const CHAAL_MURABBA = {
+  aatishi: makeGrid("1,14,11,8,12,7,2,13,6,9,16,3,15,4,5,10", 4),
+  badi:    makeGrid("14,7,9,4,1,12,6,15,8,13,3,10,11,2,16,5", 4),
+  aabi:    makeGrid("11,3,16,5,8,12,2,10,1,13,7,15,14,6,9,4", 4),
+  khaki:   makeGrid("15,4,5,10,6,9,16,3,12,7,2,13,1,14,11,8", 4)
+};
+
+const CHAAL_ZULKITABAT = makeGrid("1,8,3,5,0,7,6,4,2", 3);
+
+function toArabicDigits(num) {
+  if (num === '') return '';
+  const ar = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  return String(num).replace(/\d/g, d => ar[d]);
+}
+
+function generateNaqsh() {
+  let raw = document.getElementById('naqshInput').value.trim();
+  let area = document.getElementById('naqshDisplayArea');
+  if (!raw) { area.innerHTML = ''; return; }
+  let total = /^\d+$/.test(raw) ? parseInt(raw, 10) : getAbjadTotal(raw, QAMARI_VALS);
+  let type = document.getElementById('naqshType').value;
+  let chaalKey = document.getElementById('naqshChaal').value;
+  let color = document.getElementById('naqshColor').value;
+  let digits = document.getElementById('naqshDigits').value;
+
+  let gridData = [], chaalGrid = [], kasrBox = 0;
+
+  if (type === 'musallas') {
+    if (total < 15) { area.innerHTML = '<div style="color:red;font-weight:bold;margin-top:8px;">مثلث کے لیے کم از کم عدد 15 ہونا ضروری ہے</div>'; return; }
+    let rem = total - 12;
+    let q = Math.floor(rem / 3);
+    let k = rem % 3;
+    if (k === 1) kasrBox = 7;
+    if (k === 2) kasrBox = 4;
+    let vals = {};
+    let cur = q;
+    for (let i = 1; i <= 9; i++) {
+      if (i === kasrBox) cur += 1;
+      vals[i] = cur;
+      cur += 1;
+    }
+    chaalGrid = CHAAL_MUSALLAS[chaalKey];
+    gridData = chaalGrid.map(row => row.map(cell => ({ num: vals[cell], isKasr: cell === kasrBox })));
+  } 
+  else if (type === 'murabba') {
+    if (total < 34) { area.innerHTML = '<div style="color:red;font-weight:bold;margin-top:8px;">مربع کے لیے کم از کم عدد 34 ہونا ضروری ہے</div>'; return; }
+    let rem = total - 30;
+    let q = Math.floor(rem / 4);
+    let k = rem % 4;
+    if (k === 1) kasrBox = 13;
+    if (k === 2) kasrBox = 9;
+    if (k === 3) kasrBox = 5;
+    let vals = {};
+    let cur = q;
+    for (let i = 1; i <= 16; i++) {
+      if (i === kasrBox) cur += 1;
+      vals[i] = cur;
+      cur += 1;
+    }
+    chaalGrid = CHAAL_MURABBA[chaalKey];
+    gridData = chaalGrid.map(row => row.map(cell => ({ num: vals[cell], isKasr: cell === kasrBox })));
+  } 
+  else if (type === 'zulkitabat') {
+    if (total < 12) { area.innerHTML = '<div style="color:red;font-weight:bold;margin-top:8px;">ذوالکتابت کے لیے کم از کم عدد 12 ہونا ضروری ہے</div>'; return; }
+    let q = Math.floor(total / 12);
+    let k = total % 12;
+    if (k > 0) kasrBox = 6;
+    let vals = {};
+    let cur = 0;
+    for (let i = 1; i <= 8; i++) {
+      cur += q;
+      if (i === 6 && k > 0) cur += k;
+      vals[i] = cur;
+    }
+    chaalGrid = CHAAL_ZULKITABAT;
+    gridData = chaalGrid.map(row => row.map(cell => {
+      if (cell === 0) return { num: '', isKasr: false };
+      return { num: vals[cell], isKasr: cell === kasrBox };
+    }));
+  }
+
+  let tblHtml = '<table class="naqsh-table">';
+  gridData.forEach(row => {
+    tblHtml += '<tr>';
+    row.forEach(c => {
+      let disp = digits === 'ar' ? toArabicDigits(c.num) : c.num;
+      tblHtml += `<td class="${c.isKasr ? 'kasr-red' : ''}">${disp}</td>`;
+    });
+    tblHtml += '</tr>';
+  });
+  tblHtml += '</table>';
+
+  let chaalHtml = '<div class="chaal-box"><div style="font-size:13px;font-weight:bold;color:#0a6e2d;">نقش کی چال</div><table class="chaal-table">';
+  chaalGrid.forEach(row => {
+    chaalHtml += '<tr>';
+    row.forEach(c => { chaalHtml += `<td>${c === 0 ? '' : c}</td>`; });
+    chaalHtml += '</tr>';
+  });
+  chaalHtml += '</table></div>';
+
+  let wrapClass = 'naqsh-wrapper';
+  if (color === 'zafrani') wrapClass += ' zafrani';
+  if (color === 'red') wrapClass += ' red';
+
+  area.innerHTML = `<div class="${wrapClass}">
+    <div style="font-size:15px;font-weight:bold;margin-bottom:4px;">کل اعداد نقش: ${total}</div>
+    ${tblHtml}
+    ${chaalHtml}
+  </div>`;
+}
+
+const ASMA_DATA = ASMA_LIST.map(name => ({
+  name: name,
+  val: getAbjadTotal(name, QAMARI_VALS),
+  el: getElement(name)
+}));
+
+let lastAsmaLines = [];
+
+function copyTextSafe(txt, msg) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => alert(msg)).catch(() => fallbackCopy(txt, msg));
+  } else {
+    fallbackCopy(txt, msg);
+  }
+}
+
+function fallbackCopy(txt, msg) {
+  let ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    document.execCommand('copy');
+    alert(msg);
+  } catch (e) {
+    alert('کاپی نہیں ہو سکا');
+  }
+  document.body.removeChild(ta);
+}
+
+function copySingleAsma(idx) {
+  if (lastAsmaLines[idx]) copyTextSafe(lastAsmaLines[idx], 'منتخب اسمِ اعظم کاپی ہو گیا!');
+}
+
+function copyAllAsma() {
+  if (lastAsmaLines.length > 0) {
+    let header = document.getElementById('asmaSummary').innerText;
+    copyTextSafe(header + "\n\n" + lastAsmaLines.join("\n"), 'تمام اسماء مع حساب کاپی ہو گئے!');
+  }
+}
+
+function findAsma() {
+  let raw = document.getElementById('asmaInput').value.trim();
+  let sumBox = document.getElementById('asmaSummary');
+  let resBox = document.getElementById('asmaResults');
+  let copyAllWrap = document.getElementById('asmaCopyAllWrap');
+  let showAll = document.getElementById('asmaAllElements').checked;
+  lastAsmaLines = [];
+  if (!raw) { sumBox.innerText = ''; resBox.innerHTML = ''; copyAllWrap.style.display = 'none'; return; }
+
+  let isNum = /^\d+$/.test(raw);
+  let target = isNum ? parseInt(raw, 10) : getAbjadTotal(raw, QAMARI_VALS);
+  let targetEl = isNum ? '-' : getElement(raw);
+
+  let pool = ASMA_DATA.filter(item => {
+    if (item.val <= 0 || item.val > target) return false;
+    if (!showAll && targetEl !== '-' && item.el !== targetEl) return false;
+    return true;
+  });
+
+  let matches = [];
+  for (let i = 0; i < pool.length; i++) {
+    if (pool[i].val === target) matches.push([pool[i]]);
+    for (let j = i + 1; j < pool.length; j++) {
+      if (pool[i].val + pool[j].val === target) matches.push([pool[i], pool[j]]);
+      for (let k = j + 1; k < pool.length; k++) {
+        if (pool[i].val + pool[j].val + pool[k].val === target) matches.push([pool[i], pool[j], pool[k]]);
+      }
+    }
+  }
+
+  sumBox.innerText = `کل اعداد: ${target} ${targetEl !== '-' ? '(' + targetEl + ')' : ''} | کل اسماء: ${matches.length}`;
+  if (matches.length === 0) {
+    copyAllWrap.style.display = 'none';
+    resBox.innerHTML = '<div style="text-align:center;color:#555;margin-top:8px;font-weight:bold;">کوئی موافق جوڑ نہیں ملا، اوپر "تمام عناصر" والا خانہ چیک کر کے دیکھیں۔</div>';
+    return;
+  }
+  copyAllWrap.style.display = 'block';
+  let html = '';
+  matches.slice(0, 60).forEach((m, idx) => {
+    let formula = m.map(item => `${item.name} (${item.val})`).join(' + ') + ` = ${target}`;
+    let lineText = `${idx + 1}. ${formula}`;
+    lastAsmaLines.push(lineText);
+    html += `<div class="asma-item"><div class="asma-text">${lineText}</div><button class="copy-mini-btn" onclick="copySingleAsma(${idx})">کاپی</button></div>`;
+  });
+  resBox.innerHTML = html;
+}
+
+function calcZakat() {
+  let str = document.getElementById('zakatInput').value.trim();
+  let sumBox = document.getElementById('zakatSummary');
+  let resBox = document.getElementById('zakatResults');
+  if (!str) { sumBox.innerText = ''; resBox.innerHTML = ''; return; }
+
+  let q = getAbjadTotal(str, QAMARI_VALS);
+  let lettersCount = 0;
+  for (let ch of str) {
+    if (LETTERS.includes(ch)) lettersCount++;
+  }
+  if (q === 0) { sumBox.innerText = ''; resBox.innerHTML = ''; return; }
+
+  sumBox.innerText = `اعداد قمری: ${q} | تعدادِ حروف: ${lettersCount}`;
+
+  let saghir = q;
+  let asghar = Math.floor(saghir / 2);
+  let saghair = Math.floor(asghar / 2);
+  let asgharSaghair = Math.floor(saghair / 2);
+  let kabir = q * lettersCount;
+  let akbar = kabir * 4;
+  let kabair = akbar * 4;
+  let akbarKabair = kabair * 4;
+  let ushr = Math.floor(akbarKabair / 2);
+  let daur = Math.floor(ushr / 2);
+  let qufl = Math.floor(daur / 2);
+  let bazl = Math.floor(qufl / 2);
+
+  const rows = [
+    ['معروف طریقہ (40 دن)', 3125, 125000],
+    ['زکوٰۃِ صغیر (41 دن)', saghir, saghir * 41],
+    ['زکوٰۃِ اصغر (41 دن)', asghar, asghar * 41],
+    ['زکوٰۃِ صغائر (41 دن)', saghair, saghair * 41],
+    ['زکوٰۃِ اصغر الصغائر', asgharSaghair, asgharSaghair * 41],
+    ['زکوٰۃِ کبیر (41 دن)', kabir, kabir * 41],
+    ['زکوٰۃِ اکبر (41 دن)', akbar, akbar * 41],
+    ['زکوٰۃِ کبائر (41 دن)', kabair, kabair * 41],
+    ['زکوٰۃِ اکبر الکبائر', akbarKabair, akbarKabair * 41],
+    ['عشر (41 دن)', ushr, ushr * 41],
+    ['دور مدور (41 دن)', daur, daur * 41],
+    ['قفل (41 دن)', qufl, qufl * 41],
+    ['بذل (41 دن)', bazl, bazl * 41]
+  ];
+
+  let tbl = '<table class="zakat-table"><tr><th>قسمِ زکوٰۃ</th><th>روزانہ</th><th>کل تعداد</th></tr>';
+  rows.forEach(r => {
+    tbl += `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`;
+  });
+  tbl += '</table>';
+  resBox.innerHTML = tbl;
+}
+
+refreshAbjadDropdowns();
+</script>
+</body>
+</html>
