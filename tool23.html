@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>احکاماتِ رمل</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #f7f9f5;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, sans-serif;
+    color: #111;
+  }
+  .app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 4px 6px;
+    gap: 4px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    flex-shrink: 0;
+    padding: 1px 0;
+  }
+  .bismillah {
+    color: #2e7d32;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .app-title {
+    color: #c62828;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  /* Tabs */
+  .tabs-bar {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 5px 4px;
+    font-size: 13px;
+    font-weight: 800;
+    border: 1.5px solid #1b5e20;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #1b5e20;
+    cursor: pointer;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background-color: #1b5e20;
+    color: #ffffff;
+  }
+
+  /* Tab Content Area */
+  .tab-content {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+    min-height: 0;
+    gap: 4px;
+  }
+  .tab-content.active {
+    display: flex;
+  }
+
+  /* Zaycha Grid */
+  .zaycha-box {
+    border: 2px solid #111;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .z-row {
+    display: flex;
+    width: 100%;
+    border-bottom: 1.5px solid #111;
+  }
+  .z-row:last-child {
+    border-bottom: none;
+  }
+  .z-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1.5px solid #111;
+    cursor: pointer;
+    background: #fff;
+    transition: background-color 0.12s;
+  }
+  .z-cell:last-child {
+    border-left: none;
+  }
+  .z-cell.selected {
+    background-color: #fff3e0;
+    box-shadow: inset 0 0 0 2px #d84315;
+  }
+  .z-cell.next-target {
+    background-color: #e8f5e9;
+    box-shadow: inset 0 0 0 2px #2e7d32;
+  }
+  .cell-num {
+    position: absolute;
+    top: 1px;
+    left: 3px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #222;
+    line-height: 1;
+  }
+
+  /* Row Heights */
+  .r1 .z-cell { width: 12.5%; height: 46px; }
+  .r2 .z-cell { width: 25%; height: 44px; }
+  .r3 .z-cell { width: 50%; height: 42px; }
+  
+  /* Row 4: 15 in dead center, 16 on the right side (RTL first slot) */
+  .r4 {
+    position: relative;
+    height: 46px;
+    display: flex;
+    align-items: center;
+  }
+  .r4-right {
+    width: 34%;
+    height: 100%;
+    padding: 3px 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cell-16-inner {
+    width: 100%;
+    height: 100%;
+    border: 1.5px solid #1565c0;
+    border-radius: 5px;
+    background: #f5f9ff;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .cell-16-inner.selected {
+    background-color: #fff3e0;
+    border-color: #d84315;
+    box-shadow: inset 0 0 0 1.5px #d84315;
+  }
+  .cell-16-inner .cell-num {
+    color: #1565c0;
+  }
+  .r4-center {
+    width: 32%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .r4-center.selected {
+    background-color: #fff3e0;
+    box-shadow: inset 0 0 0 2px #d84315;
+  }
+  .r4-center .cell-num {
+    left: 50%;
+    transform: translateX(-18px);
+  }
+  .r4-left {
+    width: 34%;
+    height: 100%;
+  }
+
+  /* Result Display Box */
+  .result-card {
+    flex: 1;
+    min-height: 0;
+    border: 2px solid #2e7d32;
+    border-radius: 8px;
+    background: #fff;
+    padding: 5px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .res-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 3px;
+    margin-bottom: 3px;
+    flex-shrink: 0;
+  }
+  .res-house {
+    background: #1b5e20;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .res-name {
+    color: #c62828;
+    font-size: 15px;
+    font-weight: 900;
+  }
+  .res-attr {
+    color: #1b5e20;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .res-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: #111;
+    line-height: 1.35;
+    overflow-y: auto;
+  }
+
+  /* Keyboard of 16 Shapes */
+  .keyboard-box {
+    border: 1.5px solid #2e7d32;
+    border-radius: 8px;
+    background: #f1f5ee;
+    padding: 4px;
+    flex-shrink: 0;
+  }
+  .kb-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 3px;
+  }
+  .kb-btn {
+    background: #fff;
+    border: 1.5px solid #9e9e9e;
+    border-radius: 5px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .kb-btn:active {
+    background: #c8e6c9;
+    border-color: #1b5e20;
+  }
+
+  /* Action Controls Row */
+  .controls-row {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .status-box {
+    flex: 1.4;
+    border: 1.5px solid #2e7d32;
+    border-radius: 6px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #1b5e20;
+    padding: 3px 5px;
+  }
+  .clear-btn {
+    flex: 1;
+    background: #b71c1c;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 900;
+    padding: 7px 4px;
+    cursor: pointer;
+  }
+  .clear-btn:active {
+    background: #8e0000;
+  }
+
+  /* Tab 2: All 12 Ahkamat List */
+  .all-ahkamat-container {
+    flex: 1;
+    min-height: 0;
+    border: 2px solid #2e7d32;
+    border-radius: 8px;
+    background: #fff;
+    padding: 6px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ahkam-item {
+    border: 1.5px solid #c8e6c9;
+    border-right: 4px solid #1b5e20;
+    border-radius: 6px;
+    padding: 6px 8px;
+    background: #fafcf9;
+  }
+  .ahkam-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 3px;
+  }
+  .ahkam-house-badge {
+    background: #1b5e20;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 4px;
+  }
+  .ahkam-shape-title {
+    color: #c62828;
+    font-size: 15px;
+    font-weight: 900;
+  }
+  .ahkam-shape-meta {
+    color: #2e7d32;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .ahkam-text {
+    font-size: 14px;
+    font-weight: 800;
+    color: #111;
+    line-height: 1.45;
+  }
+  .empty-notice {
+    margin: auto;
+    text-align: center;
+    color: #c62828;
+    font-size: 15px;
+    font-weight: 900;
+    padding: 20px;
+  }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+    height: 52px;
+  }
+  .f-box {
+    border: 1.5px solid #2e7d32;
+    border-radius: 7px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2px 4px;
+  }
+  .f-right {
+    width: 22%;
+    color: #1b5e20;
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  .f-center {
+    flex: 1;
+    line-height: 1.15;
+  }
+  .f-name {
+    color: #111;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .f-num {
+    color: #c62828;
+    font-size: 13px;
+    font-weight: 900;
+    direction: ltr;
+  }
+  .f-wa {
+    color: #1b5e20;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+  .f-left {
+    width: 22%;
+    color: #c62828;
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  /* Diamond SVG styling */
+  svg.shape-svg {
+    display: block;
+    overflow: visible;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+    <div class="app-title">احکاماتِ رمل</div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs-bar">
+    <button class="tab-btn active" id="tabBtn1" onclick="switchTab(1)">زائچہ و مختصر حکم</button>
+    <button class="tab-btn" id="tabBtn2" onclick="switchTab(2)">مکمل 12 احکامات</button>
+  </div>
+
+  <!-- TAB 1: Zaycha -->
+  <div class="tab-content active" id="tab1">
+    <div class="zaycha-box">
+      <!-- Row 1: Houses 1 to 8 (Right to Left) -->
+      <div class="z-row r1">
+        <div class="z-cell" id="cell-1" onclick="selectHouse(1)"><span class="cell-num">1</span><div class="shape-slot" id="slot-1"></div></div>
+        <div class="z-cell" id="cell-2" onclick="selectHouse(2)"><span class="cell-num">2</span><div class="shape-slot" id="slot-2"></div></div>
+        <div class="z-cell" id="cell-3" onclick="selectHouse(3)"><span class="cell-num">3</span><div class="shape-slot" id="slot-3"></div></div>
+        <div class="z-cell" id="cell-4" onclick="selectHouse(4)"><span class="cell-num">4</span><div class="shape-slot" id="slot-4"></div></div>
+        <div class="z-cell" id="cell-5" onclick="selectHouse(5)"><span class="cell-num">5</span><div class="shape-slot" id="slot-5"></div></div>
+        <div class="z-cell" id="cell-6" onclick="selectHouse(6)"><span class="cell-num">6</span><div class="shape-slot" id="slot-6"></div></div>
+        <div class="z-cell" id="cell-7" onclick="selectHouse(7)"><span class="cell-num">7</span><div class="shape-slot" id="slot-7"></div></div>
+        <div class="z-cell" id="cell-8" onclick="selectHouse(8)"><span class="cell-num">8</span><div class="shape-slot" id="slot-8"></div></div>
+      </div>
+      <!-- Row 2: Houses 9 to 12 -->
+      <div class="z-row r2">
+        <div class="z-cell" id="cell-9" onclick="selectHouse(9)"><span class="cell-num">9</span><div class="shape-slot" id="slot-9"></div></div>
+        <div class="z-cell" id="cell-10" onclick="selectHouse(10)"><span class="cell-num">10</span><div class="shape-slot" id="slot-10"></div></div>
+        <div class="z-cell" id="cell-11" onclick="selectHouse(11)"><span class="cell-num">11</span><div class="shape-slot" id="slot-11"></div></div>
+        <div class="z-cell" id="cell-12" onclick="selectHouse(12)"><span class="cell-num">12</span><div class="shape-slot" id="slot-12"></div></div>
+      </div>
+      <!-- Row 3: Houses 13 and 14 -->
+      <div class="z-row r3">
+        <div class="z-cell" id="cell-13" onclick="selectHouse(13)"><span class="cell-num">13</span><div class="shape-slot" id="slot-13"></div></div>
+        <div class="z-cell" id="cell-14" onclick="selectHouse(14)"><span class="cell-num">14</span><div class="shape-slot" id="slot-14"></div></div>
+      </div>
+      <!-- Row 4: House 16 on Right, House 15 in Center -->
+      <div class="z-row r4">
+        <div class="r4-right">
+          <div class="cell-16-inner" id="cell-16" onclick="selectHouse(16)">
+            <span class="cell-num">16</span>
+            <div class="shape-slot" id="slot-16"></div>
+          </div>
+        </div>
+        <div class="r4-center" id="cell-15" onclick="selectHouse(15)">
+          <span class="cell-num">15</span>
+          <div class="shape-slot" id="slot-15"></div>
+        </div>
+        <div class="r4-left"></div>
+      </div>
+    </div>
+
+    <!-- Single House Result Box -->
+    <div class="result-card">
+      <div class="res-header" id="resHeader" style="display:none;">
+        <span class="res-house" id="resHouseNum">خانہ 1</span>
+        <span class="res-name" id="resShapeName">لیحان</span>
+        <span class="res-attr" id="resShapeAttr">سعدِ اکبر ، خارج</span>
+      </div>
+      <div class="res-body" id="resBody">
+        نیچے دی گئی اشکال میں سے پہلی ماں (خانہ 1) منتخب کریں
+      </div>
+    </div>
+
+    <!-- 16 Shapes Keyboard -->
+    <div class="keyboard-box">
+      <div class="kb-grid" id="kbGrid"></div>
+    </div>
+
+    <!-- Controls Row -->
+    <div class="controls-row">
+      <div class="status-box" id="statusText">امہات منتخب کریں (1 تا 4)</div>
+      <button class="clear-btn" onclick="clearZaycha()">صاف کریں</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: All 12 Ahkamat List -->
+  <div class="tab-content" id="tab2">
+    <div class="all-ahkamat-container" id="allAhkamatList">
+      <div class="empty-notice">پہلے زائچہ والے ٹیب میں چاروں امہات منتخب کر کے زائچہ مکمل کریں۔</div>
+    </div>
+  </div>
+
+  <!-- Permanent Footer -->
+  <div class="footer">
+    <div class="f-box f-right">
+      <div>پیشکش</div>
+      <div>و</div>
+      <div>ترتیب</div>
+    </div>
+    <div class="f-box f-center">
+      <div class="f-name">سید اعجاز قادری</div>
+      <div class="f-num">923453232879</div>
+      <div class="f-wa">[ صرف واٹس ایپ پر رابطہ کریں ]</div>
+    </div>
+    <div class="f-box f-left">
+      <div id="footerMonth">دسمبر</div>
+      <div id="footerYear">2026</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 16 Shapes Data with Exact 4-element arrays [Nar, Hawa, Maa, Turab] (1 = single dot, 2 = double dot)
+const SHAPES = [
+  {
+    id: 1,
+    name: "لیحان",
+    attr: "سعدِ اکبر ، خارج",
+    bits: [1, 2, 2, 2],
+    houses: [
+      "صحت و سلامتی و سعادت نفس کی دلیل ہے ۔",
+      "خرچ کرنا ، اپنی مرضی سے خوشی سے ۔",
+      "نقل و حرکت و سفر نزدیک سے فائدہ ہو ۔",
+      "موجودہ مقام کو اپنی مرضی سے چھوڑنا ، گھر سے بخوشی جائے ۔",
+      "اولاد ، معشوق سے خبر خوش ملے ۔",
+      "بیماری سے شفاء ہو ، تنگی روزگار ۔",
+      "جدائی عورت سے ، طلاق ہو ، آمد مسافر ۔",
+      "دشمنوں سے نقصان ، قرض ادا ہو ۔",
+      "دور دراز کے سفر سے فائدہ ہو ، خواب سچے دیکھے ۔",
+      "مقدمہ خارج ہو ، کیس سے بری ہو ، نوکری نہ ملے ۔",
+      "دوستوں سے امیدیں پوری نہ ہوں ۔",
+      "قیدی رہا ہو ، چار پایہ و جانور ضائع ہوں ۔"
+    ]
+  },
+  {
+    id: 2,
+    name: "حمرہ",
+    attr: "نحسِ اکبر ، ثابت",
+    bits: [2, 1, 2, 2],
+    houses: [
+      "نحوست طالع ، سائل جو کام کرے وہ پورا نہ ہو ۔",
+      "مال حرام کا آئے اور پھر چوری ہو جائے ، مال ضائع ہو ۔",
+      "نقل و حرکت بے فائدہ ، بھائیوں سے لڑائی جھگڑا ، نقصان ہو ۔",
+      "گھر میں بے سکونی ، لڑائی جھگڑا ، گھر آسیبی ہو ۔",
+      "اولاد معشوق سے پریشانی ہو ، جھوٹی خبر ملے ۔",
+      "بندش روزگار کاروبار ، شدت مرض ، مریض آسیبی مرض کا شکار ہے ۔",
+      "دشمنوں سے خوف ، عورت سے لڑائی جھگڑا ہو ۔",
+      "دشمنوں کی طرف سے خطرہ ، ناگہانی موت ، مال حرام کا ملے ۔",
+      "سفر دور دراز بے فائدہ ، سائل آسیبی مریض ہو ۔",
+      "حکام سے خوف و اندیشہ ، ملازمت سے برخاست ہو ، کوئی کیس بنے ۔",
+      "دوست دشمن ہوں ، امیدوں میں ناکامی کی علامت ہے ۔",
+      "دشمنوں سے خوف ، قیدی رہا ہرگز نہ ہو ۔"
+    ]
+  },
+  {
+    id: 3,
+    name: "نصرۃ الخارج",
+    attr: "سعدِ اکبر ، خارج",
+    bits: [2, 2, 1, 1],
+    houses: [
+      "طالع سعادت کی دلیل ہے ۔",
+      "خرچ کرنا مال کا ، اپنی خوشی سے ۔",
+      "نقل و حرکت و سفر بڑوں کے ساتھ ۔",
+      "موجودہ مقام سے بخوشی جانا ۔",
+      "قوت اولاد ، غائب کی خبر ملے ۔",
+      "شفائے مرض ، ہر قسم کی بندش ختم ہو گی ۔",
+      "شادی میں ناکامی ، عورت کرنا بہتر نہیں ۔",
+      "دشمنوں سے ڈر خوف نہ ہو ۔",
+      "سفر سے فائدہ ، خواب خوش دیکھے ۔",
+      "ماں و ساس سے مراد حاصل نہ ہو ۔",
+      "دوست و معشوق سے امیدیں پوری نہ ہوں ۔",
+      "قیدی رہا ہو ۔"
+    ]
+  },
+  {
+    id: 4,
+    name: "بیاض",
+    attr: "سعدِ اصغر ، ثابت",
+    bits: [2, 2, 1, 2],
+    houses: [
+      "سائل کے اندر حد درجہ روحانیت کی علامت ہے ۔",
+      "ترقی مال ، دوستوں سے حصول امید کی علامت ہے ۔",
+      "فائدہ بہن بھائیوں سے ، سفر نزدیک پیش آئے ۔",
+      "ترقی آمدنی زراعت ، نیک خبر ملے ۔",
+      "سعادت حال فرزندان ، ملاقات معشوقان ۔",
+      "شدت مرض ، طلاق عورت ۔",
+      "زیادتی مال شراکت ، نکاح ۔",
+      "مال دعوے سے حاصل ہو ، خوف سے امن ہو ۔",
+      "سائل سچ گو ہے ، ہمیشہ سچ بولنے کی کوشش کرتا ہے ، سچ گو ہونے کے سبب مار کھاتا ہے ۔",
+      "ترقی کاروبار ، حصول مراد سفر سے ۔",
+      "حصول مراد ، عورتوں سے ۔",
+      "قید میں پھنسنے کی دلیل ہے ، اغوا ہو کر یا ملکی قوانین کی زد میں آ کر پھنسنے کی دلیل ہے ، قیدی کی رہائی دشوار ہے ۔"
+    ]
+  },
+  {
+    id: 5,
+    name: "قبض الخارج",
+    attr: "نحسِ اصغر ، خارج",
+    bits: [1, 2, 1, 2],
+    houses: [
+      "نقل و حرکت ، سفر بے اختیار ، نقصان کی دلیل ہے ۔",
+      "نقصان مال و اسباب ، پیسہ ضائع ہو ۔",
+      "سفر نزدیک میں پریشانی ہو ۔",
+      "نقصان املاک ، پریشانی مکان ۔",
+      "اولاد سے رنج ہو ، جھوٹی خبریں سننے کی دلیل ہے ۔",
+      "مخفی بھید ظاہر ہونے کی دلیل ہے ۔",
+      "زن و شوہر میں جھگڑا ہونے کی دلیل ہے ۔",
+      "چوری شدہ مال ملنے کی علامت ہے ۔",
+      "سفر بے فائدہ ہو ، نقصان عبادت و علم ۔",
+      "ماں سے جدا ہونے کی دلیل ہے ۔",
+      "دوستوں سے نا امیدی کی دلیل ہے ۔",
+      "قیدی مشکل سے رہا ہو ۔"
+    ]
+  },
+  {
+    id: 6,
+    name: "اجتماع",
+    attr: "ممتزج ، ثابت",
+    bits: [2, 1, 1, 2],
+    houses: [
+      "سائل کی روحانی قوتیں بیدار ہونے کی دلیل ہے ۔",
+      "شراکت سے نفع و تجارت میں فائدہ ہونے کی دلیل ہے ۔",
+      "نقل و حرکت دلیل نفع کی ہے ۔",
+      "سائل کا گھر آسیبی ہے ۔",
+      "قوت مال اولاد و محبوب ، دشمن دوست ہوں ۔",
+      "بندش کاروبار ، مریض آسیبی مرض کا شکار ہو ۔",
+      "قوت نکاح ، شراکت سے نفع کی دلیل ہے ۔",
+      "موت مریض ، خوف دیر تک رہے ۔",
+      "سفر ہرگز نہ ہو ، سائل کے اوپر حاضرات ہو ۔",
+      "ماں کی طرف سے خوشی حاصل ہو ۔",
+      "امیدیں دوستوں سے توقف سے پوری ہوں ۔",
+      "دشمن پوشیدہ ہوں ۔"
+    ]
+  },
+  {
+    id: 7,
+    name: "عقبۃ الخارج",
+    attr: "نحسِ اکبر ، خارج",
+    bits: [1, 1, 1, 2],
+    houses: [
+      "پریشانی و اندیشہ دشمنوں سے ہو ۔",
+      "نقصان مال ، روپیہ پیسہ ضائع ہو ۔",
+      "نقل و حرکت بے نفع ، بھائی بہنوں سے جدائی کی دلیل ہے ۔",
+      "ویرانی مکان ، نقصان املاک ۔",
+      "جدائی اولاد و معشوق سے بری خبریں سننا ۔",
+      "بھید ظاہر ہو ، نوکر فرار ہو ۔",
+      "عورت سے جھگڑا ، گفتگو ، طلاق ۔",
+      "قرض مشکل سے ادا ہو ۔",
+      "سفر بے فائدہ ۔",
+      "ماں و حاکم وقت سے مراد حاصل نہ ہو ۔",
+      "امیدیں دوستوں سے پوری ہرگز نہ ہوں ۔",
+      "قیدی دیر کے بعد رہا ہو ۔"
+    ]
+  },
+  {
+    id: 8,
+    name: "انکیس",
+    attr: "نحسِ اکبر ، داخل",
+    bits: [2, 2, 2, 1],
+    houses: [
+      "نحوست طالع ، فکر و اندیشہ غائب و زوجہ سے ۔",
+      "مال مشکل سے ملے ۔",
+      "سفر بے فائدہ ، بھائیوں سے تفرقہ ۔",
+      "مکان میں قبر ہے ۔",
+      "غائب کی خبر ملے ، عورتوں سے دوستی ہو ۔",
+      "شدت مرض کی علامت ہے ۔",
+      "شراکت سے نقصان ، گم شدہ مال ملنے کی علامت ہے ۔",
+      "دعویٰ املاک ، کثرت خوف ، بد حالی مریض ۔",
+      "سفر ہرگز نہ ہو ۔",
+      "حاکم و ماں سے حصول مراد دیر سے ہو ۔",
+      "دوستوں سے امیدیں دیر سے پوری ہوں ۔",
+      "قیدی رہا نہ ہو ۔"
+    ]
+  },
+  {
+    id: 9,
+    name: "عقلہ",
+    attr: "نحسِ اکبر ، منقلب",
+    bits: [1, 2, 2, 1],
+    houses: [
+      "نحوست طالع کی علامت ہے ۔",
+      "خرید و فروخت میں انقلاب ہو ۔ ( یعنی نقصان بھی ہو سکتا ہے ، نفع بھی ، نقصان کے امکانات زیادہ ہیں )",
+      "بھائیوں ، عزیزوں سے تفرقہ و رنجش کی دلیل ہے ۔",
+      "مکان میں قبر یا خزانہ ہے ۔",
+      "اولاد و معشوق سے رنج ہو ۔",
+      "مرض تفرقہ و زحمت کی دلیل ہے ۔",
+      "حال چور و چوری کا مال منقلب ہونے کی دلیل ہے ۔",
+      "چوری شدہ مال ملنے کی دلیل ہے ۔",
+      "قوت سفر ، پریشان خواب دیکھے ۔",
+      "بزرگوں ، ماں اور ملازمین سے فائدہ ہو ۔",
+      "دوستوں سے خوف ، گم شدہ چیز کا ملنا ۔",
+      "قید و رنج و اندیشہ دشمنوں کی طرف سے ۔"
+    ]
+  },
+  {
+    id: 10,
+    name: "قبض الداخل",
+    attr: "سعدِ اکبر ، داخل",
+    bits: [2, 1, 2, 1],
+    houses: [
+      "حصول مراد ، سعادت طالع کی دلیل ہے ۔",
+      "مال ملنے کی دلیل ہے ، فائدہ خرید ۔",
+      "بھائی اور بہنوں سے مفاد ملے ۔",
+      "سعادت مکان ، باپ سے حصول مراد کی دلیل ہے ۔",
+      "اولاد و معشوق سے مراد حاصل ہو ۔",
+      "راز پوشیدہ رہے ، زیادتی مرض ۔",
+      "حصول مراد ، نکاح ۔",
+      "تنازعہ دوستوں سے ، مریض کو خوف و خطر کی دلیل ہے ۔",
+      "سفر دور دراز کا نہ ہو ۔",
+      "والدہ سے حصول مراد کی دلیل ہے ۔",
+      "دوستوں سے امیدیں پوری ہونے کی دلیل ہے ۔",
+      "قیدی دیر تک جیل میں رہے ۔"
+    ]
+  },
+  {
+    id: 11,
+    name: "فرح",
+    attr: "سعدِ اصغر ، منقلب",
+    bits: [1, 1, 2, 1],
+    houses: [
+      "اولاد و دوستوں سے مراد پائے ۔",
+      "خط و خبر غائب کے آنے کی دلیل ہے ۔",
+      "نفع سفر نزدیک سے ، نفع بہن بھائیوں سے ۔",
+      "والد سے حصول مراد کی دلیل ہے ۔",
+      "دوست و معشوق سے مراد پائے ، خوشی کی خبر ملے ۔",
+      "عشق بازی لڑکوں و لڑکیوں سے ، بیمار صحت پائے ۔",
+      "زن و شوہر کی محبت ۔",
+      "قرض ادا ہو ، دوست و عورت سے مفاد ملے ۔",
+      "زوجہ کے بہن بھائیوں سے مراد حاصل ہو ۔",
+      "ماں سے فائدہ پانے کی دلیل ہے ۔",
+      "دوستوں سے حصول مراد کی دلیل ہے ۔",
+      "دوست دشمن ہوں ، دشمن دوست ، رہائی قیدی ۔"
+    ]
+  },
+  {
+    id: 12,
+    name: "نصرۃ الداخل",
+    attr: "سعدِ اصغر ، داخل",
+    bits: [1, 1, 2, 2],
+    houses: [
+      "حصول مراد ، عورتوں و دوستوں سے ۔",
+      "مال ملنے کی دلیل ہے ۔",
+      "بھائیوں سے نفع کی دلیل ہے ۔",
+      "باپ سے حصول مراد کی دلیل ہے ۔",
+      "اولاد و معشوق سے نفع پانے کی دلیل ہے ۔",
+      "چار پائے و ملازمین سے فائدہ ۔",
+      "حصول مراد و نکاح عورتوں سے ۔",
+      "دشمنوں سے ڈر ، خوف ہو ۔",
+      "سفر دور دراز کا نہ ہو ۔",
+      "والدہ و حاکم سے نفع ملنے کی دلیل ہے ۔",
+      "عورتوں و دوستوں سے امیدیں پوری ہوں ۔",
+      "قیدی دیر تک رہا نہ ہو ۔"
+    ]
+  },
+  {
+    id: 13,
+    name: "نقی",
+    attr: "نحسِ اصغر ، منقلب",
+    bits: [1, 2, 1, 1],
+    houses: [
+      "نحوست طالع کی دلیل ہے ۔",
+      "انقلاب مال ، کسی سے مال ملنے کی امید ہے ۔",
+      "لڑائی جھگڑا بہن بھائیوں سے ۔",
+      "نقصان املاک ، گھر میں بے سکونی ۔",
+      "حصول مراد معشوق ، خوشی کی خبر ملے ۔",
+      "مریض ٹھیک ہو کر بیمار ہو جائے ۔",
+      "کسی عورت سے محبت ہو یا نکاح ہو ۔",
+      "ادائیگی قرض ، لڑائی جھگڑے برائے مال ۔",
+      "سفر میں نقصان کی دلیل ہے ۔",
+      "والدہ سے حصول مراد میں ناکامی ۔",
+      "دوستوں سے لڑائی جھگڑے کی دلیل ہے ۔",
+      "قیدی رہا ہو کر پھر گرفتار ہو جائے ۔"
+    ]
+  },
+  {
+    id: 14,
+    name: "عقبۃ الداخل",
+    attr: "سعدِ اکبر ، داخل",
+    bits: [2, 1, 1, 1],
+    houses: [
+      "سعادت طالع ، عورتوں سے حصول مراد ۔",
+      "زیادتی مال ، کاروبار میں منافع ہو ۔",
+      "بہن بھائیوں سے حصول مراد کی دلیل ہے ۔",
+      "باپ سے حصول مراد کی دلیل ہے ۔",
+      "حصول مراد اولاد سے ، زیادتی محبت ۔",
+      "بھید پوشیدہ رہے ، بیمار ٹھیک نہ ہو ۔",
+      "حصول امید عورت و نکاح ۔",
+      "شراکت و لین دین میں نفع ہو ۔",
+      "زوجہ کے بہن بھائیوں سے حصول امید کی دلیل ہے ۔",
+      "نفع والدہ سے ہو ۔",
+      "امیدیں و خواہشات دوستوں سے پوری ہوں ۔",
+      "قید کی زیادتی ، مگر آسانی سے رہائی پائے ۔"
+    ]
+  },
+  {
+    id: 15,
+    name: "طریق",
+    attr: "سعدِ اصغر ، منقلب",
+    bits: [1, 1, 1, 1],
+    houses: [
+      "سائل کی روحانی قوتیں بیدار ہونے کی دلیل ہے ۔",
+      "انقلاب خانہ مال ، زیادتی معاش ۔",
+      "نقل و حرکت و سفر فائدہ مند ۔",
+      "مکان نحس ہے ، جادو ، سحر و اثرات ۔",
+      "حصول مراد اولاد و معشوق سے ۔",
+      "صحت مریض ، مگر بیمار ہو کر پھر شفاء پائے ۔",
+      "سلامتی غائب ، شراکت میں نفع ہو ۔",
+      "دشمنوں کی طرف سے ڈر ، خوف کی علامت ہے ۔",
+      "روحانی قوتیں متحرک ہونے کی دلیل ہے ۔",
+      "سائل کو والدہ سے نفع ہو ۔",
+      "حصول مراد دوستوں سے ۔",
+      "قیدی رہا ہو کر پھر گرفتار ہو جائے ۔"
+    ]
+  },
+  {
+    id: 16,
+    name: "جماعت",
+    attr: "ممتزج ، ثابت",
+    bits: [2, 2, 2, 2],
+    houses: [
+      "نحوست طالع ، بندش ، سائل جو کام کرے وہ کبھی بھی نہ ہو ۔",
+      "حصول مال میں توقف کی دلیل ہے ۔",
+      "بھائی اور بہنوں سے عداوت ، لڑائی جھگڑا ۔",
+      "سائل کا مکان نحس ہے ۔",
+      "اولاد و معشوق سے رنج ہو ۔",
+      "بندش روزگار ، کاروبار ، مریض کو آسیبی مریض ہے ۔",
+      "سائل کی بیوی آسیبی مریض ہے ۔",
+      "چوری شدہ مال نہ ملے ، قرض دیر سے ادا ہو ۔",
+      "سائل کے اوپر جادو ، سحر کے اثرات کی دلیل ہے ۔",
+      "سائل کی والدہ آسیبی مریض ہے ۔",
+      "دوستوں سے امیدیں توقف سے پوری ہونے کی دلیل ہے ۔",
+      "دوست دشمن ہو جانے کی دلیل ہے ۔"
+    ]
+  }
+];
+
+let zaycha = new Array(17).fill(null);
+let nextMotherIdx = 1;
+let selectedHouse = null;
+
+// Render Diamond SVG for a shape
+function renderShapeSVG(bits, size = 34, color = "#111") {
+  const w = 18;
+  const h = size;
+  const stepY = h / 4;
+  let svg = `<svg class="shape-svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
+  for (let i = 0; i < 4; i++) {
+    const cy = stepY * i + stepY / 2;
+    const r = 2.6;
+    if (bits[i] === 1) {
+      const cx = w / 2;
+      svg += `<polygon points="${cx},${cy-r} ${cx+r},${cy} ${cx},${cy+r} ${cx-r},${cy}" fill="${color}"/>`;
+    } else {
+      const cx1 = w / 2 - 4.2;
+      const cx2 = w / 2 + 4.2;
+      svg += `<polygon points="${cx1},${cy-r} ${cx1+r},${cy} ${cx1},${cy+r} ${cx1-r},${cy}" fill="${color}"/>`;
+      svg += `<polygon points="${cx2},${cy-r} ${cx2+r},${cy} ${cx2},${cy+r} ${cx2-r},${cy}" fill="${color}"/>`;
+    }
+  }
+  svg += `</svg>`;
+  return svg;
+}
+
+// Multiply two shapes according to Ilm-ul-Raml rules
+function multiplyShapes(s1, s2) {
+  const newBits = [];
+  for (let i = 0; i < 4; i++) {
+    newBits.push(s1.bits[i] === s2.bits[i] ? 2 : 1);
+  }
+  return SHAPES.find(s =>
+    s.bits[0] === newBits[0] &&
+    s.bits[1] === newBits[1] &&
+    s.bits[2] === newBits[2] &&
+    s.bits[3] === newBits[3]
+  );
+}
+
+// Build Keyboard
+function initKeyboard() {
+  const grid = document.getElementById("kbGrid");
+  grid.innerHTML = "";
+  SHAPES.forEach(shape => {
+    const btn = document.createElement("div");
+    btn.className = "kb-btn";
+    btn.innerHTML = renderShapeSVG(shape.bits, 30, "#111");
+    btn.onclick = () => pickMother(shape);
+    grid.appendChild(btn);
+  });
+}
+
+// Pick Mother (1 to 4)
+function pickMother(shape) {
+  if (nextMotherIdx > 4) {
+    // Restart if already complete
+    clearZaycha();
+  }
+  zaycha[nextMotherIdx] = shape;
+  nextMotherIdx++;
+
+  if (nextMotherIdx === 5) {
+    calculateFullZaycha();
+  }
+  updateUI();
+  if (nextMotherIdx <= 4) {
+    selectHouse(nextMotherIdx - 1);
+  } else {
+    selectHouse(1);
+  }
+}
+
+// Calculate Houses 5 to 16
+function calculateFullZaycha() {
+  // Banat (5, 6, 7, 8) from Mothers (1, 2, 3, 4) rows
+  for (let row = 0; row < 4; row++) {
+    const bBits = [
+      zaycha[1].bits[row],
+      zaycha[2].bits[row],
+      zaycha[3].bits[row],
+      zaycha[4].bits[row]
+    ];
+    zaycha[5 + row] = SHAPES.find(s =>
+      s.bits[0] === bBits[0] &&
+      s.bits[1] === bBits[1] &&
+      s.bits[2] === bBits[2] &&
+      s.bits[3] === bBits[3]
+    );
+  }
+  // Hafeeda (9, 10, 11, 12)
+  zaycha[9]  = multiplyShapes(zaycha[1], zaycha[2]);
+  zaycha[10] = multiplyShapes(zaycha[3], zaycha[4]);
+  zaycha[11] = multiplyShapes(zaycha[5], zaycha[6]);
+  zaycha[12] = multiplyShapes(zaycha[7], zaycha[8]);
+
+  // Zawaid (13, 14)
+  zaycha[13] = multiplyShapes(zaycha[9], zaycha[10]);
+  zaycha[14] = multiplyShapes(zaycha[11], zaycha[12]);
+
+  // Meezan (15)
+  zaycha[15] = multiplyShapes(zaycha[13], zaycha[14]);
+
+  // Aqibat (16) = 15 x 1
+  zaycha[16] = multiplyShapes(zaycha[15], zaycha[1]);
+}
+
+// Update Grid & Tab 2
+function updateUI() {
+  for (let i = 1; i <= 16; i++) {
+    const slot = document.getElementById(`slot-${i}`);
+    const cell = document.getElementById(`cell-${i}`);
+    cell.classList.remove("next-target");
+    if (zaycha[i]) {
+      const col = (i === 16) ? "#1565c0" : "#111";
+      slot.innerHTML = renderShapeSVG(zaycha[i].bits, 35, col);
+    } else {
+      slot.innerHTML = "";
+    }
+  }
+
+  const statusText = document.getElementById("statusText");
+  if (nextMotherIdx <= 4) {
+    document.getElementById(`cell-${nextMotherIdx}`).classList.add("next-target");
+    statusText.innerText = `اب خانہ نمبر ${nextMotherIdx} کی شکل منتخب کریں`;
+  } else {
+    statusText.innerText = "زائچہ مکمل ہے - کسی بھی خانے پر کلک کریں";
+  }
+
+  renderAll12Tab();
+}
+
+// Select a House to view its single Hukm or Attributes
+function selectHouse(num) {
+  selectedHouse = num;
+  for (let i = 1; i <= 16; i++) {
+    document.getElementById(`cell-${i}`).classList.remove("selected");
+  }
+  document.getElementById(`cell-${num}`).classList.add("selected");
+
+  const header = document.getElementById("resHeader");
+  const body = document.getElementById("resBody");
+  const shape = zaycha[num];
+
+  if (!shape) {
+    header.style.display = "none";
+    body.innerText = `خانہ نمبر ${num} ابھی خالی ہے۔ پہلے چاروں امہات منتخب کریں۔`;
+    return;
+  }
+
+  header.style.display = "flex";
+  document.getElementById("resHouseNum").innerText = `خانہ ${num}`;
+  document.getElementById("resShapeName").innerText = shape.name;
+  document.getElementById("resShapeAttr").innerText = shape.attr;
+
+  if (num >= 1 && num <= 12) {
+    body.innerText = shape.houses[num - 1];
+  } else {
+    body.innerHTML = `<span style="color:#c62828;font-size:16px;">${shape.name}</span><br><span style="color:#1b5e20;font-size:15px;">${shape.attr}</span>`;
+  }
+}
+
+// Render Tab 2 (All 12 Ahkamat One by One)
+function renderAll12Tab() {
+  const container = document.getElementById("allAhkamatList");
+  if (nextMotherIdx <= 4) {
+    container.innerHTML = `<div class="empty-notice">پہلے زائچہ والے ٹیب میں چاروں امہات منتخب کر کے زائچہ مکمل کریں۔</div>`;
+    return;
+  }
+
+  let html = "";
+  for (let i = 1; i <= 12; i++) {
+    const s = zaycha[i];
+    html += `
+      <div class="ahkam-item">
+        <div class="ahkam-item-top">
+          <span class="ahkam-house-badge">خانہ ${i}</span>
+          <span class="ahkam-shape-title">${s.name}</span>
+          <span class="ahkam-shape-meta">${s.attr}</span>
+        </div>
+        <div class="ahkam-text">${s.houses[i - 1]}</div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+// Clear Zaycha
+function clearZaycha() {
+  zaycha = new Array(17).fill(null);
+  nextMotherIdx = 1;
+  selectedHouse = null;
+  for (let i = 1; i <= 16; i++) {
+    document.getElementById(`cell-${i}`).classList.remove("selected");
+  }
+  document.getElementById("resHeader").style.display = "none";
+  document.getElementById("resBody").innerText = "نیچے دی گئی اشکال میں سے پہلی ماں (خانہ 1) منتخب کریں";
+  updateUI();
+}
+
+// Switch Tabs
+function switchTab(tabNum) {
+  document.getElementById("tabBtn1").classList.toggle("active", tabNum === 1);
+  document.getElementById("tabBtn2").classList.toggle("active", tabNum === 2);
+  document.getElementById("tab1").classList.toggle("active", tabNum === 1);
+  document.getElementById("tab2").classList.toggle("active", tabNum === 2);
+}
+
+// Auto Date in Footer
+function setFooterDate() {
+  const urduMonths = [
+    "جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون",
+    "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"
+  ];
+  const now = new Date();
+  document.getElementById("footerMonth").innerText = urduMonths[now.getMonth()];
+  document.getElementById("footerYear").innerText = now.getFullYear();
+}
+
+initKeyboard();
+setFooterDate();
+updateUI();
+</script>
+</body>
+</html>
