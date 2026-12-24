@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>اعجاز وظائف</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    background-color: #f4f7f5;
+    color: #111;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px 10px;
+  }
+
+  .header {
+    background: #ffffff;
+    border-radius: 14px;
+    border-bottom: 4px solid #1b7a3d;
+    padding: 8px 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    flex-shrink: 0;
+  }
+
+  .bismillah {
+    font-size: 21px;
+    font-weight: 800;
+    color: #1b7a3d;
+    letter-spacing: 0.5px;
+  }
+
+  .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 0;
+    overflow: hidden;
+  }
+
+  .wazifa-box {
+    background: #ffffff;
+    border: 2px solid #1b7a3d;
+    border-radius: 16px;
+    padding: 10px 12px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .select-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1b7a3d;
+  }
+
+  .target-select {
+    width: 100%;
+    max-width: 240px;
+    font-size: 26px;
+    font-weight: 900;
+    color: #111111;
+    background-color: #f8fafc;
+    border: 2px solid #1b7a3d;
+    border-radius: 12px;
+    padding: 6px 14px;
+    text-align: center;
+    text-align-last: center;
+    direction: ltr;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .stats-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    direction: ltr;
+    flex-shrink: 0;
+  }
+
+  .stat-card {
+    flex: 1;
+    max-width: 220px;
+    background: #ffffff;
+    border: 2px solid #1b5e91;
+    border-radius: 16px;
+    padding: 10px 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    direction: rtl;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #333333;
+    margin-bottom: 4px;
+  }
+
+  .remaining-num {
+    font-size: 32px;
+    font-weight: 900;
+    color: #d91e18;
+    direction: ltr;
+  }
+
+  .buttons-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    gap: 6px;
+    direction: ltr;
+    flex-shrink: 0;
+  }
+
+  .btn-round {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    font-size: 21px;
+    font-weight: 900;
+    color: #ffffff;
+    cursor: pointer;
+    direction: ltr;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.22), inset 0 2px 4px rgba(255,255,255,0.25);
+    touch-action: manipulation;
+    transition: transform 0.1s ease;
+  }
+
+  .btn-round:active {
+    transform: scale(0.93);
+  }
+
+  .btn-64 {
+    background: linear-gradient(145deg, #7b1fa2, #4a148c);
+  }
+
+  .btn-16 {
+    background: linear-gradient(145deg, #e53935, #b71c1c);
+  }
+
+  .btn-4 {
+    background: linear-gradient(145deg, #f57c00, #e65100);
+  }
+
+  .btn-41 {
+    background: linear-gradient(145deg, #00897b, #004d40);
+  }
+
+  .history-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .history-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1b7a3d;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  .history-list {
+    list-style: none;
+    width: 235px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 10px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #dce4ec;
+    line-height: 1.25;
+  }
+
+  .hist-val {
+    color: #d91e18;
+    direction: ltr;
+  }
+
+  .hist-time {
+    color: #334155;
+    direction: ltr;
+    font-size: 11.5px;
+  }
+
+  .empty-msg {
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 8px 0;
+  }
+
+  .footer {
+    background: #ffffff;
+    border: 2px solid #b45309;
+    border-radius: 14px;
+    padding: 6px 8px;
+    text-align: center;
+    flex-shrink: 0;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .footer-name {
+    font-size: 17px;
+    font-weight: 900;
+    color: #111111;
+  }
+
+  .footer-phone {
+    font-size: 15px;
+    font-weight: 900;
+    color: #d91e18;
+    direction: ltr;
+  }
+
+  .footer-note {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1b7a3d;
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+  </div>
+
+  <div class="main-content">
+
+    <div class="wazifa-box">
+      <div class="select-label">تعداد منتخب کریں</div>
+      <select id="targetSelect" class="target-select" aria-label="تعداد منتخب کریں">
+        <option value="82">82</option>
+        <option value="131">131</option>
+        <option value="655">655</option>
+        <option value="1807">1807</option>
+        <option value="319">319</option>
+        <option value="41">41</option>
+      </select>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">باقی تعداد</div>
+        <div id="remainingDisplay" class="remaining-num">82</div>
+      </div>
+    </div>
+
+    <div class="buttons-row">
+      <button type="button" id="btn64" class="btn-round btn-64">- 64</button>
+      <button type="button" id="btn16" class="btn-round btn-16">- 16</button>
+      <button type="button" id="btn4" class="btn-round btn-4">- 4</button>
+      <button type="button" id="btn41" class="btn-round btn-41">- 41</button>
+    </div>
+
+    <div class="history-section">
+      <div class="history-title">آخری 5 مرتبہ کم کی گئی تعداد کا ریکارڈ</div>
+      <ul id="historyList" class="history-list">
+        <li class="empty-msg">ابھی تک کوئی تعداد کم نہیں کی گئی</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-name">سید اعجاز قادری</div>
+    <div class="footer-phone">923453232879</div>
+    <div class="footer-note">[ صرف واٹس ایپ پر رابطہ کریں ]</div>
+  </div>
+
+<script>
+  (function() {
+    var STORAGE_SELECTED = 'ijaz_wazaif_selected_v2';
+    var STORAGE_DATA = 'ijaz_wazaif_data_v2';
+
+    var targets = [82, 131, 655, 1807, 319, 41];
+    var currentTarget = 82;
+    var stateMap = {
+      82: { remaining: 82, history: [] },
+      131: { remaining: 131, history: [] },
+      655: { remaining: 655, history: [] },
+      1807: { remaining: 1807, history: [] },
+      319: { remaining: 319, history: [] },
+      41: { remaining: 41, history: [] }
+    };
+
+    try {
+      var savedSel = window.localStorage.getItem(STORAGE_SELECTED);
+      if (savedSel !== null && targets.indexOf(parseInt(savedSel, 10)) !== -1) {
+        currentTarget = parseInt(savedSel, 10);
+      }
+      var savedData = window.localStorage.getItem(STORAGE_DATA);
+      if (savedData) {
+        var parsed = JSON.parse(savedData);
+        for (var i = 0; i < targets.length; i++) {
+          var t = targets[i];
+          if (parsed[t] && typeof parsed[t].remaining === 'number') {
+            var rem = parsed[t].remaining;
+            if (rem <= 0 || rem > t) rem = t;
+            stateMap[t].remaining = rem;
+            stateMap[t].history = Array.isArray(parsed[t].history) ? parsed[t].history : [];
+          }
+        }
+      }
+    } catch (e) {}
+
+    var selectEl = document.getElementById('targetSelect');
+    if (selectEl) {
+      selectEl.value = String(currentTarget);
+    }
+
+    function saveAll() {
+      try {
+        window.localStorage.setItem(STORAGE_SELECTED, String(currentTarget));
+        window.localStorage.setItem(STORAGE_DATA, JSON.stringify(stateMap));
+      } catch (e) {}
+    }
+
+    function getFormattedTime() {
+      var now = new Date();
+      var hours = now.getHours();
+      var minutes = now.getMinutes();
+      var seconds = now.getSeconds();
+      var ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      minutes = minutes < 10 ? '0' + minutes : minutes;
+      seconds = seconds < 10 ? '0' + seconds : seconds;
+      return hours + ':' + minutes + ':' + seconds + ' ' + ampm;
+    }
+
+    function renderHistory() {
+      var listEl = document.getElementById('historyList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      var hist = stateMap[currentTarget].history;
+      if (!hist || hist.length === 0) {
+        var emptyLi = document.createElement('li');
+        emptyLi.className = 'empty-msg';
+        emptyLi.textContent = 'ابھی تک کوئی تعداد کم نہیں کی گئی';
+        listEl.appendChild(emptyLi);
+        return;
+      }
+
+      for (var i = 0; i < hist.length; i++) {
+        var item = hist[i];
+        var li = document.createElement('li');
+        li.className = 'history-item';
+
+        var spanVal = document.createElement('span');
+        spanVal.className = 'hist-val';
+        spanVal.textContent = item.val;
+
+        var spanTime = document.createElement('span');
+        spanTime.className = 'hist-time';
+        spanTime.textContent = item.time;
+
+        li.appendChild(spanVal);
+        li.appendChild(spanTime);
+        listEl.appendChild(li);
+      }
+    }
+
+    function updateUI() {
+      var remEl = document.getElementById('remainingDisplay');
+      if (remEl) {
+        remEl.textContent = String(stateMap[currentTarget].remaining);
+      }
+      renderHistory();
+    }
+
+    function subtractCount(amount) {
+      var currentObj = stateMap[currentTarget];
+      var actualSubtracted = currentObj.remaining >= amount ? amount : currentObj.remaining;
+      currentObj.remaining = currentObj.remaining - actualSubtracted;
+
+      var entry = {
+        val: '- ' + actualSubtracted,
+        time: getFormattedTime()
+      };
+
+      currentObj.history.unshift(entry);
+      if (currentObj.history.length > 5) {
+        currentObj.history = currentObj.history.slice(0, 5);
+      }
+
+      if (currentObj.remaining <= 0) {
+        currentObj.remaining = currentTarget;
+      }
+
+      saveAll();
+      updateUI();
+    }
+
+    if (selectEl) {
+      selectEl.addEventListener('change', function() {
+        var val = parseInt(selectEl.value, 10);
+        if (targets.indexOf(val) !== -1) {
+          currentTarget = val;
+          saveAll();
+          updateUI();
+        }
+      });
+    }
+
+    var btn64 = document.getElementById('btn64');
+    var btn16 = document.getElementById('btn16');
+    var btn4 = document.getElementById('btn4');
+    var btn41 = document.getElementById('btn41');
+
+    if (btn64) {
+      btn64.addEventListener('click', function() {
+        subtractCount(64);
+      });
+    }
+
+    if (btn16) {
+      btn16.addEventListener('click', function() {
+        subtractCount(16);
+      });
+    }
+
+    if (btn4) {
+      btn4.addEventListener('click', function() {
+        subtractCount(4);
+      });
+    }
+
+    if (btn41) {
+      btn41.addEventListener('click', function() {
+        subtractCount(41);
+      });
+    }
+
+    updateUI();
+  })();
+</script>
+</body>
+</html>
