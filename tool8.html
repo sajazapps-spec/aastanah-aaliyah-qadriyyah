@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>آستانہ عالیہ قادریہ</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Tahoma, Arial, sans-serif;
+  }
+  html, body {
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #f4f7f4;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Header */
+  .header {
+    background: #ffffff;
+    border-bottom: 2px solid #0b6623;
+    padding: 6px 10px 8px 10px;
+    text-align: center;
+    flex-shrink: 0;
+    z-index: 10;
+  }
+  .bismillah {
+    color: #0b6623;
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.4;
+  }
+  .app-title {
+    color: #b71c1c;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 8px 4px;
+    border: 2px solid #0b6623;
+    border-radius: 8px;
+    background-color: #0b6623;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background-color: #ffca28;
+    color: #000000;
+    border-color: #0b6623;
+  }
+
+  /* Main Scrollable Area */
+  .main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-pane {
+    display: none;
+  }
+  .tab-pane.active {
+    display: block;
+  }
+
+  /* Form Elements */
+  .card {
+    background: #ffffff;
+    border: 2px solid #0b6623;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .datetime-bar {
+    background: #e8f5e9;
+    border: 1px solid #0b6623;
+    border-radius: 6px;
+    padding: 6px 10px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    color: #0b6623;
+    margin-bottom: 10px;
+  }
+  .row-2 {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .col {
+    flex: 1;
+  }
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #1b5e20;
+    margin-bottom: 3px;
+  }
+  input[type="text"], input[type="tel"], input[type="date"], textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 2px solid #81c784;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000000;
+    background: #ffffff;
+    outline: none;
+  }
+  input:focus, textarea:focus {
+    border-color: #0b6623;
+    background: #f9fbe7;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 60px;
+    margin-bottom: 8px;
+  }
+  .matloob-toggle {
+    width: 100%;
+    padding: 7px;
+    background: #e8f5e9;
+    border: 1px dashed #0b6623;
+    border-radius: 8px;
+    color: #0b6623;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .matloob-box {
+    display: none;
+    background: #fffde7;
+    border: 1px solid #fbc02d;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+  .matloob-box.open {
+    display: block;
+  }
+
+  /* Quick Type Chips */
+  .type-group {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .type-btn {
+    flex: 1;
+    padding: 8px 4px;
+    border: 2px solid #0b6623;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0b6623;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+  }
+  .type-btn.selected {
+    background: #0b6623;
+    color: #ffffff;
+  }
+
+  /* Action Buttons */
+  .action-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .btn-save {
+    flex: 2;
+    padding: 11px;
+    background: #0b6623;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn-clear {
+    flex: 1;
+    padding: 11px;
+    background: #b71c1c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* Search & History Tab */
+  .search-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .search-input {
+    flex: 1;
+  }
+  .btn-search-clear {
+    padding: 8px 14px;
+    background: #b71c1c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .count-banner {
+    background: #e8f5e9;
+    border: 2px solid #0b6623;
+    border-radius: 8px;
+    padding: 6px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: #0b6623;
+    margin-bottom: 10px;
+  }
+  .record-card {
+    background: #ffffff;
+    border: 2px solid #0b6623;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .rec-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #c8e6c9;
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .rec-date {
+    color: #b71c1c;
+    direction: ltr;
+  }
+  .rec-status {
+    color: #0b6623;
+  }
+  .rec-name-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .rec-names {
+    font-size: 17px;
+    font-weight: bold;
+    color: #000000;
+    line-height: 1.5;
+    white-space: pre-line;
+  }
+  .btn-top-delete {
+    padding: 5px 10px;
+    background: #fff5f5;
+    color: #b71c1c;
+    border: 2px solid #b71c1c;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .rec-detail {
+    font-size: 15px;
+    font-weight: bold;
+    color: #212121;
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+  .rec-detail span {
+    color: #0b6623;
+  }
+  .rec-btns {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .rec-btn {
+    flex: 1;
+    padding: 8px 4px;
+    border: none;
+    border-radius: 7px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-edit { background: #ef6c00; }
+  .btn-readd { background: #0b6623; }
+  .btn-copy { background: #1565c0; }
+
+  /* Backup Tab */
+  .stat-box {
+    background: #ffffff;
+    border: 2px solid #0b6623;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.8;
+    color: #000000;
+  }
+  .stat-box span {
+    color: #0b6623;
+  }
+  .backup-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  /* Footer */
+  .footer {
+    background: #ffffff;
+    border-top: 2px solid #0b6623;
+    padding: 5px 8px;
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    flex-shrink: 0;
+    z-index: 10;
+  }
+  .f-right {
+    background: #e8f5e9;
+    border: 1.5px solid #0b6623;
+    border-radius: 8px;
+    padding: 4px 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #0b6623;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.3;
+  }
+  .f-center {
+    flex: 1;
+    background: #ffffff;
+    border: 1.5px solid #0b6623;
+    border-radius: 8px;
+    padding: 3px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.3;
+  }
+  .f-name {
+    font-size: 15px;
+    font-weight: bold;
+    color: #000000;
+  }
+  .f-phone {
+    font-size: 14px;
+    font-weight: bold;
+    color: #b71c1c;
+    direction: ltr;
+  }
+  .f-wa {
+    font-size: 12px;
+    font-weight: bold;
+    color: #0b6623;
+  }
+  .f-left {
+    background: #fff9c4;
+    border: 1.5px solid #fbc02d;
+    border-radius: 8px;
+    padding: 4px 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.3;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+  }
+  .modal-overlay.show {
+    display: flex;
+  }
+  .modal-box {
+    background: #ffffff;
+    border: 3px solid #b71c1c;
+    border-radius: 12px;
+    padding: 16px;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+  }
+  .modal-title {
+    color: #b71c1c;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .modal-desc {
+    font-size: 15px;
+    font-weight: bold;
+    color: #333333;
+    margin-bottom: 10px;
+  }
+  .modal-input {
+    text-align: center;
+    letter-spacing: 3px;
+    font-size: 20px !important;
+    margin-bottom: 12px;
+    direction: ltr;
+  }
+  .modal-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .toast {
+    position: fixed;
+    top: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1b5e20;
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: bold;
+    z-index: 200;
+    display: none;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toastMsg"></div>
+
+<div class="header">
+  <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+  <div class="app-title">آستانہ عالیہ قادریہ</div>
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tabBtn1" onclick="switchTab(1)">نیا اندراج</button>
+    <button type="button" class="tab-btn" id="tabBtn2" onclick="switchTab(2)">پرانا ریکارڈ</button>
+    <button type="button" class="tab-btn" id="tabBtn3" onclick="switchTab(3)">بیک اپ و ریسٹور</button>
+  </div>
+</div>
+
+<div class="main-content">
+  <!-- TAB 1: NEW ENTRY / EDIT -->
+  <div class="tab-pane active" id="tab1">
+    <div class="card">
+      <div class="datetime-bar" id="liveDateTime">لوڈ ہو رہا ہے...</div>
+
+      <div class="row-2">
+        <div class="col">
+          <label>سائل کا نام (لازمی)</label>
+          <input type="text" id="inpName" placeholder="نام لکھیں">
+        </div>
+        <div class="col">
+          <label>والدہ کا نام</label>
+          <input type="text" id="inpMother" placeholder="والدہ کا نام">
+        </div>
+      </div>
+
+      <button type="button" class="matloob-toggle" id="btnToggleMatloob" onclick="toggleMatloob()">+ مطلوب کا نام شامل کریں</button>
+      <div class="matloob-box" id="matloobBox">
+        <div class="row-2" style="margin-bottom:0;">
+          <div class="col">
+            <label>مطلوب کا نام</label>
+            <input type="text" id="inpMatloob" placeholder="مطلوب کا نام">
+          </div>
+          <div class="col">
+            <label>والدہ مطلوب</label>
+            <input type="text" id="inpMatloobMother" placeholder="والدہ کا نام">
+          </div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="col">
+          <label>فون نمبر (اختیاری)</label>
+          <input type="tel" id="inpPhone" placeholder="03001234567" dir="ltr">
+        </div>
+        <div class="col">
+          <label>شہر / پتہ</label>
+          <input type="text" id="inpCity" placeholder="شہر یا پتہ">
+        </div>
+      </div>
+
+      <label>کام کی نوعیت منتخب کریں</label>
+      <div class="type-group">
+        <button type="button" class="type-btn selected" id="typeBtn1" onclick="selectType('استخارہ', 1)">استخارہ</button>
+        <button type="button" class="type-btn" id="typeBtn2" onclick="selectType('عمل / نقش', 2)">عمل / نقش</button>
+        <button type="button" class="type-btn" id="typeBtn3" onclick="selectType('حساب / زائچہ', 3)">حساب / زائچہ</button>
+      </div>
+
+      <label>سائل کا سوال / مقصد</label>
+      <textarea id="inpQuestion" rows="2" placeholder="سوال یا مقصد لکھیں..."></textarea>
+
+      <label>استخارہ رزلٹ / دیا گیا عمل</label>
+      <textarea id="inpResult" rows="3" placeholder="نتیجہ یا تجویز کردہ عمل لکھیں..."></textarea>
+
+      <div class="row-2">
+        <div class="col">
+          <label>ہدیہ / فیس / تحفہ</label>
+          <input type="text" id="inpFee" placeholder="رقم یا تحفہ">
+        </div>
+        <div class="col">
+          <label>دوبارہ حاضری کی تاریخ</label>
+          <input type="date" id="inpFollowup">
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-save" id="btnSaveMain" onclick="saveRecord()">محفوظ کریں</button>
+        <button type="button" class="btn-clear" onclick="clearForm()">خالی کریں</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: SEARCH & HISTORY -->
+  <div class="tab-pane" id="tab2">
+    <div class="card" style="padding:8px;">
+      <div class="search-bar">
+        <input type="text" class="search-input" id="searchInput" oninput="renderRecords()" placeholder="نام، والدہ، مطلوب یا فون نمبر لکھیں...">
+        <button type="button" class="btn-search-clear" onclick="clearSearch()">صاف</button>
+      </div>
+      <div class="count-banner" id="recordCountBanner">کل ریکارڈ: 0 مرتبہ</div>
+    </div>
+    <div id="recordsList"></div>
+  </div>
+
+  <!-- TAB 3: BACKUP & RESTORE -->
+  <div class="tab-pane" id="tab3">
+    <div class="stat-box" id="statusBox">
+      انٹرنیٹ اسٹیٹس: <span id="netStatus">چیک ہو رہا ہے...</span><br>
+      موبائل میں محفوظ کل ریکارڈ: <span id="localCount">0</span><br>
+      گوگل شیٹ میں بھیجنے کے لیے باقی: <span id="pendingCount">0</span><br>
+      شیٹ کی گنجائش: <span id="sheetCapacity">1 / 2,222,222 لائنیں</span>
+    </div>
+
+    <button type="button" class="backup-btn" style="background:#0b6623;" onclick="syncPending()">رکا ہوا آف لائن ڈیٹا گوگل شیٹ میں بھیجیں</button>
+    <button type="button" class="backup-btn" style="background:#1565c0;" onclick="restoreFromSheet()">آن لائن گوگل شیٹ سے ڈیٹا واپس لائیں (Restore)</button>
+    <button type="button" class="backup-btn" style="background:#455a64;" onclick="downloadJSON()">آف لائن فائل بیک اپ ڈاؤن لوڈ کریں (JSON)</button>
+    <button type="button" class="backup-btn" style="background:#bf360c;" onclick="triggerJSONUpload()">آف لائن فائل سے ریسٹور کریں (JSON)</button>
+    <input type="file" id="jsonFileInput" accept=".json" style="display:none;" onchange="handleJSONUpload(event)">
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="f-right">
+    <span>پیشکش</span>
+    <span>و</span>
+    <span>ترتیب</span>
+  </div>
+  <div class="f-center">
+    <div class="f-name">سید اعجاز قادری</div>
+    <div class="f-phone">923453232879</div>
+    <div class="f-wa">[ صرف واٹس ایپ پر رابطہ کریں ]</div>
+  </div>
+  <div class="f-left">
+    <span>6</span>
+    <span>دسمبر</span>
+    <span>2026</span>
+  </div>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal-box">
+    <div class="modal-title">ریکارڈ حذف کرنے کی تصدیق</div>
+    <div class="modal-desc">یہ ریکارڈ موبائل اور گوگل شیٹ دونوں سے مٹ جائے گا۔ تصدیق کے لیے اپنا 8 ہندسوں کا خفیہ کوڈ درج کریں:</div>
+    <input type="tel" class="modal-input" id="deleteCodeInput" maxlength="8" placeholder="********">
+    <div class="modal-btns">
+      <button type="button" class="btn-save" style="background:#b71c1c;" onclick="confirmDeleteRecord()">حذف کریں</button>
+      <button type="button" class="btn-clear" style="background:#555555;" onclick="closeDeleteModal()">منسوخ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzbp2R6xe475bYfyz-MIHvUudag9YbAUn7UawimQ0ua-ZkdAGXWcriudcT7mTGiziPNw/exec";
+  const SECRET_DELETE_CODE = "76835982";
+  const STORAGE_KEY = "astana_aliya_qadriya_records_v1";
+
+  let records = [];
+  let selectedType = "استخارہ";
+  let editingId = null;
+  let pendingDeleteId = null;
+
+  // Load saved records safely
+  function loadLocalRecords() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        records = JSON.parse(raw);
+      } else {
+        records = [];
+      }
+    } catch (e) {
+      records = [];
+    }
+  }
+
+  function saveLocalRecords() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    } catch (e) {
+      showToast("موبائل میموری محفوظ کرنے میں مسئلہ آیا");
+    }
+  }
+
+  // Toast message
+  function showToast(msg) {
+    const t = document.getElementById("toastMsg");
+    t.textContent = msg;
+    t.style.display = "block";
+    setTimeout(function() {
+      t.style.display = "none";
+    }, 2800);
+  }
+
+  // Live Date & Time
+  function getFormattedDateTime() {
+    const days = ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"];
+    const now = new Date();
+    const dayName = days[now.getDay()];
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const yyyy = now.getFullYear();
+    let hours = now.getHours();
+    const mins = String(now.getMinutes()).padStart(2, "0");
+    const ampm = hours >= 12 ? "PM" : "AM";
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    const timeStr = String(hours).padStart(2, "0") + ":" + mins + " " + ampm;
+    return {
+      display: dayName + " | " + dd + "-" + mm + "-" + yyyy + " | " + timeStr,
+      sheetCell: dayName + "\n" + dd + "-" + mm + "-" + yyyy + "\n" + timeStr
+    };
+  }
+
+  function updateClock() {
+    if (!editingId) {
+      const dt = getFormattedDateTime();
+      document.getElementById("liveDateTime").textContent = dt.display;
+    }
+  }
+
+  // Tab Switching
+  function switchTab(tabNum) {
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById("tab" + i).classList.remove("active");
+      document.getElementById("tabBtn" + i).classList.remove("active");
+    }
+    document.getElementById("tab" + tabNum).classList.add("active");
+    document.getElementById("tabBtn" + tabNum).classList.add("active");
+
+    if (tabNum === 2) {
+      renderRecords();
+    } else if (tabNum === 3) {
+      updateBackupStats();
+    }
+  }
+
+  // Toggle Matloob Fields
+  function toggleMatloob() {
+    const box = document.getElementById("matloobBox");
+    const btn = document.getElementById("btnToggleMatloob");
+    if (box.classList.contains("open")) {
+      box.classList.remove("open");
+      btn.textContent = "+ مطلوب کا نام شامل کریں";
+    } else {
+      box.classList.add("open");
+      btn.textContent = "- مطلوب کا نام چھپائیں";
+    }
+  }
+
+  // Select Work Type
+  function selectType(typeName, idx) {
+    selectedType = typeName;
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById("typeBtn" + i).classList.remove("selected");
+    }
+    document.getElementById("typeBtn" + idx).classList.add("selected");
+  }
+
+  // Clear Form
+  function clearForm() {
+    editingId = null;
+    document.getElementById("inpName").value = "";
+    document.getElementById("inpMother").value = "";
+    document.getElementById("inpMatloob").value = "";
+    document.getElementById("inpMatloobMother").value = "";
+    document.getElementById("inpPhone").value = "";
+    document.getElementById("inpCity").value = "";
+    document.getElementById("inpQuestion").value = "";
+    document.getElementById("inpResult").value = "";
+    document.getElementById("inpFee").value = "";
+    document.getElementById("inpFollowup").value = "";
+    document.getElementById("matloobBox").classList.remove("open");
+    document.getElementById("btnToggleMatloob").textContent = "+ مطلوب کا نام شامل کریں";
+    selectType("استخارہ", 1);
+    document.getElementById("btnSaveMain").textContent = "محفوظ کریں";
+    updateClock();
+  }
+
+  // Build Combined Names String
+  function buildNamesString(name, mother, matloob, matloobMother) {
+    let lines = ["سائل: " + name];
+    if (mother) lines.push("والدہ: " + mother);
+    if (matloob) lines.push("مطلوب: " + matloob);
+    if (matloobMother) lines.push("والدہ مطلوب: " + matloobMother);
+    return lines.join("\n");
+  }
+
+  // Save or Update Record
+  function saveRecord() {
+    const name = document.getElementById("inpName").value.trim();
+    if (!name) {
+      showToast("براہِ کرم سائل کا نام درج کریں");
+      return;
+    }
+
+    const mother = document.getElementById("inpMother").value.trim();
+    const matloob = document.getElementById("inpMatloob").value.trim();
+    const matloobMother = document.getElementById("inpMatloobMother").value.trim();
+    const phone = document.getElementById("inpPhone").value.trim();
+    const city = document.getElementById("inpCity").value.trim();
+    const question = document.getElementById("inpQuestion").value.trim();
+    const result = document.getElementById("inpResult").value.trim();
+    const fee = document.getElementById("inpFee").value.trim();
+    const followup = document.getElementById("inpFollowup").value.trim();
+
+    const combinedNames = buildNamesString(name, mother, matloob, matloobMother);
+
+    if (editingId) {
+      const idx = records.findIndex(function(r) { return r.id === editingId; });
+      if (idx !== -1) {
+        records[idx].name = name;
+        records[idx].mother = mother;
+        records[idx].matloob = matloob;
+        records[idx].matloobMother = matloobMother;
+        records[idx].names = combinedNames;
+        records[idx].phone = phone;
+        records[idx].city = city;
+        records[idx].type = selectedType;
+        records[idx].question = question;
+        records[idx].result = result;
+        records[idx].fee = fee;
+        records[idx].followup = followup;
+        records[idx].synced = false;
+
+        saveLocalRecords();
+        showToast("ریکارڈ اپ ڈیٹ ہو گیا");
+        syncSingleRecord(records[idx], "update");
+      }
+      clearForm();
+    } else {
+      const dt = getFormattedDateTime();
+      const newRec = {
+        id: Date.now().toString(),
+        row: null,
+        displayDate: dt.display,
+        datetime: dt.sheetCell,
+        name: name,
+        mother: mother,
+        matloob: matloob,
+        matloobMother: matloobMother,
+        names: combinedNames,
+        phone: phone,
+        city: city,
+        type: selectedType,
+        question: question,
+        result: result,
+        fee: fee,
+        followup: followup,
+        synced: false
+      };
+
+      records.unshift(newRec);
+      saveLocalRecords();
+      showToast("ریکارڈ محفوظ ہو گیا");
+      clearForm();
+      syncSingleRecord(newRec, "add");
+    }
+  }
+
+  // Sync Single Record to Google Sheet
+  function syncSingleRecord(rec, actionType) {
+    if (!navigator.onLine) return;
+
+    const payload = {
+      action: actionType,
+      row: rec.row,
+      datetime: rec.datetime,
+      names: rec.names,
+      phone: rec.phone,
+      city: rec.city,
+      type: rec.type,
+      question: rec.question,
+      result: rec.result,
+      fee: rec.fee,
+      followup: rec.followup
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data.status === "success" || data.status === "updated") {
+        const idx = records.findIndex(function(r) { return r.id === rec.id; });
+        if (idx !== -1) {
+          records[idx].synced = true;
+          if (data.row) records[idx].row = data.row;
+          saveLocalRecords();
+          if (document.getElementById("tab2").classList.contains("active")) renderRecords();
+          if (document.getElementById("tab3").classList.contains("active")) updateBackupStats();
+        }
+      }
+    })
+    .catch(function() {});
+  }
+
+  // Render Search & History
+  function renderRecords() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const listEl = document.getElementById("recordsList");
+    const filtered = records.filter(function(r) {
+      if (!q) return true;
+      const hay = (r.names + " " + r.phone + " " + r.city + " " + r.question).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    document.getElementById("recordCountBanner").textContent = "کل ریکارڈ: " + filtered.length + " مرتبہ";
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="card" style="text-align:center; color:#555; font-weight:bold;">کوئی ریکارڈ نہیں ملا</div>';
+      return;
+    }
+
+    let html = "";
+    filtered.forEach(function(r) {
+      const statusHtml = r.synced
+        ? '<span class="rec-status">✔ شیٹ میں محفوظ</span>'
+        : '<span class="rec-status" style="color:#ef6c00;">⏳ آف لائن (بھیجنا باقی)</span>';
+
+      html += '<div class="record-card">';
+      html += '  <div class="rec-top">';
+      html += '    <span class="rec-date">' + escapeHtml(r.displayDate || "") + '</span>';
+      html += '    ' + statusHtml;
+      html += '  </div>';
+      html += '  <div class="rec-name-row">';
+      html += '    <div class="rec-names">' + escapeHtml(r.names || "") + '</div>';
+      html += '    <button type="button" class="btn-top-delete" onclick="openDeleteModal(\'' + r.id + '\')">حذف کریں</button>';
+      html += '  </div>';
+      if (r.phone) html += '<div class="rec-detail"><span>فون:</span> ' + escapeHtml(r.phone) + '</div>';
+      if (r.city) html += '<div class="rec-detail"><span>شہر:</span> ' + escapeHtml(r.city) + '</div>';
+      html += '<div class="rec-detail"><span>نوعیت:</span> ' + escapeHtml(r.type || "") + '</div>';
+      if (r.question) html += '<div class="rec-detail"><span>سوال:</span> ' + escapeHtml(r.question) + '</div>';
+      if (r.result) html += '<div class="rec-detail"><span>رزلٹ / عمل:</span> ' + escapeHtml(r.result) + '</div>';
+      if (r.fee) html += '<div class="rec-detail"><span>ہدیہ / تحفہ:</span> ' + escapeHtml(r.fee) + '</div>';
+      if (r.followup) html += '<div class="rec-detail"><span>دوبارہ حاضری:</span> ' + escapeHtml(r.followup) + '</div>';
+
+      html += '  <div class="rec-btns">';
+      html += '    <button type="button" class="rec-btn btn-edit" onclick="editRecord(\'' + r.id + '\')">ترمیم کریں</button>';
+      html += '    <button type="button" class="rec-btn btn-readd" onclick="reAddRecord(\'' + r.id + '\')">نیا اندراج</button>';
+      html += '    <button type="button" class="rec-btn btn-copy" onclick="copyRecord(\'' + r.id + '\')">کاپی</button>';
+      html += '  </div>';
+      html += '</div>';
+    });
+
+    listEl.innerHTML = html;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function clearSearch() {
+    document.getElementById("searchInput").value = "";
+    renderRecords();
+  }
+
+  // Edit Existing Record
+  function editRecord(id) {
+    const r = records.find(function(item) { return item.id === id; });
+    if (!r) return;
+
+    editingId = r.id;
+    document.getElementById("liveDateTime").textContent = "ترمیم موڈ: " + (r.displayDate || "");
+    document.getElementById("inpName").value = r.name || "";
+    document.getElementById("inpMother").value = r.mother || "";
+    document.getElementById("inpMatloob").value = r.matloob || "";
+    document.getElementById("inpMatloobMother").value = r.matloobMother || "";
+
+    if (r.matloob || r.matloobMother) {
+      document.getElementById("matloobBox").classList.add("open");
+      document.getElementById("btnToggleMatloob").textContent = "- مطلوب کا نام چھپائیں";
+    } else {
+      document.getElementById("matloobBox").classList.remove("open");
+      document.getElementById("btnToggleMatloob").textContent = "+ مطلوب کا نام شامل کریں";
+    }
+
+    document.getElementById("inpPhone").value = r.phone || "";
+    document.getElementById("inpCity").value = r.city || "";
+    document.getElementById("inpQuestion").value = r.question || "";
+    document.getElementById("inpResult").value = r.result || "";
+    document.getElementById("inpFee").value = r.fee || "";
+    document.getElementById("inpFollowup").value = r.followup || "";
+
+    if (r.type === "عمل / نقش") selectType("عمل / نقش", 2);
+    else if (r.type === "حساب / زائچہ") selectType("حساب / زائچہ", 3);
+    else selectType("استخارہ", 1);
+
+    document.getElementById("btnSaveMain").textContent = "اپ ڈیٹ کریں";
+    switchTab(1);
+  }
+
+  // Re-Add Same Client
+  function reAddRecord(id) {
+    const r = records.find(function(item) { return item.id === id; });
+    if (!r) return;
+
+    clearForm();
+    document.getElementById("inpName").value = r.name || "";
+    document.getElementById("inpMother").value = r.mother || "";
+    document.getElementById("inpPhone").value = r.phone || "";
+    document.getElementById("inpCity").value = r.city || "";
+    switchTab(1);
+    showToast("سائل کی معلومات بھر دی گئی ہیں");
+  }
+
+  // Copy Record for WhatsApp
+  function copyRecord(id) {
+    const r = records.find(function(item) { return item.id === id; });
+    if (!r) return;
+
+    let text = "آستانہ عالیہ قادریہ\n";
+    text += (r.displayDate || "") + "\n";
+    text += (r.names || "") + "\n";
+    if (r.phone) text += "فون: " + r.phone + "\n";
+    text += "نوعیت: " + (r.type || "") + "\n";
+    if (r.question) text += "سوال: " + r.question + "\n";
+    if (r.result) text += "رزلٹ / عمل: " + r.result + "\n";
+    if (r.followup) text += "دوبارہ حاضری: " + r.followup;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showToast("ریکارڈ کاپی ہو گیا");
+      }).catch(function() {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast("ریکارڈ کاپی ہو گیا");
+  }
+
+  // Delete Modal Functions
+  function openDeleteModal(id) {
+    pendingDeleteId = id;
+    document.getElementById("deleteCodeInput").value = "";
+    document.getElementById("deleteModal").classList.add("show");
+  }
+
+  function closeDeleteModal() {
+    pendingDeleteId = null;
+    document.getElementById("deleteModal").classList.remove("show");
+  }
+
+  function confirmDeleteRecord() {
+    const code = document.getElementById("deleteCodeInput").value.trim();
+    if (code !== SECRET_DELETE_CODE) {
+      showToast("غلط کوڈ! ریکارڈ حذف نہیں ہوا");
+      return;
+    }
+
+    const idx = records.findIndex(function(item) { return item.id === pendingDeleteId; });
+    if (idx !== -1) {
+      const target = records[idx];
+      records.splice(idx, 1);
+      saveLocalRecords();
+      renderRecords();
+      closeDeleteModal();
+      showToast("ریکارڈ حذف کر دیا گیا");
+
+      if (target.row && navigator.onLine) {
+        fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "delete", row: target.row })
+        }).catch(function() {});
+      }
+    } else {
+      closeDeleteModal();
+    }
+  }
+
+  // Backup & Restore Tab Functions
+  function updateBackupStats() {
+    const online = navigator.onLine;
+    document.getElementById("netStatus").textContent = online ? "آن لائن (انٹرنیٹ موجود ہے)" : "آف لائن (انٹرنیٹ بند ہے)";
+    document.getElementById("localCount").textContent = records.length;
+    const pending = records.filter(function(r) { return !r.synced; }).length;
+    document.getElementById("pendingCount").textContent = pending;
+    const usedLines = records.length + 1;
+    document.getElementById("sheetCapacity").textContent = usedLines + " / 2,222,222 لائنیں";
+  }
+
+  function syncPending() {
+    if (!navigator.onLine) {
+      showToast("انٹرنیٹ بند ہے، پہلے انٹرنیٹ آن کریں");
+      return;
+    }
+    const unsynced = records.filter(function(r) { return !r.synced; });
+    if (unsynced.length === 0) {
+      showToast("تمام ریکارڈ پہلے سے شیٹ میں محفوظ ہیں");
+      return;
+    }
+    showToast("ڈیٹا بھیجا جا رہا ہے...");
+    unsynced.forEach(function(r) {
+      syncSingleRecord(r, r.row ? "update" : "add");
+    });
+  }
+
+  function restoreFromSheet() {
+    if (!navigator.onLine) {
+      showToast("انٹرنیٹ بند ہے، ریسٹور کے لیے انٹرنیٹ آن کریں");
+      return;
+    }
+    showToast("گوگل شیٹ سے ڈیٹا لایا جا رہا ہے...");
+    fetch(SCRIPT_URL)
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data.status === "success" && Array.isArray(data.records)) {
+          const restored = data.records.map(function(item, i) {
+            const nameLines = String(item.names || "").split("\n");
+            let sName = "", sMother = "", sMatloob = "", sMatloobMother = "";
+            nameLines.forEach(function(line) {
+              if (line.indexOf("سائل:") === 0) sName = line.replace("سائل:", "").trim();
+              else if (line.indexOf("والدہ مطلوب:") === 0) sMatloobMother = line.replace("والدہ مطلوب:", "").trim();
+              else if (line.indexOf("والدہ:") === 0) sMother = line.replace("والدہ:", "").trim();
+              else if (line.indexOf("مطلوب:") === 0) sMatloob = line.replace("مطلوب:", "").trim();
+              else if (!sName) sName = line.trim();
+            });
+
+            return {
+              id: "sheet_" + item.row + "_" + i,
+              row: item.row,
+              displayDate: String(item.datetime || "").replace(/\n/g, " | "),
+              datetime: String(item.datetime || ""),
+              name: sName,
+              mother: sMother,
+              matloob: sMatloob,
+              matloobMother: sMatloobMother,
+              names: String(item.names || ""),
+              phone: String(item.phone || ""),
+              city: String(item.city || ""),
+              type: String(item.type || "استخارہ"),
+              question: String(item.question || ""),
+              result: String(item.result || ""),
+              fee: String(item.fee || ""),
+              followup: String(item.followup || ""),
+              synced: true
+            };
+          }).reverse();
+
+          records = restored;
+          saveLocalRecords();
+          updateBackupStats();
+          showToast("مکمل ڈیٹا واپس آ گیا (" + records.length + " ریکارڈ)");
+        } else {
+          showToast("شیٹ سے ڈیٹا لانے میں مسئلہ آیا");
+        }
+      })
+      .catch(function() {
+        showToast("رابطہ نہیں ہو سکا، انٹرنیٹ چیک کریں");
+      });
+  }
+
+  function downloadJSON() {
+    const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Astana_Aliya_Qadriya_Backup.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("بیک اپ فائل ڈاؤن لوڈ ہو گئی");
+  }
+
+  function triggerJSONUpload() {
+    document.getElementById("jsonFileInput").click();
+  }
+
+  function handleJSONUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (Array.isArray(imported)) {
+          records = imported;
+          saveLocalRecords();
+          updateBackupStats();
+          showToast("فائل سے ڈیٹا بحال ہو گیا (" + records.length + " ریکارڈ)");
+        } else {
+          showToast("غلط بیک اپ فائل");
+        }
+      } catch (err) {
+        showToast("فائل پڑھنے میں خرابی");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // Initialize App
+  loadLocalRecords();
+  updateClock();
+  setInterval(updateClock, 15000);
+</script>
+</body>
+</html>
