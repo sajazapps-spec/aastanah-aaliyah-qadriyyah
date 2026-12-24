@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>طلسمِ شفاء</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100dvh;overflow:hidden;background:#f4f1ea;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;color:#111}
+.app-container{display:flex;flex-direction:column;height:100dvh;max-width:500px;margin:0 auto;padding:4px 5px;gap:3px;justify-content:space-between}
+.header{background:#fff;border:1.5px solid #d7ccc8;text-align:center;border-radius:9px;padding:2px 6px;flex-shrink:0}
+.bismillah{font-size:12.5px;font-weight:900;color:#1b5e20;line-height:1.15}
+.app-title{font-size:19px;font-weight:900;color:#c62828;line-height:1.15}
+.free-strip-top{background:#c62828;color:#fff;border-radius:6px;padding:3px 5px;text-align:center;font-size:11px;font-weight:900;flex-shrink:0;line-height:1.2}
+.ban-alert{background:#b71c1c;border:1.5px solid #ffeb3b;color:#fff;font-size:11px;font-weight:900;text-align:center;padding:3px 5px;border-radius:6px;flex-shrink:0;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:0.8}}
+.nav-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;flex-shrink:0}
+.tab-btn{background:#e0dcd3;border:1px solid #b5afa2;border-radius:6px;padding:5px 1px;font-size:10px;font-weight:900;color:#222;cursor:pointer;text-align:center;line-height:1.15}
+.tab-btn.active{background:#1b5e20;color:#fff;border-color:#1b5e20}
+.main-area{flex:1;display:flex;flex-direction:column;overflow:hidden;gap:4px;justify-content:space-between}
+.guide-grid{flex:1;display:flex;flex-direction:column;justify-content:stretch;gap:4px;overflow:hidden}
+.g-card{background:#fff;border:1.5px solid #bcaaa4;border-radius:8px;padding:6px 10px;text-align:right;display:flex;flex-direction:column;justify-content:center}
+.g-card.grow{flex:1}
+.g-card.warn{background:#ffebee;border:2px solid #c62828}
+.g-card.green-box{background:#f1f8e9;border:2px solid #1b5e20}
+.g-title{font-size:16px;font-weight:900;color:#1b5e20;margin-bottom:3px;line-height:1.2}
+.g-card.warn .g-title{color:#c62828}
+.g-text-big{font-size:16.5px;font-weight:900;color:#000;line-height:1.5}
+.g-text-med{font-size:15px;font-weight:900;color:#000;line-height:1.45}
+.g-text{font-size:13.8px;font-weight:900;color:#000;line-height:1.38}
+.g-text-5{font-size:12.2px;font-weight:900;color:#000;line-height:1.34}
+.red-bracket{display:block;text-align:center;color:#c62828;font-size:13.5px;font-weight:900;margin-top:4px;background:#fff;border:1.8px solid #c62828;border-radius:6px;padding:3px 4px}
+.help-note{background:#e8f5e9;border:1.5px solid #1b5e20;border-radius:6px;padding:4px 6px;text-align:center;font-size:12.5px;font-weight:900;color:#1b5e20;flex-shrink:0}
+.diag-wrap{flex:1;background:#fff;border:1.5px solid #1b5e20;border-radius:9px;padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.diag-name-inp{width:100%;padding:7px 8px;border:1.8px solid #8d6e63;border-radius:7px;font-size:15px;font-weight:900;text-align:center;font-family:inherit;color:#000;background:#fafafa;user-select:text}
+.diag-inst{font-size:12px;font-weight:900;color:#111;text-align:center;background:#fff8e1;border:1.2px solid #f57f17;border-radius:6px;padding:4px 6px}
+.num-btns-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0}
+.step-num-btn{height:44px;border:none;border-radius:9px;font-size:20px;font-weight:900;color:#fff;cursor:pointer;background:#90a4ae}
+.step-num-btn.active-btn{background:#d32f2f;box-shadow:0 2px 6px rgba(211,47,47,0.4)}
+.step-num-btn.done-btn{background:#1b5e20}
+.diag-stage{flex:1;border:1.8px solid #1b5e20;border-radius:9px;background:#f9fbe7;padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.four-figs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.fig-cell{background:#fff;border:1.2px solid #bcaaa4;border-radius:7px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px}
+.raml-fig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.r-row{height:9px;display:flex;align-items:center;justify-content:center;gap:5px}
+.r-dot{width:8.5px;height:8.5px;border-radius:50%;background:#000}
+.r-line{width:22px;height:4px;border-radius:3px;background:#000}
+.center-fig-box{background:#fff;border:1.8px solid #263238;border-radius:8px;padding:5px 18px;display:flex;align-items:center;justify-content:center;min-height:56px}
+.diag-res-box{width:100%;text-align:center;padding:5px 6px;border-radius:7px;font-size:13px;font-weight:900;line-height:1.32}
+.res-pos{background:#ffebee;color:#c62828;border:1.5px solid #c62828}
+.res-med{background:#e3f2fd;color:#0d47a1;border:1.5px solid #1565c0}
+.res-wait{background:#eee;color:#555}
+.diag-time-stamp{font-size:11px;font-weight:900;color:#333;direction:ltr}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex-shrink:0}
+.btn-go{background:#1b5e20;color:#fff;border:none;border-radius:8px;padding:8px;font-size:13px;font-weight:900;cursor:pointer;text-align:center}
+.btn-sec{background:#455a64;color:#fff;border:none;border-radius:8px;padding:8px;font-size:13px;font-weight:900;cursor:pointer;text-align:center}
+.card-box{flex:1;background:#fff;border:1.5px solid #8d6e63;border-radius:9px;padding:7px 9px;display:flex;flex-direction:column;justify-content:space-around;gap:4px}
+.box-title{font-size:14px;font-weight:900;color:#1b5e20;border-bottom:1.5px solid #e0dcd3;padding-bottom:2px}
+.inp-name{width:100%;padding:8px;border:2px solid #1b5e20;border-radius:7px;font-size:17px;font-weight:900;text-align:center;font-family:inherit;color:#000;background:#f9fbe7;user-select:text}
+.nums-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.num-card{border-radius:8px;padding:6px 4px;text-align:center;border:2px solid #1565c0;background:#f5f9ff}
+.num-card.qamari{border-color:#111;background:#fafafa}
+.nc-lbl{font-size:11px;font-weight:900;color:#1565c0}
+.num-card.qamari .nc-lbl{color:#111}
+.nc-val{font-size:23px;font-weight:900;color:#1565c0;direction:ltr;margin-top:1px}
+.num-card.qamari .nc-val{color:#000}
+.date-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.date-row label{font-size:13.5px;font-weight:900;color:#111}
+.date-sel{padding:5px 10px;border:2px solid #1b5e20;border-radius:7px;font-size:14.5px;font-weight:900;background:#fff;color:#000}
+.dir-result{background:#e8f5e9;border:2px solid #1b5e20;border-radius:8px;padding:6px 8px;text-align:center}
+.dir-main{font-size:18px;font-weight:900;color:#1b5e20}
+.dir-hint{font-size:12px;font-weight:900;color:#111;margin-top:2px;line-height:1.3}
+.paper{flex:1;background:#ffffff;border:2px solid #000;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;overflow:hidden}
+.p-head{font-size:14px;font-weight:900;color:#111;display:flex;justify-content:space-between;align-items:center}
+svg{width:100%;max-height:132px;height:auto;display:block}
+.ibarat-preview{font-size:16px;font-weight:900;color:#000;padding:5px 0;border-top:1.5px dashed #bbb;border-bottom:1.5px dashed #bbb}
+.steps-box{background:#f8f9fa;border:1.5px solid #cfd8dc;border-radius:8px;padding:7px 9px;text-align:right;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.step-row{font-size:13.2px;font-weight:900;color:#111;display:flex;align-items:flex-start;gap:6px;line-height:1.35}
+.step-badge{background:#263238;color:#fff;border-radius:4px;padding:1px 6px;font-size:11.5px;flex-shrink:0;margin-top:1px}
+.note-box{background:#fff8e1;border:1.8px solid #f57f17;border-radius:7px;padding:6px 8px;font-size:12.5px;font-weight:900;color:#b71c1c;text-align:right;line-height:1.38}
+.filter-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;flex-shrink:0}
+.f-btn{background:#e0dcd3;border:1px solid #999;border-radius:6px;padding:4px 2px;font-size:11px;font-weight:900;color:#111;cursor:pointer}
+.f-btn.active{background:#263238;color:#fff;border-color:#263238}
+.search-bar{width:100%;padding:6px 10px;border:1.8px solid #1b5e20;border-radius:7px;font-size:13px;font-weight:900;background:#fff;color:#000;user-select:text;flex-shrink:0}
+.rec-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding:2px}
+.rec-item{background:#fff;border:1.5px solid #1b5e20;border-radius:8px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.rec-info{text-align:right;flex:1}
+.rec-name{font-size:14px;font-weight:900;color:#000}
+.rec-meta{font-size:11px;font-weight:900;color:#333;margin-top:2px}
+.rec-btns{display:flex;flex-direction:column;gap:4px}
+.r-open{background:#1565c0;color:#fff;border:none;border-radius:5px;padding:4px 8px;font-size:11px;font-weight:900;cursor:pointer}
+.r-del{background:#c62828;color:#fff;border:none;border-radius:5px;padding:4px 8px;font-size:11px;font-weight:900;cursor:pointer}
+.footer{background:#fff;border:1.5px solid #8d6e63;border-radius:9px;padding:5px 7px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.peshkash{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#4e342e;line-height:1.15;border-left:1.5px solid #bcaaa4;padding-left:7px}
+.author-details{flex:1;text-align:center;line-height:1.2}
+.author-name{font-size:16px;font-weight:900;color:#000}
+.author-num{font-size:15px;font-weight:900;color:#c62828;direction:ltr}
+.wa-note{font-size:11px;font-weight:900;color:#1b5e20}
+.edition-date{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;color:#1b5e20;line-height:1.2;border-right:1.5px solid #bcaaa4;padding-right:7px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app-container">
+  <div class="header">
+    <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+    <div class="app-title">طلسمِ شفاء</div>
+  </div>
+  <div class="free-strip-top">نوٹ: یہ ایپ 100% مفت خدمتِ خلق کے لیے بنائی گئی ہے، اس کی خرید و فروخت اخلاقاً جرم ہے۔</div>
+  <div class="ban-alert hidden" id="banAlert">
+    تنبیہ: اس وقت صبح 11:00 AM سے دوپہر 1:00 PM کا ممنوعہ وقت جاری ہے — ابھی لکھنا اور استعمال کرنا منع ہے!
+  </div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" id="tabBtn1" onclick="switchTab(1)">1. ضروری ہدایات</button>
+    <button class="tab-btn" id="tabBtn2" onclick="switchTab(2)">2. تشخیص</button>
+    <button class="tab-btn" id="tabBtn3" onclick="switchTab(3)">3. نام و اعداد</button>
+    <button class="tab-btn" id="tabBtn4" onclick="switchTab(4)">4. تیار طلسم</button>
+    <button class="tab-btn" id="tabBtn5" onclick="switchTab(5)">5. طریقہِ استعمال</button>
+    <button class="tab-btn" id="tabBtn6" onclick="switchTab(6)">6. محفوظ ریکارڈ</button>
+  </div>
+
+  <div class="main-area" id="view-1">
+    <div class="guide-grid">
+      <div class="g-card grow warn">
+        <div class="g-title">1. اہم اعلان برائے خدمتِ خلق</div>
+        <div class="g-text-big">یہ ایپ <b>100% مفت خدمتِ خلق</b> کے لیے بنائی گئی ہے۔ اس کی خرید و فروخت اخلاقی جرم تصور کی جائے گی۔</div>
+      </div>
+      <div class="g-card grow green-box">
+        <div class="g-title">2. تیاریِ طلسم سے قبل ایصالِ ثواب</div>
+        <div class="g-text-med">کسی بھی مریض کے لیے سات طلسم لکھنے ہیں، شروع کرنے سے قبل <b>صرف ایک مرتبہ</b> (روزانہ نہیں) <b>1 مرتبہ سورۃ الفاتحہ</b> اور <b>3 مرتبہ سورۃ الاخلاص</b> پڑھ کر تمام مسلمان مرحومین کو ایصالِ ثواب کر دیں۔</div>
+      </div>
+      <div class="g-card grow">
+        <div class="g-title">3. صدقہ کی ترغیب و طریقہ</div>
+        <div class="g-text">حسبِ استطاعت صدقہ ضرور کریں۔ سب سے بہتر یہ ہے کہ <b>مریض کے وزن کے برابر آٹا</b> (جو مریض خود کھاتا ہو یا اس کے گھر میں استعمال ہوتا ہو) اپنے علاقے میں موجود <b>کسی بیوہ</b> (بالخصوص جس کے چھوٹے بچے ہوں) یا کسی ضرورت مند کو دیا جائے۔
+          <span class="red-bracket">مجھے کچھ نہ دیں، صرف اپنے ارد گرد ضرورت مند کی مدد کریں۔</span>
+        </div>
+      </div>
+    </div>
+    <div class="help-note">اگر کوئی بات سمجھ نہ آئے تو واٹس ایپ پر مجھ سے رابطہ کریں۔</div>
+  </div>
+  <div class="main-area hidden" id="view-2">
+    <div class="diag-wrap">
+      <input type="text" class="diag-name-inp" id="diagPatientName" placeholder="مریض کا نام لکھیں (لازمی)" oninput="syncNameFromDiag()">
+      <div class="diag-inst">طریقہ: پہلے مریض کا نام لکھیں، پھر ترتیب کے مطابق پہلے بٹن 1، پھر 2، پھر 3 اور آخر میں 4 دبائیں۔</div>
+      <div class="num-btns-row">
+        <button class="step-num-btn active-btn" id="stepBtn0" onclick="drawUmm(0)">1</button>
+        <button class="step-num-btn" id="stepBtn1" onclick="drawUmm(1)">2</button>
+        <button class="step-num-btn" id="stepBtn2" onclick="drawUmm(2)">3</button>
+        <button class="step-num-btn" id="stepBtn3" onclick="drawUmm(3)">4</button>
+      </div>
+      <div class="diag-stage">
+        <div class="four-figs">
+          <div class="fig-cell"><div class="raml-fig" id="ummFig0"><span style="color:#aaa;font-weight:900">---</span></div></div>
+          <div class="fig-cell"><div class="raml-fig" id="ummFig1"><span style="color:#aaa;font-weight:900">---</span></div></div>
+          <div class="fig-cell"><div class="raml-fig" id="ummFig2"><span style="color:#aaa;font-weight:900">---</span></div></div>
+          <div class="fig-cell"><div class="raml-fig" id="ummFig3"><span style="color:#aaa;font-weight:900">---</span></div></div>
+        </div>
+        <div class="center-fig-box">
+          <div class="raml-fig" id="sixthFig"><span style="color:#aaa;font-weight:900">---</span></div>
+        </div>
+        <div class="diag-res-box res-wait" id="diagResult">چاروں بٹن ترتیب وار دبانے کے بعد یہاں تشخیص ظاہر ہوگی۔</div>
+        <div class="diag-time-stamp" id="diagTimeStamp"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-sec" onclick="resetDiag()">نئی تشخیص (دوبارہ)</button>
+        <button class="btn-go" id="diagActionBtn" onclick="handleDiagNext()">نام و اعداد درج کریں ◄</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-area hidden" id="view-3">
+    <div class="card-box">
+      <div class="box-title">مریض کا نام درج کریں (صرف مریض کا نام)</div>
+      <input type="text" class="inp-name" id="patientName" placeholder="یہاں مریض کا نام لکھیں..." oninput="syncNameFromAbjad()">
+      <div class="nums-grid">
+        <div class="num-card">
+          <div class="nc-lbl">ابجدِ اسمِ شافی (اوپر نیلے ہندسے)</div>
+          <div class="nc-val" id="valShafi">0</div>
+        </div>
+        <div class="num-card qamari">
+          <div class="nc-lbl">ابجدِ قمری (نیچے سیاہ ہندسے)</div>
+          <div class="nc-val" id="valQamari">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <div class="box-title">لکھتے وقت رخ کا تعین</div>
+      <div class="date-row">
+        <label>چاند کی درست تاریخ منتخب کریں:</label>
+        <select class="date-sel" id="lunarDate" onchange="updateDirection()"></select>
+      </div>
+      <div class="dir-result">
+        <div class="dir-main" id="dirMain">رخ کی سمت: مغرب کی طرف</div>
+        <div class="dir-hint" id="dirHint">خانہ کعبہ کی طرف رخ کر کے کھڑے ہوئے شخص کا چہرہ مغرب کی طرف ہے۔</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-sec" onclick="savePatientRecord()">ریکارڈ محفوظ کریں</button>
+      <button class="btn-go" onclick="switchTab(4)">تیار طلسم دیکھیں ◄</button>
+    </div>
+  </div>
+  <div class="main-area hidden" id="view-4">
+    <div class="paper">
+      <div class="p-head">
+        <span id="talismFor">مریض: ---</span>
+        <span id="talismDir" style="color:#1b5e20">رخ: مغرب</span>
+      </div>
+      <svg viewBox="0 0 420 142" xmlns="http://w3.org">
+        <rect x="0" y="0" width="420" height="142" fill="#ffffff"/>
+        <text id="svgTopNums" x="188" y="56" text-anchor="middle" direction="ltr" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#1565c0" letter-spacing="3">0</text>
+        <path d="M 382 22 L 382 74" stroke="#000" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M 382 74 C 398 57, 412 63, 405 74 C 399 81, 378 77, 366 74" fill="none" stroke="#000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 366 74 L 352 74 L 352 24" fill="none" stroke="#000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 352 74 L 342 74 L 342 60 M 342 74 L 330 74 L 330 60 M 330 74 L 318 74 L 318 60 M 318 74 L 55 74" fill="none" stroke="#000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 55 74 C 45 61, 32 65, 35 76 C 38 84, 52 80, 55 74 M 35 75 L 24 81 L 24 126" fill="none" stroke="#000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text id="svgBotNums" x="188" y="106" text-anchor="middle" direction="ltr" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#000000" letter-spacing="4">0</text>
+      </svg>
+      <div class="ibarat-preview">تمام روحانی و جسمانی امراض سے صحت یاب و تندرست ہو</div>
+      <div class="steps-box">
+        <div class="step-row"><span class="step-badge">1</span><span>پہلے حرف <b>(طلسم)</b> لکھیں اور <b>(س)</b> کو دراز کریں۔</span></div>
+        <div class="step-row"><span class="step-badge" style="background:#1565c0">2</span><span>پھر <b>(س)</b> کے اوپر <span style="color:#1565c0"><b>(نیلے رنگ والے ہندسے)</b></span> لکھیں۔</span></div>
+        <div class="step-row"><span class="step-badge">3</span><span>پھر <b>(س)</b> کے نیچے <b>(سیاہ رنگ والے ہندسے)</b> لکھیں۔</span></div>
+        <div class="step-row"><span class="step-badge" style="background:#1b5e20">4</span><span>آخر میں نیچے عبارت لکھیں: <b>"تمام روحانی و جسمانی امراض سے صحت یاب و تندرست ہو"</b></span></div>
+      </div>
+      <div class="note-box">
+        ضروری ہدایت: یہ پورا طلسم، تمام ہندسے اور عبارت صرف <u>سیاہ (Black) روشنائی</u> سے اور <u>بغیر لکیر والے سادہ کاغذ</u> پر لکھیں (نیلا رنگ صرف ترتیب سمجھانے کے لیے ہے)۔
+      </div>
+    </div>
+  </div>
+
+  <div class="main-area hidden" id="view-5">
+    <div class="guide-grid">
+      <div class="g-card grow">
+        <div class="g-title">1. مقصدِ استعمال و علاماتِ مرض</div>
+        <div class="g-text-5">یہ طلسم ایسے مریض کے لیے ہے جو جادو یا اثراتِ بد سے بیمار ہو: جسے ظاہری و باطنی تکلیف ہو مگر میڈیکل رپورٹ میں مرض ظاہر نہ ہو، یا علاج سے چند دن سنبھلنے کے بعد بار بار نئی بیماری میں مبتلا ہو جاتا ہو۔</div>
+      </div>
+      <div class="g-card grow warn">
+        <div class="g-title">2. ممنوعہ وقت اور ناغہ کی سخت پابندی</div>
+        <div class="g-text-5">• صبح <b>11:00 AM سے دوپہر 1:00 PM</b> کے درمیان یہ طلسم نہ لکھا جائے اور نہ استعمال کیا جائے۔<br>• مسلسل <b>7 دن بلا ناغہ</b> روزانہ ایک ہی مقررہ وقت پر استعمال کریں۔ اگر ایک دن بھی ناغہ ہو گیا تو <b>صرف موجودہ جاری 7 دن (موجودہ چلہ)</b> صفر ہو جائیں گے اور پھر موجودہ 7 دن نئے سرے سے پہلے دن (1) سے شروع کرنے ہوں گے۔</div>
+      </div>
+      <div class="g-card grow">
+        <div class="g-title">3. عطر لگانے اور مسلنے کا طریقہ</div>
+        <div class="g-text-5">طلسم کی تحریر والی جانب مریض کی پسند کا عطر (یا کوئی بھی خوشبو) لگائیں، پھر اس طلسم کو مریض کے <b>چہرے اور ہاتھوں</b> پر اچھی طرح مسل دیں۔</div>
+      </div>
+      <div class="g-card grow">
+        <div class="g-title">4. جلانے کی بنیادی شرائط اور تعداد</div>
+        <div class="g-text-5">• جلانے والا شخص (مریض خود یا کوئی سمجھدار فرد، بیٹھ کر یا کھڑے ہو کر) اپنا <b>رخ مشرق (سورج نکلنے کی طرف)</b> رکھے۔<br>• طلسم <b>سیدھے ہاتھ</b> میں پکڑ کر الٹے ہاتھ سے آگ لگائیں (یا جلتی آگ میں سیدھے ہاتھ سے ڈالیں)۔<br>• ایک بار (7 دن) میں شفاء نہ ہو تو دوسری، تیسری یا <b>پانچ مرتبہ (کل 35 دن)</b> کرنے سے ان شاء اللہ مکمل شفاء ہوگی۔</div>
+      </div>
+    </div>
+    <div class="help-note">اگر کوئی بات سمجھ نہ آئے تو واٹس ایپ پر مجھ سے رابطہ کریں۔</div>
+  </div>
+
+  <div class="main-area hidden" id="view-6">
+    <div class="filter-tabs">
+      <button class="f-btn active" id="fBtnAll" onclick="setRecFilter('all')">سب ریکارڈ</button>
+      <button class="f-btn" id="fBtnJadu" onclick="setRecFilter('jadu')">جادو</button>
+      <button class="f-btn" id="fBtnAsrat" onclick="setRecFilter('asrat')">اثراتِ بد</button>
+      <button class="f-btn" id="fBtnJismani" onclick="setRecFilter('jismani')">جسمانی مرض</button>
+    </div>
+    <input type="text" class="search-bar" id="recSearchInp" placeholder="مریض کا نام یا تاریخ لکھ کر تلاش کریں..." oninput="renderRecords()">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;flex-shrink:0">
+      <button onclick="exportBackup()" style="background:#1565c0;color:#fff;border:none;border-radius:6px;padding:5px;font-size:12px;font-weight:900;cursor:pointer">بیک اپ (محفوظ فائل)</button>
+      <button onclick="document.getElementById('impFile').click()" style="background:#ef6c00;color:#fff;border:none;border-radius:6px;padding:5px;font-size:12px;font-weight:900;cursor:pointer">ریسٹور (واپسی)</button>
+      <input type="file" id="impFile" accept=".json" style="display:none" onchange="importBackup(this)">
+    </div>
+    <div class="rec-list" id="recordsList"></div>
+  </div>
+
+  <div class="footer">
+    <div class="peshkash"><span>پیشکش</span><span>و</span><span>ترتیب</span></div>
+    <div class="author-details">
+      <div class="author-name">سید اعجاز قادری</div>
+      <div class="author-num">923453232879</div>
+      <div class="wa-note">[ صرف واٹس ایپ پر رابطہ کریں ]</div>
+    </div>
+    <div class="edition-date"><span>نومبر</span><span>2026</span></div>
+  </div>
+</div>
+<script>
+const ABJAD_MAP = {
+  'ا': { q: 1, s: 1915 }, 'آ': { q: 1, s: 1915 }, 'أ': { q: 1, s: 1915 }, 'ء': { q: 1, s: 1915 },
+  'ب': { q: 2, s: 3830 }, 'پ': { q: 2, s: 3830 },
+  'ج': { q: 3, s: 5745 }, 'چ': { q: 3, s: 5745 },
+  'د': { q: 4, s: 7660 }, 'ڈ': { q: 4, s: 7660 },
+  'ہ': { q: 5, s: 9575 }, 'ۂ': { q: 5, s: 9575 }, 'ۃ': { q: 5, s: 9575 }, 'ھ': { q: 5, s: 9575 },
+  'و': { q: 6, s: 11490 }, 'ؤ': { q: 6, s: 11490 },
+  'ز': { q: 7, s: 13405 }, 'ژ': { q: 7, s: 13405 },
+  'ح': { q: 8, s: 15320 },
+  'ط': { q: 9, s: 17235 },
+  'ی': { q: 10, s: 19150 }, 'ئ': { q: 10, s: 19150 }, 'ے': { q: 10, s: 19150 }, 'ۓ': { q: 10, s: 19150 },
+  'ک': { q: 20, s: 21065 }, 'گ': { q: 20, s: 21065 },
+  'ل': { q: 30, s: 22980 },
+  'م': { q: 40, s: 24895 },
+  'ن': { q: 50, s: 26810 }, 'ں': { q: 50, s: 26810 },
+  'س': { q: 60, s: 28725 },
+  'ع': { q: 70, s: 30640 },
+  'ف': { q: 80, s: 32555 },
+  'ص': { q: 90, s: 34470 },
+  'ق': { q: 100, s: 36385 },
+  'ر': { q: 200, s: 38300 }, 'ڑ': { q: 200, s: 38300 },
+  'ش': { q: 300, s: 40215 },
+  'ت': { q: 400, s: 42130 }, 'ٹ': { q: 400, s: 42130 },
+  'ث': { q: 500, s: 44045 },
+  'خ': { q: 600, s: 45960 },
+  'ذ': { q: 700, s: 47875 },
+  'ض': { q: 800, s: 49790 },
+  'ظ': { q: 900, s: 51705 },
+  'غ': { q: 1000, s: 53620 }
+};
+
+const MAGHRIB_DATES = Array.of(1, 7, 9, 14, 16, 22, 24, 29);
+const MASHRIQ_DATES = Array.of(4, 5, 12, 13, 19, 20, 27);
+const SHIMAL_DATES = Array.of(2, 3, 10, 11, 17, 18, 25, 26);
+
+function getDirectionInfo(day) {
+  if (MAGHRIB_DATES.includes(day)) return { dir: 'مغرب', title: 'رخ کی سمت: مغرب کی طرف', hint: 'خانہ کعبہ کی طرف رخ کر کے کھڑے ہوئے شخص کا چہرہ مغرب کی طرف ہے۔' };
+  if (MASHRIQ_DATES.includes(day)) return { dir: 'مشرق', title: 'رخ کی سمت: مشرق کی طرف', hint: 'خانہ کعبہ کی طرف رخ کرنے والے کی پشت (پیٹھ) پر مشرق کی سمت ہے۔' };
+  if (SHIMAL_DATES.includes(day)) return { dir: 'شمال', title: 'رخ کی سمت: شمال کی طرف', hint: 'خانہ کعبہ کی طرف رخ کرنے والے کے سیدھے (دائیں) ہاتھ کی طرف شمال کی سمت ہے۔' };
+  return { dir: 'جنوب', title: 'رخ کی سمت: جنوب کی طرف', hint: 'خانہ کعبہ کی طرف رخ کرنے والے کے الٹے (بائیں) ہاتھ کی طرف جنوب کی سمت ہے۔' };
+}
+
+function getFormattedDateTime() {
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const yyyy = d.getFullYear();
+  let h = d.getHours();
+  const min = String(d.getMinutes()).padStart(2, '0');
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12;
+  h = h ? h : 12;
+  const hh = String(h).padStart(2, '0');
+  return { dateStr: `${dd}/${mm}/${yyyy}`, timeStr: `${hh}:${min} ${ap}` };
+}
+let ummahat = Array.of(null, null, null, null);
+let currentStep = 0;
+let isAnimating = false;
+let currentDiagType = 'jismani';
+let currentDiagLabel = 'جسمانی مرض';
+let currentDiagDate = '';
+let currentDiagTime = '';
+let recFilter = 'all';
+
+function renderFigureHTML(arr) {
+  let html = '';
+  for (let i = 0; i < 4; i++) {
+    if (arr.at(i) === 1) {
+      html += '<div class="r-row"><span class="r-dot"></span></div>';
+    } else {
+      html += '<div class="r-row"><span class="r-line"></span></div>';
+    }
+  }
+  return html;
+}
+
+function drawUmm(idx) {
+  const pName = document.getElementById('diagPatientName').value.trim();
+  if (!pName) {
+    alert('براہِ کرم پہلے مریض کا نام لکھیں۔');
+    return;
+  }
+  if (isAnimating || idx !== currentStep) return;
+  isAnimating = true;
+  const figEl = document.getElementById(`ummFig${idx}`);
+
+  let ticks = 0;
+  const anim = setInterval(() => {
+    const temp = Array.of(
+      Math.random() < 0.5 ? 1 : 2,
+      Math.random() < 0.5 ? 1 : 2,
+      Math.random() < 0.5 ? 1 : 2,
+      Math.random() < 0.5 ? 1 : 2
+    );
+    figEl.innerHTML = renderFigureHTML(temp);
+    ticks++;
+    if (ticks >= 10) {
+      clearInterval(anim);
+      const finalArr = Array.of(
+        Math.random() < 0.5 ? 1 : 2,
+        Math.random() < 0.5 ? 1 : 2,
+        Math.random() < 0.5 ? 1 : 2,
+        Math.random() < 0.5 ? 1 : 2
+      );
+      ummahat[idx] = finalArr;
+      figEl.innerHTML = renderFigureHTML(finalArr);
+
+      const btn = document.getElementById(`stepBtn${idx}`);
+      btn.classList.remove('active-btn');
+      btn.classList.add('done-btn');
+
+      currentStep++;
+      isAnimating = false;
+
+      if (currentStep < 4) {
+        document.getElementById(`stepBtn${currentStep}`).classList.add('active-btn');
+      } else {
+        computeSixthHouse();
+      }
+    }
+  }, 60);
+}
+
+function computeSixthHouse() {
+  const sixthArr = Array.of(
+    ummahat.at(0).at(1),
+    ummahat.at(1).at(1),
+    ummahat.at(2).at(1),
+    ummahat.at(3).at(1)
+  );
+  const key = sixthArr.join(',');
+  document.getElementById('sixthFig').innerHTML = renderFigureHTML(sixthArr);
+
+  const dt = getFormattedDateTime();
+  currentDiagDate = dt.dateStr;
+  currentDiagTime = dt.timeStr;
+  document.getElementById('diagTimeStamp').textContent = `${dt.dateStr}  |  ${dt.timeStr}`;
+
+  const resEl = document.getElementById('diagResult');
+  const actBtn = document.getElementById('diagActionBtn');
+
+  if (key === '2,2,2,2') {
+    currentDiagType = 'jadu';
+    currentDiagLabel = 'جادو کے اثرات';
+    resEl.className = 'diag-res-box res-pos';
+    resEl.textContent = 'اس مریض پر جادو کے اثرات موجود ہیں — یہ طلسم استعمال کریں۔';
+    actBtn.textContent = 'نام و اعداد درج کریں ◄';
+  } else if (key === '2,1,1,2' || key === '1,1,1,1' || key === '2,1,2,2') {
+    currentDiagType = 'asrat';
+    currentDiagLabel = 'اثراتِ بد';
+    resEl.className = 'diag-res-box res-pos';
+    resEl.textContent = 'اس مریض پر اثراتِ بد ہیں — یہ طلسم استعمال کریں۔';
+    actBtn.textContent = 'نام و اعداد درج کریں ◄';
+  } else {
+    currentDiagType = 'jismani';
+    currentDiagLabel = 'جسمانی مرض';
+    resEl.className = 'diag-res-box res-med';
+    resEl.textContent = 'یہ جسمانی مرض ہے۔ کسی ماہر ڈاکٹر یا حکیم سے رجوع کریں، اور کثرت سے «یا سلامُ یا اللہُ» کا ورد کرتے رہیں۔';
+    actBtn.textContent = 'ریکارڈ محفوظ کریں ◄';
+  }
+}
+
+function handleDiagNext() {
+  if (currentStep === 4 && currentDiagType === 'jismani') {
+    savePatientRecord();
+  } else {
+    switchTab(3);
+  }
+}
+
+function resetDiag() {
+  if (isAnimating) return;
+  ummahat = Array.of(null, null, null, null);
+  currentStep = 0;
+  currentDiagType = 'jismani';
+  currentDiagLabel = 'جسمانی مرض';
+  currentDiagDate = '';
+  currentDiagTime = '';
+  for (let i = 0; i < 4; i++) {
+    const b = document.getElementById(`stepBtn${i}`);
+    b.classList.remove('done-btn', 'active-btn');
+    if (i === 0) b.classList.add('active-btn');
+    document.getElementById(`ummFig${i}`).innerHTML = '<span style="color:#aaa;font-weight:900">---</span>';
+  }
+  document.getElementById('sixthFig').innerHTML = '<span style="color:#aaa;font-weight:900">---</span>';
+  const resEl = document.getElementById('diagResult');
+  resEl.className = 'diag-res-box res-wait';
+  resEl.textContent = 'چاروں بٹن ترتیب وار دبانے کے بعد یہاں تشخیص ظاہر ہوگی۔';
+  document.getElementById('diagTimeStamp').textContent = '';
+  document.getElementById('diagActionBtn').textContent = 'نام و اعداد درج کریں ◄';
+}
+function initDates() {
+  const sel = document.getElementById('lunarDate');
+  for (let i = 1; i <= 30; i++) {
+    const opt = document.createElement('option');
+    opt.value = String(i);
+    opt.textContent = `${i} تاریخ`;
+    sel.appendChild(opt);
+  }
+}
+
+function updateDirection() {
+  const day = Number(document.getElementById('lunarDate').value);
+  const info = getDirectionInfo(day);
+  document.getElementById('dirMain').textContent = info.title;
+  document.getElementById('dirHint').textContent = info.hint;
+  document.getElementById('talismDir').textContent = `لکھنے کا رخ: ${info.dir}`;
+}
+
+function syncNameFromDiag() {
+  const val = document.getElementById('diagPatientName').value;
+  document.getElementById('patientName').value = val;
+  calcAll();
+}
+
+function syncNameFromAbjad() {
+  const val = document.getElementById('patientName').value;
+  document.getElementById('diagPatientName').value = val;
+  calcAll();
+}
+
+function calcAll() {
+  const rawName = document.getElementById('patientName').value;
+  let totalShafi = 0;
+  let totalQamari = 0;
+
+  for (const ch of rawName) {
+    if (ABJAD_MAP[ch]) {
+      totalShafi += ABJAD_MAP[ch].s;
+      totalQamari += ABJAD_MAP[ch].q;
+    }
+  }
+
+  document.getElementById('valShafi').textContent = String(totalShafi);
+  document.getElementById('valQamari').textContent = String(totalQamari);
+  document.getElementById('svgTopNums').textContent = String(totalShafi);
+  document.getElementById('svgBotNums').textContent = String(totalQamari);
+
+  const clean = rawName.trim();
+  document.getElementById('talismFor').textContent = clean ? `مریض: ${clean}` : 'مریض: ---';
+}
+
+function savePatientRecord() {
+  const cleanName = document.getElementById('patientName').value.trim() || document.getElementById('diagPatientName').value.trim();
+  if (!cleanName) {
+    alert('براہِ کرم پہلے مریض کا نام درج کریں۔');
+    return;
+  }
+  const shafi = document.getElementById('valShafi').textContent;
+  const qamari = document.getElementById('valQamari').textContent;
+  const dateVal = document.getElementById('lunarDate').value;
+  const dirInfo = getDirectionInfo(Number(dateVal));
+  const dt = getFormattedDateTime();
+
+  const records = JSON.parse(localStorage.getItem('talism_shifa_records') || '[]');
+  records.unshift({
+    id: Date.now(),
+    name: cleanName,
+    shafi: shafi,
+    qamari: qamari,
+    lunarDate: dateVal,
+    dir: dirInfo.dir,
+    diagType: currentDiagType,
+    diagLabel: currentDiagLabel,
+    savedDate: currentDiagDate || dt.dateStr,
+    savedTime: currentDiagTime || dt.timeStr
+  });
+  localStorage.setItem('talism_shifa_records', JSON.stringify(records));
+  renderRecords();
+  switchTab(6);
+}
+
+function setRecFilter(f) {
+  recFilter = f;
+  document.getElementById('fBtnAll').classList.toggle('active', f === 'all');
+  document.getElementById('fBtnJadu').classList.toggle('active', f === 'jadu');
+  document.getElementById('fBtnAsrat').classList.toggle('active', f === 'asrat');
+  document.getElementById('fBtnJismani').classList.toggle('active', f === 'jismani');
+  renderRecords();
+}
+
+function renderRecords() {
+  const listEl = document.getElementById('recordsList');
+  const q = document.getElementById('recSearchInp').value.trim().toLowerCase();
+  const records = JSON.parse(localStorage.getItem('talism_shifa_records') || '[]');
+
+  const filtered = records.filter(r => {
+    const matchTab = (recFilter === 'all') || (r.diagType === recFilter);
+    const matchText = !q || r.name.toLowerCase().includes(q) || (r.savedDate && r.savedDate.includes(q));
+    return matchTab && matchText;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = '<div style="text-align:center;padding:20px;font-weight:900;color:#666">کوئی ریکارڈ موجود نہیں ہے۔</div>';
+    return;
+  }
+
+  listEl.innerHTML = '';
+  filtered.forEach(r => {
+    const badgeColor = r.diagType === 'jadu' ? '#c62828' : (r.diagType === 'asrat' ? '#ef6c00' : '#1565c0');
+    const item = document.createElement('div');
+    item.className = 'rec-item';
+    item.innerHTML = `
+      <div class="rec-info">
+        <div class="rec-name">${r.name} <span style="font-size:10.5px;color:#fff;background:${badgeColor};padding:1px 6px;border-radius:4px;margin-right:4px">${r.diagLabel}</span></div>
+        <div class="rec-meta" style="direction:ltr;text-align:right">${r.savedDate || ''} | ${r.savedTime || ''}</div>
+        <div class="rec-meta">شافی: <span style="color:#1565c0">${r.shafi}</span> | قمری: ${r.qamari} | رخ: ${r.dir} (${r.lunarDate} تاریخ)</div>
+      </div>
+      <div class="rec-btns">
+        ${r.diagType !== 'jismani' ? `<button class="r-open" onclick="openRecord(${r.id})">طلسم</button>` : ''}
+        <button class="r-del" onclick="deleteRecord(${r.id})">حذف</button>
+      </div>
+    `;
+    listEl.appendChild(item);
+  });
+}
+
+function openRecord(id) {
+  const records = JSON.parse(localStorage.getItem('talism_shifa_records') || '[]');
+  const found = records.find(r => r.id === id);
+  if (!found) return;
+  document.getElementById('patientName').value = found.name;
+  document.getElementById('diagPatientName').value = found.name;
+  document.getElementById('lunarDate').value = found.lunarDate;
+  updateDirection();
+  calcAll();
+  switchTab(4);
+}
+
+function deleteRecord(id) {
+  let records = JSON.parse(localStorage.getItem('talism_shifa_records') || '[]');
+  records = records.filter(r => r.id !== id);
+  localStorage.setItem('talism_shifa_records', JSON.stringify(records));
+  renderRecords();
+}
+
+function exportBackup() {
+  const data = localStorage.getItem('talism_shifa_records') || '[]';
+  if (data === '[]') {
+    alert('بیک اپ کے لیے کوئی ریکارڈ موجود نہیں ہے۔');
+    return;
+  }
+  const blob = new Blob([data], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Talism_Shifa_Backup.json';
+  a.click();
+}
+
+function importBackup(inp) {
+  const file = inp.files;
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (Array.isArray(parsed)) {
+        localStorage.setItem('talism_shifa_records', JSON.stringify(parsed));
+        renderRecords();
+        alert('بیک اپ کامیابی سے ریسٹور ہو گیا ہے!');
+      } else {
+        alert('غلط بیک اپ فائل ہے۔');
+      }
+    } catch (err) {
+      alert('فائل پڑھنے میں خرابی پیش آئی۔');
+    }
+    inp.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function switchTab(num) {
+  for (let i = 1; i <= 6; i++) {
+    document.getElementById(`view-${i}`).classList.toggle('hidden', i !== num);
+    document.getElementById(`tabBtn${i}`).classList.toggle('active', i === num);
+  }
+  if (num === 6) renderRecords();
+}
+
+function checkForbiddenTime() {
+  const now = new Date();
+  const h = now.getHours();
+  const isForbidden = (h === 11 || h === 12);
+  document.getElementById('banAlert').classList.toggle('hidden', !isForbidden);
+}
+
+initDates();
+updateDirection();
+calcAll();
+renderRecords();
+checkForbiddenTime();
+setInterval(checkForbiddenTime, 15000);
+</script>
+</body>
+</html>
