@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>آسان کوڈ کٹر</title>
+<meta name="tool-badge" content="مکمل آف لائن">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: #f5f4ea;
+    color: #1b2e1e;
+    padding: 12px;
+    max-width: 720px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-header {
+    background: #14532d;
+    color: #ffffff;
+    text-align: center;
+    padding: 14px 10px;
+    border-radius: 12px;
+    border: 2.5px solid #eab308;
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  }
+  .main-card {
+    background: #ffffff;
+    border: 2px solid #854d0e;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    margin-bottom: 14px;
+  }
+  .code-input {
+    width: 100%;
+    height: 185px;
+    border: 2px solid #6b7280;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    font-family: Consolas, monospace;
+    direction: ltr;
+    text-align: left;
+    outline: none;
+    resize: vertical;
+    background: #fafafa;
+  }
+  .code-input::placeholder {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 16px;
+    color: #6b7280;
+  }
+  .code-input:focus {
+    border-color: #15803d;
+    background: #ffffff;
+  }
+  .controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .controls-label {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1f2937;
+  }
+  .parts-input {
+    width: 110px;
+    padding: 8px 10px;
+    font-size: 22px;
+    font-weight: 900;
+    text-align: center;
+    border: 2px solid #374151;
+    border-radius: 10px;
+    outline: none;
+    direction: ltr;
+    background: #ffffff;
+  }
+  .parts-input:focus {
+    border-color: #15803d;
+  }
+  .btn-row {
+    display: flex;
+    gap: 10px;
+  }
+  .btn-cut {
+    flex: 2;
+    background: #15803d;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 10px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-cut:active {
+    background: #14532d;
+    transform: scale(0.98);
+  }
+  .btn-clear {
+    flex: 1;
+    background: #b91c1c;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 10px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-clear:active {
+    background: #991b1b;
+    transform: scale(0.98);
+  }
+  .status-msg {
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    color: #b91c1c;
+    margin-top: 10px;
+    display: none;
+  }
+  .results-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .part-card {
+    background: #ffffff;
+    border: 2px solid #15803d;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .part-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #d1d5db;
+  }
+  .part-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #14532d;
+  }
+  .part-info {
+    font-size: 13px;
+    font-weight: bold;
+    color: #4b5563;
+  }
+  .part-box {
+    width: 100%;
+    height: 110px;
+    border: 1.5px solid #9ca3af;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 12.5px;
+    font-family: Consolas, monospace;
+    direction: ltr;
+    text-align: left;
+    background: #f9fafb;
+    resize: none;
+    margin-bottom: 8px;
+    outline: none;
+  }
+  .btn-copy {
+    width: 100%;
+    background: #0f766e;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-copy.copied {
+    background: #15803d;
+  }
+  .footer-box {
+    margin-top: auto;
+    background: #ffffff;
+    border: 1.5px solid #14532d;
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-align: center;
+  }
+  .footer-name {
+    font-size: 17px;
+    font-weight: 900;
+    color: #14532d;
+  }
+  .footer-phone {
+    font-size: 13px;
+    font-weight: bold;
+    color: #991b1b;
+    direction: ltr;
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-header">آسان کوڈ کٹر (مکمل آف لائن)</div>
+
+  <div class="main-card">
+    <textarea id="sourceCode" class="code-input" placeholder="... یہاں اپنا پورا کوڈ پیسٹ کریں"></textarea>
+
+    <div class="controls-row">
+      <label class="controls-label" for="partsCount">کتنے ٹکڑے کرنے ہیں؟</label>
+      <input type="text" id="partsCount" class="parts-input" inputmode="numeric" value="3">
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-cut" onclick="splitCode()">کوڈ کے ٹکڑے کریں</button>
+      <button type="button" class="btn-clear" onclick="clearAll()">صاف کریں</button>
+    </div>
+
+    <div id="statusMsg" class="status-msg"></div>
+  </div>
+
+  <div id="resultsContainer" class="results-wrap"></div>
+
+  <div class="footer-box">
+    <div class="footer-name">سید اعجاز قادری</div>
+    <div class="footer-phone">923453232879</div>
+  </div>
+
+<script>
+function normalizeDigits(str) {
+  const map = {
+    '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
+    '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
+    '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
+    '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'
+  };
+  return str.replace(/[۰-۹٠-٩]/g, d => map[d] || d);
+}
+
+function showStatus(msg) {
+  const el = document.getElementById("statusMsg");
+  el.innerText = msg;
+  el.style.display = "block";
+}
+
+function hideStatus() {
+  const el = document.getElementById("statusMsg");
+  el.style.display = "none";
+}
+
+function splitCode() {
+  hideStatus();
+  const rawCode = document.getElementById("sourceCode").value;
+  if (!rawCode.trim()) {
+    showStatus("براہ کرم پہلے خانے میں کوڈ پیسٹ کریں۔");
+    return;
+  }
+
+  const rawParts = normalizeDigits(document.getElementById("partsCount").value.trim());
+  const numParts = parseInt(rawParts, 10);
+
+  if (isNaN(numParts) || numParts < 2 || numParts > 100) {
+    showStatus("براہ کرم ٹکڑوں کی تعداد 2 سے 100 کے درمیان لکھیں۔");
+    return;
+  }
+
+  const lines = rawCode.split(/\r?\n/);
+  const container = document.getElementById("resultsContainer");
+  container.innerHTML = "";
+
+  let chunks = [];
+  if (lines.length >= numParts) {
+    const baseSize = Math.floor(lines.length / numParts);
+    const remainder = lines.length % numParts;
+    let start = 0;
+    for (let i = 0; i < numParts; i++) {
+      const extra = i < remainder ? 1 : 0;
+      const end = start + baseSize + extra;
+      chunks.push(lines.slice(start, end).join("\n"));
+      start = end;
+    }
+  } else {
+    const baseLen = Math.floor(rawCode.length / numParts);
+    const remainder = rawCode.length % numParts;
+    let start = 0;
+    for (let i = 0; i < numParts; i++) {
+      const extra = i < remainder ? 1 : 0;
+      const end = start + baseLen + extra;
+      chunks.push(rawCode.slice(start, end));
+      start = end;
+    }
+  }
+
+  chunks.forEach((chunkText, idx) => {
+    const partNum = idx + 1;
+    const lineCount = chunkText.split(/\r?\n/).length;
+
+    const card = document.createElement("div");
+    card.className = "part-card";
+
+    const header = document.createElement("div");
+    header.className = "part-header";
+    header.innerHTML = `<span class="part-title">حصہ نمبر ${partNum} از ${numParts}</span><span class="part-info">سطریں: ${lineCount}</span>`;
+
+    const box = document.createElement("textarea");
+    box.className = "part-box";
+    box.readOnly = true;
+    box.value = chunkText;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-copy";
+    btn.innerText = `حصہ نمبر ${partNum} کاپی کریں`;
+    btn.onclick = function() {
+      copyChunk(box, btn, partNum);
+    };
+
+    card.appendChild(header);
+    card.appendChild(box);
+    card.appendChild(btn);
+    container.appendChild(card);
+  });
+
+  container.scrollIntoView({ behavior: "smooth" });
+}
+
+function copyChunk(textareaEl, btnEl, partNum) {
+  textareaEl.select();
+  textareaEl.setSelectionRange(0, 999999);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(textareaEl.value).then(() => {
+      markCopied(btnEl, partNum);
+    }).catch(() => {
+      document.execCommand("copy");
+      markCopied(btnEl, partNum);
+    });
+  } else {
+    document.execCommand("copy");
+    markCopied(btnEl, partNum);
+  }
+}
+
+function markCopied(btnEl, partNum) {
+  btnEl.classList.add("copied");
+  btnEl.innerText = `حصہ نمبر ${partNum} کاپی ہو گیا ✓`;
+  setTimeout(() => {
+    btnEl.classList.remove("copied");
+    btnEl.innerText = `حصہ نمبر ${partNum} کاپی کریں`;
+  }, 2000);
+}
+
+function clearAll() {
+  hideStatus();
+  document.getElementById("sourceCode").value = "";
+  document.getElementById("resultsContainer").innerHTML = "";
+}
+</script>
+</body>
+</html>
