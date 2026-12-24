@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>سمتِ نقش / عمل</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  background: #f2f4f3;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  background: #ffffff;
+  text-align: center;
+  padding: 3px 6px;
+  border-bottom: 2px solid #0b6e35;
+  flex-shrink: 0;
+}
+.bismillah {
+  color: #0b6e35;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.app-title {
+  color: #c61a1a;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #0b6e35;
+  flex-shrink: 0;
+}
+.tab-btn {
+  padding: 6px 2px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: #0b6e35;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 900;
+  text-align: center;
+  cursor: pointer;
+}
+.tab-btn.reg-row {
+  background: #084d25;
+}
+.tab-btn.active {
+  background: #ffd54f;
+  color: #000000;
+}
+.main-area {
+  flex: 1;
+  padding: 5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.tab-content {
+  display: none;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  overflow: hidden;
+}
+.tab-content.active {
+  display: flex;
+}
+.home-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 5px;
+}
+.red-notice {
+  background: #fff0f0;
+  border: 1.5px solid #d32f2f;
+  color: #b71c1c;
+  font-size: 11.5px;
+  font-weight: 900;
+  text-align: center;
+  padding: 4px 5px;
+  border-radius: 8px;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+.four-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+  flex: 1.4;
+}
+.stat-card {
+  background: #ffffff;
+  border: 2px solid #0b6e35;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 3px;
+}
+.stat-label {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #333;
+  margin-bottom: 2px;
+}
+.stat-val {
+  font-size: 27px;
+  font-weight: 900;
+  color: #c61a1a;
+  line-height: 1.1;
+}
+.stat-val.mid-text {
+  font-size: 18px;
+  color: #0b6e35;
+}
+.stat-val.day-text {
+  font-size: 24px;
+  color: #1e293b;
+}
+.green-br {
+  color: #0b6e35;
+  font-weight: 900;
+}
+.qibla-box {
+  background: #e8f5e9;
+  border: 2px solid #0b6e35;
+  border-radius: 10px;
+  padding: 5px 8px;
+  text-align: center;
+  flex: 0.75;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.qibla-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #0b6e35;
+  margin-bottom: 2px;
+}
+.qibla-desc {
+  font-size: 14px;
+  font-weight: 900;
+  color: #111;
+  line-height: 1.25;
+}
+.cal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  background: #fff;
+  border: 1.5px solid #0b6e35;
+  border-radius: 8px;
+  padding: 5px 7px;
+  margin-bottom: 5px;
+  flex-shrink: 0;
+}
+.cal-top label {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #0b6e35;
+}
+.cal-top input {
+  padding: 4px 6px;
+  border: 1.5px solid #64748b;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.cal-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  gap: 3px;
+  overflow: hidden;
+}
+.cal-cell {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.cal-cell.today-hi {
+  background: #ffd54f;
+  border: 2px solid #c61a1a;
+  color: #000;
+}
+.cal-hijri {
+  background: #0b6e35;
+  color: #fff;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 11px;
+  font-weight: 900;
+}
+.chart-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 4px;
+}
+.dir-row {
+  background: #fff;
+  border: 1.5px solid #0b6e35;
+  border-radius: 8px;
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+.dir-head {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #c61a1a;
+  margin-bottom: 1px;
+}
+.dir-nums {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #111;
+  direction: ltr;
+  text-align: right;
+}
+.rules-box {
+  background: #fffde7;
+  border: 1.5px solid #f59e0b;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #111;
+}
+.cards-grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 4px;
+}
+.amal-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 3px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.amal-card:active {
+  background: #f0fdf4;
+  border-color: #0b6e35;
+}
+.card-top-name {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #0b6e35;
+  text-align: center;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.15;
+}
+.card-mid-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+}
+.card-mid-num {
+  font-size: 16px;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1;
+}
+.nagha-tag {
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.nagha-tag.ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+.card-bars-col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 2px;
+}
+.bar-rem {
+  width: 100%;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 11.5px;
+  font-weight: 900;
+  text-align: center;
+  padding: 1px 2px;
+  border-radius: 4px;
+  line-height: 1.15;
+}
+.bar-pct {
+  width: 100%;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 11.5px;
+  font-weight: 900;
+  text-align: center;
+  padding: 1px 2px;
+  border-radius: 4px;
+  line-height: 1.15;
+}
+.rec-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 5px;
+}
+.search-row {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.search-row input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1.5px solid #0b6e35;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  background: #fff;
+}
+.rec-list {
+  flex: 1;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+.rec-item {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 5px 3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+}
+.backup-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.btn-action {
+  padding: 7px 4px;
+  border: none;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+  color: #fff;
+  background: #0b6e35;
+}
+.btn-action.red {
+  background: #c61a1a;
+}
+.btn-action.amber {
+  background: #d97706;
+}
+.btn-action.blue {
+  background: #1d4ed8;
+}
+.footer {
+  background: #ffffff;
+  border-top: 2.5px solid #0b6e35;
+  padding: 5px 6px;
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.f-box-side {
+  background: #f0fdf4;
+  border: 1.5px solid #0b6e35;
+  border-radius: 8px;
+  padding: 4px 2px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: #0b6e35;
+  line-height: 1.15;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.f-box-side.left-date {
+  background: #fff8e1;
+  border-color: #d97706;
+  color: #92400e;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.f-mid {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 4px 4px;
+  text-align: center;
+  line-height: 1.2;
+}
+.f-mid .fname {
+  color: #111111;
+  font-size: 16px;
+  font-weight: 900;
+}
+.f-mid .fnum {
+  color: #c61a1a;
+  font-size: 15px;
+  font-weight: 900;
+}
+.f-mid .fwa {
+  color: #0b6e35;
+  font-size: 12px;
+  font-weight: 900;
+}
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.modal-bg.open {
+  display: flex;
+}
+.modal-card {
+  background: #fff;
+  width: 100%;
+  max-width: 360px;
+  border-radius: 12px;
+  border: 2px solid #0b6e35;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.modal-head {
+  font-size: 16px;
+  font-weight: 900;
+  color: #c61a1a;
+  text-align: center;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 4px;
+}
+.m-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.m-field label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #334155;
+}
+.m-field input {
+  padding: 6px 8px;
+  border: 1.5px solid #64748b;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.m-info-box {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #1e293b;
+}
+.m-btns-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.m-btns-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 5px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+  <div class="app-title">سمتِ نقش / عمل</div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="openTab(0)">آج کی سمت</button>
+  <button class="tab-btn" onclick="openTab(1)">قمری کیلنڈر</button>
+  <button class="tab-btn" onclick="openTab(2)">سمت چارٹ</button>
+  <button class="tab-btn" onclick="openTab(3)">ریکارڈ</button>
+  <button class="tab-btn reg-row" onclick="openTab(4)">رجسٹر 1</button>
+  <button class="tab-btn reg-row" onclick="openTab(5)">رجسٹر 2</button>
+  <button class="tab-btn reg-row" onclick="openTab(6)">رجسٹر 3</button>
+  <button class="tab-btn reg-row" onclick="openTab(7)">رجسٹر 4</button>
+</div>
+
+<div class="main-area">
+
+  <!-- ٹیب 1: آج کی سمت (4 کارڈز) -->
+  <div class="tab-content active" id="tab0">
+    <div class="home-wrap">
+      <div class="red-notice">
+        نوٹ: اس ایپ میں روزانہ شام 6:00 بجے خودکار (آٹومیٹک) قمری تاریخ اور سمت تبدیل ہو جاتی ہے۔
+      </div>
+      <div class="four-grid">
+        <div class="stat-card">
+          <div class="stat-label">آج چاند کی تاریخ</div>
+          <div class="stat-val" id="homeHijri"><span class="green-br">(</span> -- <span class="green-br">)</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">سمتِ رجال الغیب</div>
+          <div class="stat-val" id="homeDir">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">آج انگریزی تاریخ</div>
+          <div class="stat-val mid-text" id="homeEngDate">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">آج کا دن</div>
+          <div class="stat-val day-text" id="homeDayName">--</div>
+        </div>
+      </div>
+      <div class="qibla-box">
+        <div class="qibla-title">نقش لکھنے یا عمل کرنے کا رخ</div>
+        <div class="qibla-desc" id="homeQiblaText">براہِ کرم قمری کیلنڈر ٹیب میں یکم چاند کی انگریزی تاریخ سیٹ کریں۔</div>
+      </div>
+    </div>
+  </div>
+  <!-- ٹیب 2: قمری کیلنڈر -->
+  <div class="tab-content" id="tab1">
+    <div class="cal-top" style="flex-direction:column; gap:4px; padding:5px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; width:100%; gap:5px;">
+        <label for="firstMoonInput" style="font-size:12.5px; font-weight:900; color:#0b6e35;">یکم چاند کی تاریخ:</label>
+        <input type="date" id="firstMoonInput" onchange="onFirstMoonChange()" style="flex:1; max-width:165px;">
+      </div>
+      <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:5px; width:100%;">
+        <select id="hijriMonthSelect" onchange="saveHijriMeta()" style="padding:4px 6px; border:1.5px solid #0b6e35; border-radius:6px; font-size:13.5px; font-weight:900; color:#c61a1a; background:#fff8e1; text-align:center;">
+          <option value="محرم">محرم</option>
+          <option value="صفر">صفر</option>
+          <option value="ربیع الاول">ربیع الاول</option>
+          <option value="ربیع الثانی">ربیع الثانی</option>
+          <option value="جمادی الاولیٰ">جمادی الاولیٰ</option>
+          <option value="جمادی الثانی">جمادی الثانی</option>
+          <option value="رجب">رجب</option>
+          <option value="شعبان">شعبان</option>
+          <option value="رمضان">رمضان</option>
+          <option value="شوال">شوال</option>
+          <option value="ذوالقعدہ">ذوالقعدہ</option>
+          <option value="ذوالحجہ">ذوالحجہ</option>
+        </select>
+        <select id="hijriYearSelect" onchange="saveHijriMeta()" style="padding:4px 6px; border:1.5px solid #0b6e35; border-radius:6px; font-size:13.5px; font-weight:900; color:#0b6e35; background:#f0fdf4; text-align:center;"></select>
+      </div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+
+  <!-- ٹیب 3: سمت چارٹ (4 رنگین کالم اوپر سے نیچے) -->
+  <div class="tab-content" id="tab2">
+    <div class="chart-wrap" style="gap:5px;">
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; flex:1; overflow:hidden;">
+        
+        <div style="background:#fff; border:2px solid #0b6e35; border-radius:8px; display:flex; flex-direction:column; overflow:hidden;">
+          <div style="background:#0b6e35; color:#fff; font-size:14.5px; font-weight:900; text-align:center; padding:4px 2px;">مغرب</div>
+          <div style="flex:1; display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; font-size:15px; font-weight:900; color:#0b6e35;">
+            <span>1</span><span>7</span><span>9</span><span>14</span><span>16</span><span>22</span><span>24</span><span>29</span>
+          </div>
+        </div>
+
+        <div style="background:#fff; border:2px solid #c61a1a; border-radius:8px; display:flex; flex-direction:column; overflow:hidden;">
+          <div style="background:#c61a1a; color:#fff; font-size:14.5px; font-weight:900; text-align:center; padding:4px 2px;">مشرق</div>
+          <div style="flex:1; display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; font-size:15px; font-weight:900; color:#c61a1a;">
+            <span>4</span><span>5</span><span>12</span><span>13</span><span>19</span><span>20</span><span>27</span>
+          </div>
+        </div>
+
+        <div style="background:#fff; border:2px solid #1d4ed8; border-radius:8px; display:flex; flex-direction:column; overflow:hidden;">
+          <div style="background:#1d4ed8; color:#fff; font-size:14.5px; font-weight:900; text-align:center; padding:4px 2px;">شمال</div>
+          <div style="flex:1; display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; font-size:15px; font-weight:900; color:#1d4ed8;">
+            <span>2</span><span>3</span><span>10</span><span>11</span><span>17</span><span>18</span><span>25</span><span>26</span>
+          </div>
+        </div>
+
+        <div style="background:#fff; border:2px solid #b45309; border-radius:8px; display:flex; flex-direction:column; overflow:hidden;">
+          <div style="background:#b45309; color:#fff; font-size:14.5px; font-weight:900; text-align:center; padding:4px 2px;">جنوب</div>
+          <div style="flex:1; display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; font-size:15px; font-weight:900; color:#b45309;">
+            <span>6</span><span>8</span><span>15</span><span>21</span><span>23</span><span>28</span><span>30</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="rules-box" style="flex-shrink:0;">
+        <strong>سمت پہچاننے کا آسان اصول (قبلہ کے لحاظ سے):</strong><br>
+        1. خانہ کعبہ (قبلہ) کی طرف منہ کریں تو آپ کا چہرہ <b>مغرب</b> کی طرف ہے۔<br>
+        2. آپ کی پشت (پیٹھ) کی طرف <b>مشرق</b> کی سمت ہے۔<br>
+        3. آپ کے سیدھے (دائیں) ہاتھ کی طرف <b>شمال</b> کی سمت ہے۔<br>
+        4. آپ کے الٹے (بائیں) ہاتھ کی طرف <b>جنوب</b> کی سمت ہے۔
+      </div>
+    </div>
+  </div>
+
+  <!-- ٹیب 4: محفوظ ریکارڈ -->
+  <div class="tab-content" id="tab3">
+    <div class="rec-wrap">
+      <div class="search-row">
+        <input type="text" id="searchText" placeholder="عمل کا نام تلاش کریں..." oninput="renderHistory()">
+        <input type="date" id="searchDate" onchange="renderHistory()">
+      </div>
+      <div class="rec-list" id="historyList"></div>
+      <div class="backup-row">
+        <button class="btn-action" onclick="exportBackup()">بیک اپ محفوظ کریں</button>
+        <button class="btn-action red" onclick="document.getElementById('restoreFile').click()">بیک اپ بحال کریں</button>
+        <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="importBackup(event)">
+      </div>
+    </div>
+  </div>
+
+  <!-- ٹیب 5 تا 8: رجسٹر 1 تا 4 -->
+  <div class="tab-content" id="tab4"><div class="cards-grid" id="gridPart1"></div></div>
+  <div class="tab-content" id="tab5"><div class="cards-grid" id="gridPart2"></div></div>
+  <div class="tab-content" id="tab6"><div class="cards-grid" id="gridPart3"></div></div>
+  <div class="tab-content" id="tab7"><div class="cards-grid" id="gridPart4"></div></div>
+
+</div>
+
+<!-- پاپ اپ ونڈو -->
+<div class="modal-bg" id="cardModal">
+  <div class="modal-card">
+    <div class="modal-head" id="modalTitle">خانہ نمبر 1</div>
+
+    <div id="setupSection" style="display:none; flex-direction:column; gap:6px;">
+      <div class="m-field">
+        <label>عمل یا نقش کا نام / نشانی (مثلاً 786):</label>
+        <input type="text" id="mName" placeholder="عمل یا نقش کا نام لکھیں">
+      </div>
+      <div class="m-field">
+        <label>کل مقررہ تعداد / ہدف (مثلاً 1500 یا 125000):</label>
+        <input type="number" id="mTarget" placeholder="کل تعداد درج کریں">
+      </div>
+      <div class="m-field">
+        <label>روزانہ کی مقررہ تعداد (مثلاً 1 یا 50):</label>
+        <input type="number" id="mDaily" placeholder="روزانہ کی تعداد درج کریں">
+      </div>
+      <div class="m-field">
+        <label>شروع کرنے کی تاریخ:</label>
+        <input type="date" id="mStartDate">
+      </div>
+      <div class="m-btns-2">
+        <button class="btn-action" onclick="saveCardSetup()">عمل فکس کریں</button>
+        <button class="btn-action red" onclick="closeModal()">بند کریں</button>
+      </div>
+    </div>
+
+    <div id="attendSection" style="display:none; flex-direction:column; gap:6px;">
+      <div class="m-info-box" id="mSummaryBox"></div>
+      <button class="btn-action" style="font-size:15px; padding:10px;" onclick="markTodayPresent()">آج کی حاضری لگائیں (مکمل)</button>
+      <div class="m-field">
+        <label>اگر ناغہ ہوا ہو تو کتنے دن کا ناغہ پورا کرنا ہے؟ (دن لکھیں):</label>
+        <div style="display:flex; gap:5px;">
+          <input type="number" id="mQazaDays" placeholder="مثلاً 2 یا 5 دن" style="flex:1;">
+          <button class="btn-action blue" style="padding:0 12px;" onclick="markQazaDays()">ناغہ پورا کریں</button>
+        </div>
+      </div>
+      <div class="m-btns-3">
+        <button class="btn-action blue" onclick="switchToEditMode()">سیٹنگ بدلیں</button>
+        <button class="btn-action amber" onclick="resetSingleCard()">ریسیٹ کریں</button>
+        <button class="btn-action red" onclick="closeModal()">بند کریں</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <div class="f-box-side">پیشکش<br>و<br>ترتیب</div>
+  <div class="f-mid">
+    <div class="fname">سید اعجاز قادری</div>
+    <div class="fnum">923453232879</div>
+    <div class="fwa">[ صرف واٹس ایپ پر رابطہ کریں ]</div>
+  </div>
+  <div class="f-box-side left-date" id="footerDate">نومبر<br>2026</div>
+</div>
+<script>
+const DIR_DATA = {
+  maghrib: {
+    name: "مغرب",
+    daysStr: "1,7,9,14,16,22,24,29",
+    qibla: "آج مغرب کی طرف منہ کر کے نقش لکھیں (یعنی خانہ کعبہ / قبلہ کی طرف رخ کر کے بیٹھیں)۔"
+  },
+  mashriq: {
+    name: "مشرق",
+    daysStr: "4,5,12,13,19,20,27",
+    qibla: "آج مشرق کی طرف منہ کر کے نقش لکھیں (یعنی خانہ کعبہ کی طرف پشت / پیٹھ کر کے بیٹھیں)۔"
+  },
+  shumal: {
+    name: "شمال",
+    daysStr: "2,3,10,11,17,18,25,26",
+    qibla: "آج شمال کی طرف منہ کر کے نقش لکھیں (یعنی خانہ کعبہ کی طرف رخ کریں تو آپ کے سیدھے ہاتھ کی طرف)۔"
+  },
+  junoob: {
+    name: "جنوب",
+    daysStr: "6,8,15,21,23,28,30",
+    qibla: "آج جنوب کی طرف منہ کر کے نقش لکھیں (یعنی خانہ کعبہ کی طرف رخ کریں تو آپ کے الٹے ہاتھ کی طرف)۔"
+  }
+};
+
+const URDU_DAYS = new Array("اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ");
+const URDU_MONTHS = new Array("جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر");
+const HIJRI_MONTHS_LIST = new Array("محرم", "صفر", "ربیع الاول", "ربیع الثانی", "جمادی الاولیٰ", "جمادی الثانی", "رجب", "شعبان", "رمضان", "شوال", "ذوالقعدہ", "ذوالحجہ");
+
+let appState = {
+  firstMoon: "",
+  hijriMonth: "جمادی الثانی",
+  hijriYear: "1448",
+  cards: new Array(),
+  history: new Array()
+};
+
+let activeCardIndex = 0;
+
+function populateHijriYears() {
+  const ySel = document.getElementById("hijriYearSelect");
+  if (!ySel) return;
+  ySel.innerHTML = "";
+  for (let y = 1401; y <= 1499; y++) {
+    const opt = document.createElement("option");
+    opt.value = String(y);
+    opt.textContent = `${y} ہجری`;
+    ySel.appendChild(opt);
+  }
+}
+
+function autoDetectHijriFromDate(dObj) {
+  try {
+    const fmt = new Intl.DateTimeFormat("en-TN-u-ca-islamic", { month: "numeric", year: "numeric" });
+    const parts = fmt.formatToParts(dObj);
+    let mVal = 1;
+    let yVal = 1448;
+    parts.forEach(p => {
+      if (p.type === "month") mVal = parseInt(p.value, 10);
+      if (p.type === "year") yVal = parseInt(p.value, 10);
+    });
+    if (mVal >= 1 && mVal <= 12) {
+      appState.hijriMonth = HIJRI_MONTHS_LIST.at(mVal - 1);
+    }
+    if (yVal >= 1401 && yVal <= 1499) {
+      appState.hijriYear = String(yVal);
+    }
+  } catch (e) {}
+}
+
+function initData() {
+  populateHijriYears();
+  const saved = localStorage.getItem("samt_naqsh_amal_v3");
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      appState = Object.assign(appState, parsed);
+    } catch (e) {}
+  }
+  if (appState.hijriMonth === "جمادی الثانیہ") {
+    appState.hijriMonth = "جمادی الثانی";
+  }
+  if (!appState.cards) appState.cards = new Array();
+  while (appState.cards.length < 48) {
+    appState.cards.push({
+      id: appState.cards.length + 1,
+      name: "",
+      target: 0,
+      daily: 0,
+      startDate: "",
+      done: 0,
+      daysCompleted: 0
+    });
+  }
+  if (!appState.history) appState.history = new Array();
+  if (appState.firstMoon) {
+    document.getElementById("firstMoonInput").value = appState.firstMoon;
+  }
+  document.getElementById("hijriMonthSelect").value = appState.hijriMonth || "جمادی الثانی";
+  document.getElementById("hijriYearSelect").value = appState.hijriYear || "1448";
+}
+
+function saveState() {
+  localStorage.setItem("samt_naqsh_amal_v3", JSON.stringify(appState));
+}
+
+function parseYMD(str) {
+  const p = str.split("-");
+  return new Date(Number(p.at(0)), Number(p.at(1)) - 1, Number(p.at(2)));
+}
+
+function getEffectiveDateObj() {
+  const now = new Date();
+  const effective = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (now.getHours() >= 18) {
+    effective.setDate(effective.getDate() + 1);
+  }
+  return effective;
+}
+
+function formatDateStr(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function formatUrduFullDate(d) {
+  return `${d.getDate()} ${URDU_MONTHS.at(d.getMonth())} ${d.getFullYear()} (${URDU_DAYS.at(d.getDay())})`;
+}
+
+function getDirForHijri(hDay) {
+  const targetStr = String(hDay);
+  for (let key in DIR_DATA) {
+    const arr = DIR_DATA[key].daysStr.split(",");
+    if (arr.includes(targetStr)) {
+      return DIR_DATA[key];
+    }
+  }
+  return null;
+}
+
+function updateCalendarAndHome() {
+  const now = new Date();
+  document.getElementById("footerDate").innerHTML = `${URDU_MONTHS.at(now.getMonth())}<br>${now.getFullYear()}`;
+
+  const effDate = getEffectiveDateObj();
+  const effStr = formatDateStr(effDate);
+  const grid = document.getElementById("calGrid");
+  grid.innerHTML = "";
+
+  document.getElementById("homeEngDate").textContent = `${effDate.getDate()} ${URDU_MONTHS.at(effDate.getMonth())} ${effDate.getFullYear()}`;
+  document.getElementById("homeDayName").textContent = URDU_DAYS.at(effDate.getDay());
+
+  let currentHijri = null;
+
+  if (appState.firstMoon) {
+    const startObj = parseYMD(appState.firstMoon);
+
+    for (let i = 0; i < 30; i++) {
+      const d = new Date(startObj.getFullYear(), startObj.getMonth(), startObj.getDate() + i);
+      const dStr = formatDateStr(d);
+      const hNum = i + 1;
+      const isToday = (dStr === effStr);
+      if (isToday) currentHijri = hNum;
+
+      const cell = document.createElement("div");
+      cell.className = "cal-cell" + (isToday ? " today-hi" : "");
+      cell.innerHTML = `<span class="cal-hijri">${hNum}</span><span>${d.getDate()}/${d.getMonth()+1}</span><span>${URDU_DAYS.at(d.getDay())}</span>`;
+      grid.appendChild(cell);
+    }
+  }
+
+  const hijriEl = document.getElementById("homeHijri");
+  const dirEl = document.getElementById("homeDir");
+  const qiblaEl = document.getElementById("homeQiblaText");
+  const hMeta = `${appState.hijriMonth || ""} ${appState.hijriYear || ""} ہجری`;
+
+  if (currentHijri !== null) {
+    hijriEl.innerHTML = `<span class="green-br">(</span> ${currentHijri} <span class="green-br">)</span><div style="font-size:12px;color:#0b6e35;margin-top:2px;">${hMeta}</div>`;
+    const info = getDirForHijri(currentHijri);
+    if (info) {
+      dirEl.textContent = info.name;
+      qiblaEl.textContent = info.qibla;
+    }
+  } else {
+    hijriEl.innerHTML = `<span class="green-br">(</span> -- <span class="green-br">)</span>`;
+    dirEl.textContent = "--";
+    qiblaEl.textContent = appState.firstMoon
+      ? "موجودہ تاریخ سیٹ کردہ 30 دنوں سے باہر ہے، قمری کیلنڈر میں نئی یکم تاریخ سیٹ کریں۔"
+      : "براہِ کرم قمری کیلنڈر ٹیب میں یکم چاند کی انگریزی تاریخ سیٹ کریں۔";
+  }
+}
+
+function onFirstMoonChange() {
+  const val = document.getElementById("firstMoonInput").value;
+  appState.firstMoon = val;
+  if (val) {
+    autoDetectHijriFromDate(parseYMD(val));
+    document.getElementById("hijriMonthSelect").value = appState.hijriMonth;
+    document.getElementById("hijriYearSelect").value = appState.hijriYear;
+  }
+  saveState();
+  updateCalendarAndHome();
+}
+
+function saveHijriMeta() {
+  appState.hijriMonth = document.getElementById("hijriMonthSelect").value;
+  appState.hijriYear = document.getElementById("hijriYearSelect").value;
+  saveState();
+  updateCalendarAndHome();
+}
+</script>
+<script>
+function openTab(idx) {
+  const btns = document.querySelectorAll(".tab-btn");
+  const tabs = document.querySelectorAll(".tab-content");
+  btns.forEach((b, i) => b.classList.toggle("active", i === idx));
+  tabs.forEach((t, i) => t.classList.toggle("active", i === idx));
+  if (idx === 3) renderHistory();
+}
+
+function calcNaghaDays(c) {
+  if (!c.name || !c.startDate || Number(c.daily) <= 0) return 0;
+  const start = parseYMD(c.startDate);
+  const eff = getEffectiveDateObj();
+  const diffMs = eff.getTime() - start.getTime();
+  if (diffMs < 0) return 0;
+  const elapsedDays = Math.floor(diffMs / 86400000) + 1;
+  const expectedTotal = elapsedDays * Number(c.daily);
+  const missingCount = Math.max(0, expectedTotal - Number(c.done || 0));
+  return Math.ceil(missingCount / Number(c.daily));
+}
+
+function renderCards() {
+  const grids = new Array(
+    document.getElementById("gridPart1"),
+    document.getElementById("gridPart2"),
+    document.getElementById("gridPart3"),
+    document.getElementById("gridPart4")
+  );
+  grids.forEach(g => { if (g) g.innerHTML = ""; });
+
+  appState.cards.forEach((c, index) => {
+    const target = Number(c.target) || 0;
+    const done = Number(c.done) || 0;
+    const rem = Math.max(0, target - done);
+    const remPct = target > 0 ? Math.round((rem / target) * 100) : 0;
+    const nagha = calcNaghaDays(c);
+
+    const card = document.createElement("div");
+    card.className = "amal-card";
+    card.onclick = () => openCardModal(index);
+
+    const titleText = c.name ? c.name : `عمل / نقش ${c.id}`;
+    const midNum = target > 0 ? target : c.id;
+    let naghaHtml = "";
+    if (c.name && Number(c.daily) > 0) {
+      naghaHtml = nagha > 0
+        ? `<span class="nagha-tag">ناغہ: ${nagha}</span>`
+        : `<span class="nagha-tag ok">پورا</span>`;
+    }
+
+    card.innerHTML = `
+      <div class="card-top-name">${titleText}</div>
+      <div class="card-mid-row">
+        <span class="card-mid-num">${midNum}</span>
+        ${naghaHtml}
+      </div>
+      <div class="card-bars-col">
+        <div class="bar-rem">بقایا: ${rem}</div>
+        <div class="bar-pct">باقی: ${remPct}%</div>
+      </div>
+    `;
+
+    const gIdx = Math.floor(index / 12);
+    if (grids.at(gIdx)) {
+      grids.at(gIdx).appendChild(card);
+    }
+  });
+}
+
+function openCardModal(index) {
+  activeCardIndex = index;
+  const c = appState.cards.at(index);
+  document.getElementById("modalTitle").textContent = `خانہ نمبر ${c.id}`;
+  document.getElementById("cardModal").classList.add("open");
+
+  if (!c.name || Number(c.target) <= 0 || Number(c.daily) <= 0) {
+    showSetupForm(c);
+  } else {
+    showAttendForm(c);
+  }
+}
+
+function showSetupForm(c) {
+  document.getElementById("setupSection").style.display = "flex";
+  document.getElementById("attendSection").style.display = "none";
+  document.getElementById("mName").value = c.name || "";
+  document.getElementById("mTarget").value = c.target || "";
+  document.getElementById("mDaily").value = c.daily || "";
+  document.getElementById("mStartDate").value = c.startDate || formatDateStr(getEffectiveDateObj());
+}
+
+function showAttendForm(c) {
+  document.getElementById("setupSection").style.display = "none";
+  document.getElementById("attendSection").style.display = "flex";
+  const rem = Math.max(0, Number(c.target) - Number(c.done));
+  const nagha = calcNaghaDays(c);
+  document.getElementById("mSummaryBox").innerHTML = `
+    <div>عمل: <b style="color:#0b6e35;">${c.name}</b></div>
+    <div>کل ہدف: <b>${c.target}</b> | روزانہ مقرر: <b>${c.daily}</b></div>
+    <div>مکمل شدہ: <b style="color:#15803d;">${c.done}</b> | بقایا: <b style="color:#b91c1c;">${rem}</b></div>
+    <div>کل ناغہ کے دن: <b style="color:#c61a1a;">${nagha} دن</b></div>
+  `;
+  document.getElementById("mQazaDays").value = "";
+}
+
+function switchToEditMode() {
+  showSetupForm(appState.cards.at(activeCardIndex));
+}
+
+function closeModal() {
+  document.getElementById("cardModal").classList.remove("open");
+}
+
+function saveCardSetup() {
+  const c = appState.cards.at(activeCardIndex);
+  const name = document.getElementById("mName").value.trim();
+  const target = Number(document.getElementById("mTarget").value) || 0;
+  const daily = Number(document.getElementById("mDaily").value) || 0;
+  const startDate = document.getElementById("mStartDate").value || formatDateStr(getEffectiveDateObj());
+
+  if (!name || target <= 0 || daily <= 0) {
+    alert("براہِ کرم عمل کا نام، کل تعداد اور روزانہ کی تعداد درست درج کریں۔");
+    return;
+  }
+
+  c.name = name;
+  c.target = target;
+  c.daily = daily;
+  c.startDate = startDate;
+
+  saveState();
+  renderCards();
+  closeModal();
+}
+
+function addHistoryRecord(c, addCount, labelNote) {
+  const eff = getEffectiveDateObj();
+  const iso = formatDateStr(eff);
+  const urdu = formatUrduFullDate(eff);
+  appState.history.unshift({
+    uid: Date.now() + Math.random(),
+    cardId: c.id,
+    name: `${c.name} (${labelNote})`,
+    count: addCount,
+    isoDate: iso,
+    urduDate: urdu
+  });
+}
+
+function markTodayPresent() {
+  const c = appState.cards.at(activeCardIndex);
+  const add = Number(c.daily) || 0;
+  if (add <= 0) return;
+  c.done = (Number(c.done) || 0) + add;
+  addHistoryRecord(c, add, "روزانہ حاضری");
+  saveState();
+  renderCards();
+  closeModal();
+}
+
+function markQazaDays() {
+  const c = appState.cards.at(activeCardIndex);
+  const qDays = Number(document.getElementById("mQazaDays").value) || 0;
+  if (qDays <= 0) {
+    alert("براہِ کرم ناغہ کے دنوں کی تعداد لکھیں۔");
+    return;
+  }
+  const add = qDays * (Number(c.daily) || 0);
+  c.done = (Number(c.done) || 0) + add;
+  addHistoryRecord(c, add, `قضا ${qDays} دن`);
+  saveState();
+  renderCards();
+  closeModal();
+}
+
+function resetSingleCard() {
+  const c = appState.cards.at(activeCardIndex);
+  c.name = "";
+  c.target = 0;
+  c.daily = 0;
+  c.startDate = "";
+  c.done = 0;
+  saveState();
+  renderCards();
+  closeModal();
+}
+
+function deleteHistoryItem(idx) {
+  const item = appState.history.at(idx);
+  if (!item) return;
+  const ok = confirm(`کیا آپ واقعی "${item.name}" کا یہ ریکارڈ حذف کرنا چاہتے ہیں؟`);
+  if (ok) {
+    appState.history.splice(idx, 1);
+    saveState();
+    renderHistory();
+  }
+}
+
+function renderHistory() {
+  const list = document.getElementById("historyList");
+  const qText = document.getElementById("searchText").value.trim().toLowerCase();
+  const qDate = document.getElementById("searchDate").value;
+
+  const filtered = appState.history
+    .map((item, realIdx) => ({ item, realIdx }))
+    .filter(obj => {
+      const matchName = !qText || obj.item.name.toLowerCase().includes(qText) || obj.item.urduDate.includes(qText);
+      const matchDate = !qDate || obj.item.isoDate === qDate;
+      return matchName && matchDate;
+    });
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<div style="text-align:center;color:#64748b;padding:15px;font-weight:800;">کوئی ریکارڈ موجود نہیں ہے۔</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(obj => `
+    <div class="rec-item">
+      <div>
+        <div style="color:#0b6e35;font-size:13px;">${obj.item.name} — تعداد: ${obj.item.count}</div>
+        <div style="color:#475569;font-size:11px;">${obj.item.urduDate}</div>
+      </div>
+      <button onclick="deleteHistoryItem(${obj.realIdx})" style="background:#c61a1a;color:#fff;border:none;padding:4px 8px;border-radius:5px;font-size:11.5px;font-weight:900;cursor:pointer;">حذف</button>
+    </div>
+  `).join("");
+}
+
+function exportBackup() {
+  const dataStr = JSON.stringify(appState, null, 2);
+  const blob = new Blob(new Array(dataStr), { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Samt_Naqsh_Amal_Backup_${formatDateStr(new Date())}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importBackup(event) {
+  const file = event.target.files.item(0);
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && Array.isArray(parsed.cards)) {
+        appState = parsed;
+        saveState();
+        initData();
+        updateCalendarAndHome();
+        renderCards();
+        renderHistory();
+        alert("بیک اپ کامیابی سے بحال ہو گیا ہے۔");
+      } else {
+        alert("غلط بیک اپ فائل ہے۔");
+      }
+    } catch (err) {
+      alert("فائل پڑھنے میں خرابی پیش آئی۔");
+    }
+  };
+  reader.readAsText(file);
+}
+
+initData();
+updateCalendarAndHome();
+renderCards();
+setInterval(() => {
+  updateCalendarAndHome();
+  renderCards();
+}, 30000);
+</script>
+</body>
+</html>
