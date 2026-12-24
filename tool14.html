@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>طلسمِ شمسی</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #f4f7f5;
+    color: #111;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Header */
+  .header {
+    background: #ffffff;
+    border-bottom: 2px solid #0b6623;
+    padding: 6px 10px 4px 10px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .bismillah {
+    color: #0b6623;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.3;
+  }
+  .app-title {
+    color: #b71c1c;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-top: 1px;
+  }
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 6px 8px;
+    background: #e9f2ec;
+    border-bottom: 1px solid #c8dfd0;
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 8px 4px;
+    font-size: 14px;
+    font-weight: 800;
+    border: 2px solid #0b6623;
+    border-radius: 8px;
+    background-color: #0b6623;
+    color: #ffffff;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .tab-btn.active {
+    background-color: #ffeb3b;
+    color: #111111;
+    border-color: #0b6623;
+  }
+  /* Main Content Area */
+  .main-content {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 8px;
+  }
+  .tab-pane {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+  .tab-pane.active {
+    display: flex;
+  }
+  /* Tab 1: Calculation */
+  .warning-box {
+    background: #fff5f5;
+    border: 1.5px solid #c62828;
+    color: #b71c1c;
+    border-radius: 8px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+  .input-card {
+    background: #ffffff;
+    border: 2px solid #0b6623;
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .input-group label {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0b6623;
+  }
+  .input-group input {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 17px;
+    font-weight: 800;
+    border: 2px solid #2e7d32;
+    border-radius: 8px;
+    text-align: center;
+    color: #111;
+    background: #f9fbf9;
+    outline: none;
+  }
+  .input-group input:focus {
+    border-color: #b71c1c;
+    background: #ffffff;
+  }
+  .action-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .btn-save {
+    flex: 2;
+    background: #0b6623;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-clear {
+    flex: 1;
+    background: #b71c1c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .stats-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .stat-box {
+    background: #ffffff;
+    border: 2px solid #0b6623;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    text-align: center;
+  }
+  .stat-box.highlight {
+    border-color: #e65100;
+    background: #fffdf5;
+  }
+  .stat-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #222;
+    margin-bottom: 4px;
+  }
+  .stat-value {
+    font-size: 24px;
+    font-weight: 900;
+    color: #0b6623;
+    direction: ltr;
+  }
+  .stat-box.highlight .stat-value {
+    color: #c62828;
+  }
+
+  /* Tab 2: Naqsh & Tilsam */
+  .digit-select-wrap {
+    flex-shrink: 0;
+    margin-bottom: 5px;
+  }
+  .digit-select {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 14.5px;
+    font-weight: 800;
+    border: 2px solid #0b6623;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #111;
+    text-align: center;
+    outline: none;
+  }
+  .naqsh-wrapper {
+    flex: 1;
+    background: #ffffff;
+    border: 2px solid #0b6623;
+    border-radius: 10px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  /* Main Naqsh Grid (Large) */
+  .main-naqsh {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    flex: 1.35;
+  }
+  .main-naqsh td {
+    border: 2.2px solid #111111;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 24px;
+    font-weight: 900;
+    color: #111111;
+    background: #ffffff;
+    padding: 2px;
+  }
+  /* Tilsam Section */
+  .tilsam-block {
+    border-top: 1.5px dashed #999;
+    border-bottom: 1.5px dashed #999;
+    padding: 4px 0;
+    margin: 4px 0;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .tilsam-num {
+    font-size: 18px;
+    font-weight: 900;
+    color: #c62828;
+    line-height: 1.1;
+    direction: ltr;
+    margin-bottom: -2px;
+  }
+  .tilsam-word {
+    font-size: 25px;
+    font-weight: 900;
+    color: #111111;
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+  /* Maqsad Box */
+  .maqsad-box {
+    border: 1.8px solid #0b6623;
+    border-radius: 8px;
+    padding: 4px 8px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0b6623;
+    background: #f9fbf9;
+    flex-shrink: 0;
+  }
+  /* Chaal Section (15-20% smaller than Main Naqsh, Black/White - NO GREEN) */
+  .chaal-section {
+    flex: 1.08;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .chaal-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #111111;
+    margin-bottom: 3px;
+  }
+  .chaal-table {
+    width: 82%;
+    height: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .chaal-table td {
+    border: 2px solid #111111;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 18px;
+    font-weight: 900;
+    color: #111111;
+    background: #ffffff;
+    padding: 1px;
+    direction: ltr;
+  }
+
+  /* Tab 3: Saved Records */
+  .records-toolbar {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+  .search-input {
+    flex: 1;
+    padding: 7px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 2px solid #0b6623;
+    border-radius: 8px;
+    outline: none;
+  }
+  .btn-io {
+    padding: 7px 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-backup { background: #1565c0; }
+  .btn-restore { background: #2e7d32; }
+  .records-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+  .record-item {
+    background: #ffffff;
+    border: 1.8px solid #0b6623;
+    border-radius: 9px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .record-info {
+    flex: 1;
+    cursor: pointer;
+  }
+  .record-names {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #111;
+  }
+  .record-meta {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #444;
+    margin-top: 2px;
+  }
+  .record-btns {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .btn-open {
+    background: #0b6623;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-del {
+    background: #b71c1c;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .empty-msg {
+    text-align: center;
+    color: #555;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 30px;
+  }
+
+  /* Footer (Fixed) */
+  .footer {
+    background: #ffffff;
+    border-top: 2px solid #0b6623;
+    padding: 5px 6px;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .footer-side {
+    border: 1.5px solid #d4af37;
+    background: #fffdf5;
+    border-radius: 8px;
+    padding: 3px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #0b6623;
+    line-height: 1.25;
+    text-align: center;
+    min-width: 54px;
+  }
+  .footer-center {
+    flex: 1;
+    border: 1.8px solid #0b6623;
+    background: #f6fbf7;
+    border-radius: 8px;
+    padding: 3px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.25;
+  }
+  .fc-name {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #111;
+  }
+  .fc-num {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #b71c1c;
+    direction: ltr;
+  }
+  .fc-note {
+    font-size: 11px;
+    font-weight: 800;
+    color: #0b6623;
+  }
+
+  /* Custom Modal & Toast */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 16px;
+  }
+  .modal-overlay.show {
+    display: flex;
+  }
+  .modal-box {
+    background: #fff;
+    border: 2.5px solid #b71c1c;
+    border-radius: 12px;
+    padding: 16px;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+  }
+  .modal-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #b71c1c;
+    margin-bottom: 8px;
+  }
+  .modal-text {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .modal-actions button {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-confirm-yes { background: #b71c1c; color: #fff; }
+  .btn-confirm-no { background: #555; color: #fff; }
+
+  .toast {
+    position: fixed;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111;
+    color: #ffeb3b;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 13.5px;
+    font-weight: 800;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+    <div class="app-title">طلسمِ شمسی</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="btn-tab-1" onclick="switchTab(1)">حساب و استخراج</button>
+    <button class="tab-btn" id="btn-tab-2" onclick="switchTab(2)">نقش و طلسم</button>
+    <button class="tab-btn" id="btn-tab-3" onclick="switchTab(3)">محفوظ ریکارڈ</button>
+  </div>
+
+  <div class="main-content">
+    <!-- TAB 1 -->
+    <div class="tab-pane active" id="tab-1">
+      <div class="warning-box">ہدایت: ناموں کے ساتھ "بن" یا "بنت" ہرگز نہ لکھیں</div>
+      <div class="input-card">
+        <div class="input-group">
+          <label for="sailName">سائل کا نام:</label>
+          <input type="text" id="sailName" placeholder="سائل کا نام لکھیں" oninput="calculateAll()">
+        </div>
+        <div class="input-group">
+          <label for="motherName">والدہ کا نام:</label>
+          <input type="text" id="motherName" placeholder="والدہ کا نام لکھیں" oninput="calculateAll()">
+        </div>
+        <div class="action-row">
+          <button class="btn-save" onclick="saveRecord()">ریکارڈ محفوظ کریں</button>
+          <button class="btn-clear" onclick="clearInputs()">صاف کریں</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">سائل</div>
+          <div class="stat-value" id="val-sail">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">والدہ</div>
+          <div class="stat-value" id="val-mother">0</div>
+        </div>
+        <div class="stat-box highlight">
+          <div class="stat-label">مجموعی اعداد</div>
+          <div class="stat-value" id="val-total">0</div>
+        </div>
+        <div class="stat-box highlight">
+          <div class="stat-label">عدد طلسم</div>
+          <div class="stat-value" id="val-tilsam">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2 -->
+    <div class="tab-pane" id="tab-2">
+      <div class="digit-select-wrap">
+        <select class="digit-select" id="digitMode" onchange="updateNaqshDisplay()">
+          <option value="en">انگریزی ہندسے (1, 2, 3)</option>
+          <option value="ar">عربی ہندسے (١, ٢, ٣)</option>
+        </select>
+      </div>
+
+      <div class="naqsh-wrapper">
+        <table class="main-naqsh">
+          <tr>
+            <td id="cell-6">0</td>
+            <td id="cell-1">0</td>
+            <td id="cell-8">0</td>
+          </tr>
+          <tr>
+            <td id="cell-7">0</td>
+            <td id="cell-5">0</td>
+            <td id="cell-3">0</td>
+          </tr>
+          <tr>
+            <td id="cell-2">0</td>
+            <td id="cell-9">0</td>
+            <td id="cell-4">0</td>
+          </tr>
+        </table>
+
+        <div class="tilsam-block">
+          <div class="tilsam-num" id="tilsam-top-num">0</div>
+          <div class="tilsam-word">طلســـــــم</div>
+        </div>
+
+        <div class="maqsad-box">[ مقصد یہاں لکھیں ]</div>
+
+        <div class="chaal-section">
+          <div class="chaal-title">نقش کی رفتار</div>
+          <table class="chaal-table">
+            <tr>
+              <td>6</td>
+              <td>1</td>
+              <td>8</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>5</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>9</td>
+              <td>4</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div class="tab-pane" id="tab-3">
+      <div class="records-toolbar">
+        <input type="text" class="search-input" id="searchInput" placeholder="نام سے تلاش کریں..." oninput="renderRecords()">
+        <button class="btn-io btn-backup" onclick="exportBackup()">Backup</button>
+        <button class="btn-io btn-restore" onclick="document.getElementById('restoreFile').click()">Restore</button>
+        <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="importBackup(event)">
+      </div>
+      <div class="records-list" id="recordsList"></div>
+    </div>
+  </div>
+
+  <!-- Fixed Footer -->
+  <div class="footer">
+    <div class="footer-side">
+      <span>پیشکش</span>
+      <span>و</span>
+      <span>ترتیب</span>
+    </div>
+    <div class="footer-center">
+      <div class="fc-name">سید اعجاز قادری</div>
+      <div class="fc-num">923453232879</div>
+      <div class="fc-note">[ صرف واٹس ایپ پر رابطہ کریں ]</div>
+    </div>
+    <div class="footer-side">
+      <span>دسمبر</span>
+      <span>2026</span>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+      <div class="modal-title">تصدیقِ حذف</div>
+      <div class="modal-text" id="deleteModalText">کیا آپ واقعی یہ ریکارڈ حذف کرنا چاہتے ہیں؟</div>
+      <div class="modal-actions">
+        <button class="btn-confirm-yes" onclick="confirmDelete()">جی ہاں، حذف کریں</button>
+        <button class="btn-confirm-no" onclick="closeDeleteModal()">نہیں، رہنے دیں</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  // Abjad-e-Shamsi 46 Letters Mapping
+  const shamsiMap = {
+    'ا': 1, 'آ': 1, 'أ': 1, 'ء': 1,
+    'ب': 2, 'پ': 2,
+    'ج': 5, 'چ': 5,
+    'د': 8, 'ڈ': 8,
+    'ہ': 900, 'ۂ': 900, 'ۃ': 900, 'ھ': 900,
+    'و': 800, 'ؤ': 800,
+    'ز': 20, 'ژ': 20,
+    'ح': 6,
+    'ط': 70,
+    'ی': 1000, 'ئ': 1000, 'ے': 1000, 'ۓ': 1000,
+    'ک': 400, 'گ': 400,
+    'ل': 500,
+    'م': 600,
+    'ن': 700, 'ں': 700,
+    'س': 30,
+    'ع': 90,
+    'ف': 200,
+    'ص': 50,
+    'ق': 300,
+    'ر': 10, 'ڑ': 10,
+    'ش': 40,
+    'ت': 3, 'ٹ': 3,
+    'ث': 4,
+    'خ': 7,
+    'ذ': 9,
+    'ض': 60,
+    'ظ': 80,
+    'غ': 100
+  };
+
+  let currentSailVal = 0;
+  let currentMotherVal = 0;
+  let currentTotalVal = 0;
+  let currentTilsamVal = 0;
+  let memoryRecords = [];
+  let pendingDeleteId = null;
+
+  const STORAGE_KEY = 'tilsam_e_shamsi_records_v1';
+
+  function loadStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        memoryRecords = JSON.parse(raw);
+      }
+    } catch (e) {
+      // Fallback to in-memory array if localStorage is restricted
+    }
+  }
+
+  function saveStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryRecords));
+    } catch (e) {
+      // Fallback handled by memoryRecords
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function calcWord(str) {
+    if (!str) return 0;
+    let sum = 0;
+    for (let ch of str) {
+      if (shamsiMap[ch] !== undefined) {
+        sum += shamsiMap[ch];
+      }
+    }
+    return sum;
+  }
+
+  function toArabicDigits(num) {
+    const ar = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    return String(num).replace(/[0-9]/g, d => ar[Number(d)]);
+  }
+
+  function formatDigit(num) {
+    const mode = document.getElementById('digitMode').value;
+    return mode === 'ar' ? toArabicDigits(num) : String(num);
+  }
+
+  function calculateAll() {
+    const sName = document.getElementById('sailName').value.trim();
+    const mName = document.getElementById('motherName').value.trim();
+
+    currentSailVal = calcWord(sName);
+    currentMotherVal = calcWord(mName);
+    currentTotalVal = currentSailVal + currentMotherVal;
+    currentTilsamVal = currentTotalVal * 3;
+
+    document.getElementById('val-sail').textContent = currentSailVal;
+    document.getElementById('val-mother').textContent = currentMotherVal;
+    document.getElementById('val-total').textContent = currentTotalVal;
+    document.getElementById('val-tilsam').textContent = currentTilsamVal;
+
+    updateNaqshDisplay();
+  }
+
+  function updateNaqshDisplay() {
+    const cellText = formatDigit(currentTotalVal);
+    for (let i = 1; i <= 9; i++) {
+      document.getElementById('cell-' + i).textContent = cellText;
+    }
+    document.getElementById('tilsam-top-num').textContent = formatDigit(currentTilsamVal);
+  }
+
+  function clearInputs() {
+    document.getElementById('sailName').value = '';
+    document.getElementById('motherName').value = '';
+    calculateAll();
+    showToast('تمام خانے صاف کر دیے گئے');
+  }
+
+  function switchTab(tabNum) {
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById('tab-' + i).classList.remove('active');
+      document.getElementById('btn-tab-' + i).classList.remove('active');
+    }
+    document.getElementById('tab-' + tabNum).classList.add('active');
+    document.getElementById('btn-tab-' + tabNum).classList.add('active');
+    if (tabNum === 3) {
+      renderRecords();
+    }
+  }
+
+  function getFormattedDateTime() {
+    const now = new Date();
+    const day = String(now.getDate()).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const year = now.getFullYear();
+    let hours = now.getHours();
+    const mins = String(now.getMinutes()).padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    return `${day}-${month}-${year} | ${hours}:${mins} ${ampm}`;
+  }
+
+  function saveRecord() {
+    const sName = document.getElementById('sailName').value.trim();
+    const mName = document.getElementById('motherName').value.trim();
+    if (!sName && !mName) {
+      showToast('پہلے سائل یا والدہ کا نام لکھیں');
+      return;
+    }
+    const rec = {
+      id: Date.now(),
+      sailName: sName || '—',
+      motherName: mName || '—',
+      sailVal: currentSailVal,
+      motherVal: currentMotherVal,
+      totalVal: currentTotalVal,
+      tilsamVal: currentTilsamVal,
+      dateTime: getFormattedDateTime()
+    };
+    memoryRecords.unshift(rec);
+    saveStorage();
+    renderRecords();
+    showToast('ریکارڈ کامیابی سے محفوظ ہو گیا');
+  }
+
+  function renderRecords() {
+    const listEl = document.getElementById('recordsList');
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    listEl.innerHTML = '';
+
+    const filtered = memoryRecords.filter(r =>
+      r.sailName.toLowerCase().includes(query) ||
+      r.motherName.toLowerCase().includes(query)
+    );
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="empty-msg">کوئی محفوظ ریکارڈ موجود نہیں ہے</div>';
+      return;
+    }
+
+    filtered.forEach(rec => {
+      const item = document.createElement('div');
+      item.className = 'record-item';
+      item.innerHTML = `
+        <div class="record-info" onclick="openRecord(${rec.id})">
+          <div class="record-names">${rec.sailName} / ${rec.motherName}</div>
+          <div class="record-meta">مجموعہ: ${rec.totalVal} | طلسم: ${rec.tilsamVal}</div>
+          <div class="record-meta">${rec.dateTime}</div>
+        </div>
+        <div class="record-btns">
+          <button class="btn-open" onclick="openRecord(${rec.id})">نقش</button>
+          <button class="btn-del" onclick="askDelete(${rec.id})">حذف</button>
+        </div>
+      `;
+      listEl.appendChild(item);
+    });
+  }
+
+  function openRecord(id) {
+    const rec = memoryRecords.find(r => r.id === id);
+    if (!rec) return;
+    document.getElementById('sailName').value = rec.sailName === '—' ? '' : rec.sailName;
+    document.getElementById('motherName').value = rec.motherName === '—' ? '' : rec.motherName;
+    calculateAll();
+    switchTab(2);
+    showToast('محفوظ نقش لوڈ ہو گیا');
+  }
+
+  function askDelete(id) {
+    const rec = memoryRecords.find(r => r.id === id);
+    if (!rec) return;
+    pendingDeleteId = id;
+    document.getElementById('deleteModalText').textContent =
+      `کیا آپ واقعی "${rec.sailName} / ${rec.motherName}" کا ریکارڈ ہمیشہ کے لیے حذف کرنا چاہتے ہیں؟`;
+    document.getElementById('deleteModal').classList.add('show');
+  }
+
+  function closeDeleteModal() {
+    pendingDeleteId = null;
+    document.getElementById('deleteModal').classList.remove('show');
+  }
+
+  function confirmDelete() {
+    if (pendingDeleteId !== null) {
+      memoryRecords = memoryRecords.filter(r => r.id !== pendingDeleteId);
+      saveStorage();
+      renderRecords();
+      showToast('ریکارڈ حذف کر دیا گیا');
+    }
+    closeDeleteModal();
+  }
+
+  function exportBackup() {
+    if (memoryRecords.length === 0) {
+      showToast('بیک اپ کے لیے کوئی ریکارڈ نہیں ہے');
+      return;
+    }
+    const blob = new Blob([JSON.stringify(memoryRecords, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Tilsam_e_Shamsi_Backup.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('بیک اپ فائل ڈاؤن لوڈ ہو گئی');
+  }
+
+  function importBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (Array.isArray(imported)) {
+          memoryRecords = imported;
+          saveStorage();
+          renderRecords();
+          showToast('ریکارڈ کامیابی سے بحال ہو گیا');
+        } else {
+          showToast('غلط بیک اپ فائل');
+        }
+      } catch (err) {
+        showToast('فائل پڑھنے میں خرابی');
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+
+  loadStorage();
+  calculateAll();
+</script>
+</body>
+</html>
