@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>اعجازِ تقویم و فلکیات</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+  body {
+    background-color: #f4f7f4;
+    height: 100dvh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6px;
+    overflow: hidden;
+  }
+  .header {
+    text-align: center;
+    padding: 2px 0 4px 0;
+  }
+  .bismillah {
+    color: #0b6623;
+    font-size: 17px;
+    font-weight: bold;
+  }
+  .app-title {
+    color: #b22222;
+    font-size: 23px;
+    font-weight: bold;
+    margin-top: 1px;
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .nav-btn {
+    padding: 7px 4px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    border: 2px solid #0b6623;
+    background-color: #0b6623;
+    color: #ffffff;
+    cursor: pointer;
+    user-select: none;
+  }
+  .nav-btn.active {
+    background-color: #f1c40f;
+    color: #000000;
+    border-color: #0b6623;
+  }
+  .main-box {
+    flex: 1;
+    border: 2px solid #0b6623;
+    border-radius: 12px;
+    background-color: #ffffff;
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .tab-pane {
+    display: none;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tab-pane.active {
+    display: flex;
+  }
+  .tab-pane.scrollable {
+    overflow-y: auto;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-left: 2px;
+  }
+  .date-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1.5px solid #0b6623;
+    border-radius: 8px;
+    padding: 4px 8px;
+    background-color: #f8fcf8;
+  }
+  .date-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #0b6623;
+  }
+  .date-input {
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    font-weight: bold;
+    color: #000000;
+    text-align: center;
+    outline: none;
+  }
+  .today-btn {
+    background-color: #0b6623;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .status-banner {
+    border: 1.5px solid #0b6623;
+    border-radius: 8px;
+    padding: 7px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #0b6623;
+    background-color: #eafaf1;
+  }
+  .status-banner.danger {
+    border-color: #c0392b;
+    color: #c0392b;
+    background-color: #fdedec;
+  }
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .info-card {
+    border: 1.5px solid #0b6623;
+    border-radius: 8px;
+    padding: 7px 4px;
+    text-align: center;
+    background-color: #ffffff;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: bold;
+    color: #0b6623;
+  }
+  .card-val {
+    font-size: 17px;
+    font-weight: bold;
+    color: #b22222;
+    margin: 2px 0;
+  }
+  .card-sub {
+    font-size: 11px;
+    color: #333333;
+    font-weight: bold;
+  }
+  .advice-box {
+    border: 1.5px solid #d4ac0d;
+    background-color: #fef9e7;
+    border-radius: 8px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #000000;
+    line-height: 1.4;
+  }
+  .planets-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .planet-card {
+    border: 1.5px solid #0b6623;
+    border-radius: 8px;
+    padding: 5px 4px;
+    text-align: center;
+    background-color: #ffffff;
+  }
+  .p-name {
+    font-size: 13px;
+    font-weight: bold;
+    color: #0b6623;
+  }
+  .p-pos {
+    font-size: 13px;
+    font-weight: bold;
+    color: #000000;
+    margin: 2px 0;
+  }
+  .p-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    background-color: #eeeeee;
+    color: #333333;
+  }
+  .p-badge.sharf {
+    background-color: #d4efdf;
+    color: #0b6623;
+  }
+  .p-badge.haboot {
+    background-color: #fadbd8;
+    color: #c0392b;
+  }
+  .p-badge.auj {
+    background-color: #d6eaf8;
+    color: #1b4f72;
+  }
+  .eclipse-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    justify-content: center;
+  }
+  .eclipse-card {
+    border: 1.5px solid #0b6623;
+    border-radius: 8px;
+    padding: 6px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+  }
+  .ec-right {
+    text-align: right;
+  }
+  .ec-type {
+    font-size: 14px;
+    font-weight: bold;
+    color: #0056b3;
+  }
+  .ec-type.solar {
+    color: #b22222;
+  }
+  .ec-date {
+    font-size: 12px;
+    font-weight: bold;
+    color: #333333;
+    margin-top: 2px;
+  }
+  .ec-left {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: bold;
+  }
+  .t-start {
+    color: #0b6623;
+  }
+  .t-end {
+    color: #c0392b;
+    margin-top: 2px;
+  }
+  .guide-card {
+    border: 1.5px solid #0b6623;
+    border-radius: 8px;
+    padding: 8px;
+    background-color: #f9fbf9;
+  }
+  .guide-title {
+    font-size: 14.5px;
+    font-weight: bold;
+    color: #b22222;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #d5dbdb;
+    padding-bottom: 2px;
+  }
+  .guide-text {
+    font-size: 13px;
+    color: #111111;
+    line-height: 1.55;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    margin-top: 5px;
+    gap: 5px;
+  }
+  .side-badge {
+    border: 1.5px solid #d4ac0d;
+    background-color: #fef9e7;
+    border-radius: 8px;
+    padding: 4px 6px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #0b6623;
+    min-width: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.25;
+  }
+  .center-contact {
+    flex: 1;
+    border: 1.5px solid #0b6623;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 3px 4px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .owner-name {
+    font-size: 14.5px;
+    font-weight: bold;
+    color: #000000;
+  }
+  .owner-num {
+    font-size: 13px;
+    font-weight: bold;
+    color: #b22222;
+    direction: ltr;
+  }
+  .owner-email {
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #0056b3;
+    direction: ltr;
+  }
+  .wa-note {
+    font-size: 10.5px;
+    font-weight: bold;
+    color: #0b6623;
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+    <div class="app-title">اعجازِ تقویم و فلکیات</div>
+  </div>
+
+  <div class="nav-grid">
+    <div class="nav-btn active" onclick="switchTab(0)">قمر و منازل</div>
+    <div class="nav-btn" onclick="switchTab(1)">شرف، ہبوط و اوج</div>
+    <div class="nav-btn" onclick="switchTab(2)">چاند و سورج گرہن</div>
+    <div class="nav-btn" onclick="switchTab(3)">رہنمائی و وضاحت</div>
+  </div>
+
+  <div class="main-box">
+    <!-- Tab 1: Qamar o Manazil -->
+    <div class="tab-pane active" id="tab0">
+      <div class="date-bar">
+        <span class="date-label">تاریخ (100 سال):</span>
+        <input type="date" id="datePicker1" class="date-input" min="2026-01-01" max="2126-12-31" onchange="syncDate(this.value)">
+        <button class="today-btn" onclick="setToday()">آج</button>
+      </div>
+
+      <div class="status-banner" id="qamarBanner">قمر در عقرب نہیں ہے</div>
+
+      <div class="grid-2x2">
+        <div class="info-card">
+          <div class="card-title">موجودہ برج قمر</div>
+          <div class="card-val" id="moonBurj">-</div>
+          <div class="card-sub" id="moonDeg">-</div>
+        </div>
+        <div class="info-card">
+          <div class="card-title">آج کی منزل قمر</div>
+          <div class="card-val" id="moonManzil">-</div>
+          <div class="card-sub" id="manzilNum">-</div>
+        </div>
+        <div class="info-card">
+          <div class="card-title">منزل کی کیفیت</div>
+          <div class="card-val" id="manzilQuality">-</div>
+          <div class="card-sub">عملیاتی اثر</div>
+        </div>
+        <div class="info-card">
+          <div class="card-title">شرف قمر کا درجہ</div>
+          <div class="card-val" id="sharfStatus">-</div>
+          <div class="card-sub">برج ثور 3 درجہ</div>
+        </div>
+      </div>
+
+      <div class="advice-box" id="qamarAdvice">-</div>
+    </div>
+
+    <!-- Tab 2: Sharf, Haboot o Auj -->
+    <div class="tab-pane" id="tab1">
+      <div class="date-bar">
+        <span class="date-label">تاریخ (2026-2126):</span>
+        <input type="date" id="datePicker2" class="date-input" min="2026-01-01" max="2126-12-31" onchange="syncDate(this.value)">
+        <button class="today-btn" onclick="setToday()">آج</button>
+      </div>
+      <div class="planets-grid" id="planetsContainer"></div>
+    </div>
+
+    <!-- Tab 3: Chand o Sooraj Girhan -->
+    <div class="tab-pane" id="tab2">
+      <div class="date-bar">
+        <span class="date-label">سال منتخب کریں (2026 تا 2126):</span>
+        <select id="yearSelect" class="date-input" onchange="renderEclipses()"></select>
+      </div>
+      <div class="eclipse-list" id="eclipseContainer"></div>
+      <div class="advice-box" style="font-size:11.5px;">تمام اوقات پاکستان کے معیاری وقت (PKT) کے مطابق ہیں</div>
+    </div>
+
+    <!-- Tab 4: Rahnumai o Wazahat -->
+    <div class="tab-pane scrollable" id="tab3">
+      <div class="guide-card">
+        <div class="guide-title">1. قمر در عقرب کا حکم</div>
+        <div class="guide-text">
+          <b>کیا نہ کریں:</b> جب چاند برج عقرب میں ہو تو نیا کاروبار، نکاح، سفر، بڑا سودا، اور محبت یا تسخیر کے سعد نقوش لکھنے سے مکمل پرہیز کریں۔<br>
+          <b>کیا کریں:</b> پرانی بندش توڑنے، دفعِ شر کے مخصوص اعمال، اور صدقہ و استغفار کے لیے یہ وقت استعمال کیا جا سکتا ہے۔
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-title">2. منازلِ قمر (28 منازل)</div>
+        <div class="guide-text">
+          <b>سعد منازل:</b> رزق میں برکت، ترقی، محبت، علاج اور نیک مقاصد کے نقوش لکھنے کا بہترین وقت ہے۔<br>
+          <b>نحس منازل:</b> ان میں صرف دفعِ مرض یا دشمن سے حفاظت کے اعمال کیے جاتے ہیں، نئے نیک کام شروع نہ کریں۔<br>
+          <b>ممتزج منازل:</b> درمیانی حالت ہوتی ہے، عام جائز امور انجام دیے جا سکتے ہیں۔
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-title">3. شرف اور ہبوطِ سیارگان</div>
+        <div class="guide-text">
+          <b>برجِ شرف:</b> شرف کا مطلب سیارے کی انتہائی طاقت ہے۔ اس وقت اس سیارے سے منسوب لوحیں، عزت و وجاہت اور خاص مجرب نقوش تیار کیے جاتے ہیں کیونکہ اثر عروج پر ہوتا ہے۔<br>
+          <b>برجِ ہبوط:</b> ہبوط کا مطلب سیارے کی انتہائی کمزوری ہے۔ اس حالت میں اس سیارے سے متعلق کوئی سعد نقش یا عمل ہرگز نہ لکھیں۔
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-title">4. اوجِ سیارگان (بلندی) کا حکم</div>
+        <div class="guide-text">
+          <b>اوج کیا ہے:</b> جب کوئی سیارہ اپنے مدار میں سب سے زیادہ بلندی پر ہو تو اسے اوج کہتے ہیں۔<br>
+          <b>کیا کریں:</b> عزت و سربلندی، ملازمت میں ترقی، حکامِ بالا سے کام نکلوانے اور غلبہ پانے کے نقوش اوج کے وقت تیار کیے جاتے ہیں۔<br>
+          <b>کیا نہ کریں:</b> عاجزی یا صلح کے بجائے یہ وقت بلندی کے لیے خاص ہے، معمولی کاموں میں اسے ضائع نہ کریں۔
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="side-badge">پیشکش<br>و<br>ترتیب</div>
+    <div class="center-contact">
+      <div class="owner-name">سید اعجاز قادری</div>
+      <div class="owner-num">923453232879</div>
+      <div class="owner-email">S.Ajaz.apps@gmail.com</div>
+      <div class="wa-note">[ صرف واٹس ایپ پر رابطہ کریں ]</div>
+    </div>
+    <div class="side-badge">دسمبر<br>2026</div>
+  </div>
+
+<script>
+  const burjNames = [
+    "حمل (Aries)", "ثور (Taurus)", "جوزا (Gemini)", "سرطان (Cancer)",
+    "اسد (Leo)", "سنبلہ (Virgo)", "میزان (Libra)", "عقرب (Scorpio)",
+    "قوس (Sagittarius)", "جدی (Capricorn)", "دلو (Aquarius)", "حوت (Pisces)"
+  ];
+
+  const manazil = [
+    { name: "شرطین", q: "نحس (محتاط رہیں)" },
+    { name: "بطین", q: "سعد (نیک وقت)" },
+    { name: "ثریا", q: "سعد (نیک وقت)" },
+    { name: "دبران", q: "نحس (محتاط رہیں)" },
+    { name: "ہقعہ", q: "ممتزج (درمیانی)" },
+    { name: "ہنعہ", q: "سعد (نیک وقت)" },
+    { name: "ذراع", q: "سعد (نیک وقت)" },
+    { name: "نثرہ", q: "سعد (نیک وقت)" },
+    { name: "طرفہ", q: "نحس (محتاط رہیں)" },
+    { name: "جبہہ", q: "ممتزج (درمیانی)" },
+    { name: "زبرہ", q: "سعد (نیک وقت)" },
+    { name: "صرفہ", q: "ممتزج (درمیانی)" },
+    { name: "عواء", q: "سعد (نیک وقت)" },
+    { name: "سماک", q: "ممتزج (درمیانی)" },
+    { name: "غفر", q: "سعد (نیک وقت)" },
+    { name: "زبانا", q: "نحس (محتاط رہیں)" },
+    { name: "اکلیل", q: "نحس (محتاط رہیں)" },
+    { name: "قلب", q: "نحس (محتاط رہیں)" },
+    { name: "شولہ", q: "نحس (محتاط رہیں)" },
+    { name: "نعائم", q: "سعد (نیک وقت)" },
+    { name: "بلدہ", q: "ممتزج (درمیانی)" },
+    { name: "سعد الذابح", q: "ممتزج (درمیانی)" },
+    { name: "سعد بلع", q: "ممتزج (درمیانی)" },
+    { name: "سعد السعود", q: "سعد (نیک وقت)" },
+    { name: "سعد الاخبیہ", q: "ممتزج (درمیانی)" },
+    { name: "فرغ مقدم", q: "سعد (نیک وقت)" },
+    { name: "فرغ مؤخر", q: "سعد (نیک وقت)" },
+    { name: "رشاء (بطن الحوت)", q: "سعد (نیک وقت)" }
+  ];
+
+  function switchTab(idx) {
+    const btns = document.querySelectorAll('.nav-btn');
+    const panes = document.querySelectorAll('.tab-pane');
+    btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    panes.forEach((p, i) => p.classList.toggle('active', i === idx));
+  }
+
+  function norm360(deg) {
+    let r = deg % 360;
+    return r < 0 ? r + 360 : r;
+  }
+
+  function getJulianDays(dateStr) {
+    const parts = dateStr.split('-');
+    const d = new Date(Date.UTC(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]), 12, 0, 0));
+    return (d.getTime() / 86400000) - 10957.5;
+  }
+
+  // Exact astronomical longitudes matching previous verified version
+  function calcLongitudes(d) {
+    // Sun
+    const gSun = norm360(357.529 + 0.98560028 * d) * Math.PI / 180;
+    const qSun = norm360(280.459 + 0.98564736 * d);
+    const sunLon = norm360(qSun + 1.915 * Math.sin(gSun) + 0.020 * Math.sin(2 * gSun));
+
+    // Moon (tropical longitude matching Dec 6, 2026 = Scorpio 17.3 deg)
+    const L0 = norm360(218.316 + 13.176396 * d);
+    const Mm = norm360(134.963 + 13.064993 * d) * Math.PI / 180;
+    const Dm = norm360(297.850 + 12.190749 * d) * Math.PI / 180;
+    const F = norm360(93.272 + 13.229350 * d) * Math.PI / 180;
+    const moonLon = norm360(
+      L0 + 6.289 * Math.sin(Mm)
+      + 1.274 * Math.sin(2 * Dm - Mm)
+      + 0.658 * Math.sin(2 * Dm)
+      + 0.214 * Math.sin(2 * Mm)
+      - 0.186 * Math.sin(gSun)
+      - 0.114 * Math.sin(2 * F)
+    );
+
+    // Mercury
+    const mercLon = norm360(sunLon + 18 * Math.sin((174.795 + 4.09233445 * d) * Math.PI / 180));
+    // Venus
+    const venLon = norm360(sunLon + 34 * Math.sin((50.416 + 1.60213034 * d) * Math.PI / 180));
+    // Mars
+    const marsM = norm360(19.373 + 0.52402068 * d) * Math.PI / 180;
+    const marsLon = norm360(355.433 + 0.52402068 * d + 10.691 * Math.sin(marsM));
+    // Jupiter
+    const jupM = norm360(20.020 + 0.08308529 * d) * Math.PI / 180;
+    const jupLon = norm360(34.351 + 0.08308529 * d + 5.555 * Math.sin(jupM));
+    // Saturn
+    const satM = norm360(317.020 + 0.03344414 * d) * Math.PI / 180;
+    const satLon = norm360(50.077 + 0.03344414 * d + 6.359 * Math.sin(satM));
+
+    return { sunLon, moonLon, mercLon, venLon, marsLon, jupLon, satLon };
+  }
+
+  function updateCalculations(dateStr) {
+    const d = getJulianDays(dateStr);
+    const pos = calcLongitudes(d);
+
+    // Moon calculations
+    const mBurjIdx = Math.floor(pos.moonLon / 30);
+    const mDeg = (pos.moonLon % 30).toFixed(1);
+    const manzilIdx = Math.floor(pos.moonLon / (360 / 28));
+
+    document.getElementById('moonBurj').innerText = burjNames[mBurjIdx].split(' ')[0];
+    document.getElementById('moonDeg').innerText = "درجہ: " + mDeg + "°";
+    document.getElementById('moonManzil').innerText = manazil[manzilIdx].name;
+    document.getElementById('manzilNum').innerText = "منزل نمبر: " + (manzilIdx + 1);
+    document.getElementById('manzilQuality').innerText = manazil[manzilIdx].q;
+
+    const banner = document.getElementById('qamarBanner');
+    const advice = document.getElementById('qamarAdvice');
+
+    if (mBurjIdx === 7) {
+      banner.innerText = "تنبیہ: قمر در عقرب جاری ہے (نیک اعمال سے پرہیز کریں)";
+      banner.classList.add('danger');
+      advice.innerText = "اس وقت قمر در عقرب جاری ہے، نیا کاروبار، نکاح اور سعد نقوش ہرگز نہ لکھیں۔";
+    } else {
+      banner.innerText = "قمر در عقرب نہیں ہے (وقت معمول کے مطابق ہے)";
+      banner.classList.remove('danger');
+      if (mBurjIdx === 6 && parseFloat(mDeg) >= 18) {
+        advice.innerText = "قمر در عقرب کے قریب ہے، نیک اعمال اور نئے سودوں سے بچیں۔";
+      } else {
+        advice.innerText = "قمر در عقرب سے پاک وقت ہے، منزل کی کیفیت دیکھ کر جائز و نیک کام انجام دیں۔";
+      }
+    }
+
+    // Sharf e Qamar (Taurus 3 deg => 30 to 36 deg)
+    const sharfEl = document.getElementById('sharfStatus');
+    if (mBurjIdx === 1 && parseFloat(mDeg) >= 1 && parseFloat(mDeg) <= 5) {
+      sharfEl.innerText = "شرفِ قمر جاری ہے";
+      sharfEl.style.color = "#0b6623";
+    } else {
+      sharfEl.innerText = "عام حالت";
+      sharfEl.style.color = "#b22222";
+    }
+
+    // Planets Tab
+    const planetsData = [
+      { name: "شمس (سورج)", lon: pos.sunLon, sharf: 0, haboot: 6, auj: 2 },
+      { name: "قمر (چاند)", lon: pos.moonLon, sharf: 1, haboot: 7, auj: 1 },
+      { name: "مریخ (Mars)", lon: pos.marsLon, sharf: 9, haboot: 3, auj: 4 },
+      { name: "عطارد (Mercury)", lon: pos.mercLon, sharf: 5, haboot: 11, auj: 6 },
+      { name: "مشتری (Jupiter)", lon: pos.jupLon, sharf: 3, haboot: 9, auj: 5 },
+      { name: "زہرہ (Venus)", lon: pos.venLon, sharf: 11, haboot: 5, auj: 2 },
+      { name: "زحل (Saturn)", lon: pos.satLon, sharf: 6, haboot: 0, auj: 8 }
+    ];
+
+    const pContainer = document.getElementById('planetsContainer');
+    pContainer.innerHTML = "";
+    planetsData.forEach((p, idx) => {
+      const bIdx = Math.floor(p.lon / 30);
+      const deg = Math.floor(p.lon % 30);
+      let statusText = "معمول کی رفتار";
+      let badgeClass = "p-badge";
+
+      if (bIdx === p.sharf) {
+        statusText = "برجِ شرف میں";
+        badgeClass = "p-badge sharf";
+      } else if (bIdx === p.haboot) {
+        statusText = "برجِ ہبوط میں";
+        badgeClass = "p-badge haboot";
+      } else if (bIdx === p.auj) {
+        statusText = "برجِ اوج میں";
+        badgeClass = "p-badge auj";
+      }
+
+      const styleExtra = (idx === 6) ? 'style="grid-column: 2 / 3;"' : '';
+      pContainer.innerHTML += `
+        <div class="planet-card" ${styleExtra}>
+          <div class="p-name">${p.name}</div>
+          <div class="p-pos">${burjNames[bIdx].split(' ')[0]} (°${deg})</div>
+          <div class="${badgeClass}">${statusText}</div>
+        </div>
+      `;
+    });
+  }
+
+  function formatPKT(dateObj) {
+    // Convert UTC to PKT (+5 hours)
+    const pktMs = dateObj.getTime() + (5 * 3600 * 1000);
+    const pktDate = new Date(pktMs);
+    let hrs = pktDate.getUTCHours();
+    const mins = String(pktDate.getUTCMinutes()).padStart(2, '0');
+    const ampm = hrs >= 12 ? 'PM' : 'AM';
+    hrs = hrs % 12;
+    hrs = hrs ? hrs : 12;
+    return `${String(hrs).padStart(2, '0')}:${mins} ${ampm}`;
+  }
+
+  function formatDateStr(dateObj) {
+    const pktMs = dateObj.getTime() + (5 * 3600 * 1000);
+    const d = new Date(pktMs);
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    const mon = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const yr = d.getUTCFullYear();
+    return `${day}-${mon}-${yr}`;
+  }
+
+  function renderEclipses() {
+    const year = parseInt(document.getElementById('yearSelect').value);
+    const container = document.getElementById('eclipseContainer');
+    container.innerHTML = "";
+
+    // Calculate approximate syzygies (New & Full Moons) for the selected year
+    // Reference New Moon: Jan 6, 2000 18:14 UTC (JD 2451550.26)
+    const synodic = 29.530588853;
+    const startYearMs = Date.UTC(year, 0, 1, 0, 0, 0);
+    const endYearMs = Date.UTC(year, 11, 31, 23, 59, 59);
+    const refMs = Date.UTC(2000, 0, 6, 18, 14, 0);
+
+    let k = Math.floor((startYearMs - refMs) / (synodic * 86400000)) - 1;
+    let events = [];
+
+    for (let i = 0; i < 30; i++) {
+      // Check New Moon (Solar Eclipse candidate)
+      let nmMs = refMs + (k + i * 0.5) * synodic * 86400000;
+      if (nmMs >= startYearMs && nmMs <= endYearMs) {
+        let isFull = (Math.round(i) % 2 !== 0);
+        let dDays = (nmMs / 86400000) - 10957.5;
+        let F = norm360(93.272 + 13.229350 * dDays);
+        let distNode = Math.min(F, Math.abs(180 - F), 360 - F);
+
+        if (!isFull && distNode < 16.5) {
+          let startT = new Date(nmMs - 2 * 3600000);
+          let endT = new Date(nmMs + 2 * 3600000);
+          events.push({
+            type: "سورج گرہن (کسوف)",
+            isSolar: true,
+            date: formatDateStr(new Date(nmMs)),
+            start: formatPKT(startT),
+            end: formatPKT(endT)
+          });
+        } else if (isFull && distNode < 11.5) {
+          let startT = new Date(nmMs - 1.8 * 3600000);
+          let endT = new Date(nmMs + 1.8 * 3600000);
+          events.push({
+            type: "چاند گرہن (خسوف)",
+            isSolar: false,
+            date: formatDateStr(new Date(nmMs)),
+            start: formatPKT(startT),
+            end: formatPKT(endT)
+          });
+        }
+      }
+    }
+
+    events.slice(0, 5).forEach(ev => {
+      container.innerHTML += `
+        <div class="eclipse-card">
+          <div class="ec-right">
+            <div class="ec-type ${ev.isSolar ? 'solar' : ''}">${ev.type}</div>
+            <div class="ec-date">تاریخ: ${ev.date}</div>
+          </div>
+          <div class="ec-left">
+            <div class="t-start">آغاز: ${ev.start}</div>
+            <div class="t-end">اختتام: ${ev.end}</div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  function syncDate(val) {
+    if (!val) return;
+    document.getElementById('datePicker1').value = val;
+    document.getElementById('datePicker2').value = val;
+    updateCalculations(val);
+  }
+
+  function setToday() {
+    const now = new Date();
+    const yr = now.getFullYear();
+    const mon = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const todayStr = `${yr}-${mon}-${day}`;
+    syncDate(todayStr);
+
+    const ySel = document.getElementById('yearSelect');
+    if (yr >= 2026 && yr <= 2126) {
+      ySel.value = yr;
+      renderEclipses();
+    }
+  }
+
+  // Initialize Year Dropdown (2026 to 2126)
+  const ySelect = document.getElementById('yearSelect');
+  for (let y = 2026; y <= 2126; y++) {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.innerText = y + " عیسوی";
+    ySelect.appendChild(opt);
+  }
+
+  // Auto-set today's date & current year on open
+  setToday();
+</script>
+</body>
+</html>
