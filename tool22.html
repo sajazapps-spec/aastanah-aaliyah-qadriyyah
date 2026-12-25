@@ -339,17 +339,15 @@
 
 <script>
   (function() {
-    var u1 = "https://script.google.com/macros/s/";
-    var u2 = "AKfycbzHsd9QVALXx1CQxma1qBmiOiZai6dJtwsOSo4aMnzicikJ_xa_DO0vNazFUvlXQTmn/exec";
-    var SCRIPT_URL = u1 + u2;
+    var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzHsd9QVALXx1CQxma1qBmiOiZai6dJtwsOSo4aMnzicikJ_xa_DO0vNazFUvlXQTmn/exec';
     var INITIAL_REMAINING = 104513;
-    var STORAGE_KEY_COUNT = 'alaman_remaining_104513_v1';
-    var STORAGE_KEY_HIST = 'alaman_history_104513_v1';
-    var STORAGE_KEY_PENDING = 'alaman_pending_104513_v1';
+    var STORAGE_KEY_COUNT = 'alaman_remaining_v5';
+    var STORAGE_KEY_HIST = 'alaman_history_v5';
+    var STORAGE_KEY_PENDING = 'alaman_pending_sync_v5';
 
     var remaining = INITIAL_REMAINING;
     var historyData = [];
-    var pendingSubtracted = 0;
+    var pendingQueue = [];
     var isSyncing = false;
 
     try {
@@ -362,8 +360,8 @@
         historyData = JSON.parse(savedHist);
       }
       var savedPending = window.localStorage.getItem(STORAGE_KEY_PENDING);
-      if (savedPending !== null && !isNaN(parseInt(savedPending, 10))) {
-        pendingSubtracted = parseInt(savedPending, 10);
+      if (savedPending) {
+        pendingQueue = JSON.parse(savedPending);
       }
     } catch (e) {}
 
@@ -371,25 +369,19 @@
       try {
         window.localStorage.setItem(STORAGE_KEY_COUNT, String(remaining));
         window.localStorage.setItem(STORAGE_KEY_HIST, JSON.stringify(historyData));
-        window.localStorage.setItem(STORAGE_KEY_PENDING, String(pendingSubtracted));
+        window.localStorage.setItem(STORAGE_KEY_PENDING, JSON.stringify(pendingQueue));
       } catch (e) {}
     }
 
     function syncWithSheet() {
-      if (isSyncing || pendingSubtracted <= 0) return;
+      if (isSyncing || pendingQueue.length === 0) return;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
 
       isSyncing = true;
-      var amountToSend = pendingSubtracted;
-      var currentRem = remaining;
+      var amountToSend = pendingQueue[0];
 
       var payload = JSON.stringify({
-        subtracted: amountToSend,
-        amount: amountToSend,
-        count: amountToSend,
-        remaining: currentRem,
-        baqaya: currentRem,
-        timestamp: new Date().toISOString()
+        minus: amountToSend
       });
 
       fetch(SCRIPT_URL, {
@@ -401,10 +393,10 @@
         body: payload
       })
       .then(function() {
-        pendingSubtracted = Math.max(0, pendingSubtracted - amountToSend);
+        pendingQueue.shift();
         saveLocalState();
         isSyncing = false;
-        if (pendingSubtracted > 0) {
+        if (pendingQueue.length > 0) {
           syncWithSheet();
         }
       })
@@ -473,7 +465,7 @@
       remaining = remaining - actualSubtracted;
       if (remaining < 0) remaining = 0;
 
-      pendingSubtracted += actualSubtracted;
+      pendingQueue.push(actualSubtracted);
 
       var entry = {
         val: '- ' + actualSubtracted,
