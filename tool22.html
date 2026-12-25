@@ -300,7 +300,7 @@
     <div class="stats-row">
       <div class="stat-card">
         <div class="stat-label">باقی تعداد</div>
-        <div id="remainingDisplay" class="remaining-num">108761</div>
+        <div id="remainingDisplay" class="remaining-num">104513</div>
       </div>
     </div>
 
@@ -339,12 +339,18 @@
 
 <script>
   (function() {
-    var INITIAL_REMAINING = 108761;
-    var STORAGE_KEY_COUNT = 'alaman_remaining_v4';
-    var STORAGE_KEY_HIST = 'alaman_history_v4';
+    var u1 = "https://script.google.com/macros/s/";
+    var u2 = "AKfycbzHsd9QVALXx1CQxma1qBmiOiZai6dJtwsOSo4aMnzicikJ_xa_DO0vNazFUvlXQTmn/exec";
+    var SCRIPT_URL = u1 + u2;
+    var INITIAL_REMAINING = 104513;
+    var STORAGE_KEY_COUNT = 'alaman_remaining_104513_v1';
+    var STORAGE_KEY_HIST = 'alaman_history_104513_v1';
+    var STORAGE_KEY_PENDING = 'alaman_pending_104513_v1';
 
     var remaining = INITIAL_REMAINING;
     var historyData = [];
+    var pendingSubtracted = 0;
+    var isSyncing = false;
 
     try {
       var savedCount = window.localStorage.getItem(STORAGE_KEY_COUNT);
@@ -355,7 +361,57 @@
       if (savedHist) {
         historyData = JSON.parse(savedHist);
       }
+      var savedPending = window.localStorage.getItem(STORAGE_KEY_PENDING);
+      if (savedPending !== null && !isNaN(parseInt(savedPending, 10))) {
+        pendingSubtracted = parseInt(savedPending, 10);
+      }
     } catch (e) {}
+
+    function saveLocalState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY_COUNT, String(remaining));
+        window.localStorage.setItem(STORAGE_KEY_HIST, JSON.stringify(historyData));
+        window.localStorage.setItem(STORAGE_KEY_PENDING, String(pendingSubtracted));
+      } catch (e) {}
+    }
+
+    function syncWithSheet() {
+      if (isSyncing || pendingSubtracted <= 0) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+
+      isSyncing = true;
+      var amountToSend = pendingSubtracted;
+      var currentRem = remaining;
+
+      var payload = JSON.stringify({
+        subtracted: amountToSend,
+        amount: amountToSend,
+        count: amountToSend,
+        remaining: currentRem,
+        baqaya: currentRem,
+        timestamp: new Date().toISOString()
+      });
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: payload
+      })
+      .then(function() {
+        pendingSubtracted = Math.max(0, pendingSubtracted - amountToSend);
+        saveLocalState();
+        isSyncing = false;
+        if (pendingSubtracted > 0) {
+          syncWithSheet();
+        }
+      })
+      .catch(function() {
+        isSyncing = false;
+      });
+    }
 
     function getFormattedTime() {
       var now = new Date();
@@ -417,6 +473,8 @@
       remaining = remaining - actualSubtracted;
       if (remaining < 0) remaining = 0;
 
+      pendingSubtracted += actualSubtracted;
+
       var entry = {
         val: '- ' + actualSubtracted,
         time: getFormattedTime()
@@ -427,12 +485,9 @@
         historyData = historyData.slice(0, 5);
       }
 
-      try {
-        window.localStorage.setItem(STORAGE_KEY_COUNT, String(remaining));
-        window.localStorage.setItem(STORAGE_KEY_HIST, JSON.stringify(historyData));
-      } catch (e) {}
-
+      saveLocalState();
       updateUI();
+      syncWithSheet();
     }
 
     var btn64 = document.getElementById('btn64');
@@ -457,7 +512,22 @@
       });
     }
 
+    window.addEventListener('online', function() {
+      syncWithSheet();
+    });
+
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'visible') {
+        syncWithSheet();
+      }
+    });
+
+    setInterval(function() {
+      syncWithSheet();
+    }, 15000);
+
     updateUI();
+    syncWithSheet();
   })();
 </script>
 </body>
