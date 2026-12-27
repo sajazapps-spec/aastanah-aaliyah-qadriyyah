@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aastanah-v33';
+const CACHE_NAME = 'aastanah-v93';
 
 self.addEventListener('install', event => {
   event.waitUntil(
