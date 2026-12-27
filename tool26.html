@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اوقات نماز</title>
+<meta name="theme-color" content="#0b3d2e">
+<style>
+body{font-family:sans-serif;background:#0b3d2e;color:#fff;margin:0;padding:16px;text-align:center}
+h1{font-size:28px;margin:8px}
+#place{color:#cfe8dc}
+.card{background:#ffffff18;border:1px solid #ffffff33;border-radius:16px;padding:16px;margin:14px 0}
+#nextName{font-size:22px}
+#count{font-size:42px;font-weight:bold;direction:ltr}
+.row{display:flex;justify-content:space-between;background:#ffffff14;border-radius:12px;padding:12px 16px;margin:8px 0;font-size:20px}
+.row b{direction:ltr}
+.active{background:#d4af37;color:#10251d;font-weight:bold}
+button{background:#d4af37;border:0;border-radius:12px;padding:12px 16px;font-size:17px;margin:6px;font-weight:bold}
+.small{font-size:15px;color:#cfe8dc}
+</style>
+</head>
+<body>
+<h1>اوقاتِ نماز</h1>
+<div id="place">وندر</div>
+<div id="date"></div>
+
+<div class="card">
+<div>اگلی نماز</div>
+<div id="nextName">-</div>
+<div id="count">--:--:--</div>
+<div id="nextTime"></div>
+</div>
+
+<div id="list"></div>
+
+<div class="card">
+<div class="row"><span>طلوعِ آفتاب</span><b id="sunrise">-</b></div>
+<div class="row"><span>اشراق</span><b id="ishraq">-</b></div>
+<div class="row"><span>ضحوۂ کبریٰ</span><b id="dahwa">-</b></div>
+<div class="row"><span>مکروہ وقت</span><b id="makruh">-</b></div>
+</div>
+
+<button onclick="getPlace()">میری موجودہ جگہ</button>
+<button onclick="resetPlace()">وندر مقرر کریں</button>
+<p class="small">فجر اور عشاء اٹھارہ درجے، عصر حنفی طریقے سے ہے۔</p>
+
+<script>
+let lat=parseFloat(localStorage.getItem("namazLat"))||25.40;
+let lng=parseFloat(localStorage.getItem("namazLng"))||66.65;
+let placeName=localStorage.getItem("namazPlace")||"وندر";
+
+const dtr=d=>d*Math.PI/180, rtd=r=>r*180/Math.PI;
+const fix=a=>{a%=360;return a<0?a+360:a};
+const sin=d=>Math.sin(dtr(d)), cos=d=>Math.cos(dtr(d)), tan=d=>Math.tan(dtr(d));
+
+function julian(y,m,d){
+ if(m<=2){y--;m+=12}
+ let A=Math.floor(y/100), B=2-A+Math.floor(A/4);
+ return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;
+}
+function sunPos(jd){
+ let D=jd-2451545;
+ let g=fix(357.529+0.98560028*D);
+ let q=fix(280.459+0.98564736*D);
+ let L=fix(q+1.915*sin(g)+0.020*sin(2*g));
+ let e=23.439-0.00000036*D;
+ let RA=rtd(Math.atan2(cos(e)*sin(L),cos(L)))/15;
+ RA=fix(RA*15)/15;
+ let decl=rtd(Math.asin(sin(e)*sin(L)));
+ let eqt=q/15-RA;
+ if(eqt>12)eqt-=24; if(eqt<-12)eqt+=24;
+ return {decl,eqt};
+}
+function midDay(jd){return 12-sunPos(jd).eqt}
+function angleTime(jd,angle,approx,dir){
+ let decl=sunPos(jd+approx/24).decl;
+ let noon=midDay(jd+approx/24);
+ let x=(-sin(angle)-sin(decl)*sin(lat))/(cos(decl)*cos(lat));
+ x=Math.max(-1,Math.min(1,x));
+ let t=rtd(Math.acos(x))/15;
+ return noon+(dir==="ccw"?-t:t);
+}
+function asrTime(jd,approx){
+ let decl=sunPos(jd+approx/24).decl;
+ let angle=-rtd(Math.atan(1/(2+tan(Math.abs(lat-decl)))));
+ return angleTime(jd,angle,approx,"cw");
+}
+function timesFor(date){
+ let jd=julian(date.getFullYear(),date.getMonth()+1,date.getDate())-lng/360;
+ let t={};
+ t.fajr=angleTime(jd,18,5,"ccw");
+ t.sunrise=angleTime(jd,0.833,6,"ccw");
+ t.dhuhr=midDay(jd+12/24);
+ t.asr=asrTime(jd,15);
+ t.maghrib=angleTime(jd,0.833,18,"cw");
+ t.isha=angleTime(jd,18,19,"cw");
+ let adjust=5-lng/15;
+ for(let k in t)t[k]+=adjust;
+ return t;
+}
+function fmt(h){
+ h=((h%24)+24)%24;
+ let H=Math.floor(h), M=Math.round((h-H)*60);
+ if(M===60){M=0;H=(H+1)%24}
+ let ap=H>=12?"PM":"AM";
+ let h12=H%12||12;
+ return h12+":"+String(M).padStart(2,"0")+" "+ap;
+}
+function toDate(base,h){
+ let d=new Date(base); d.setHours(0,0,0,0);
+ d.setMinutes(Math.round(h*60)); return d;
+}
+function show(){
+ let now=new Date();
+ let t=timesFor(now);
+ document.getElementById("place").textContent=placeName;
+ document.getElementById("date").textContent=now.toLocaleDateString("ur-PK",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+ let items=[
+  ["فجر",t.fajr],["ظہر",t.dhuhr],["عصر",t.asr],["مغرب",t.maghrib],["عشاء",t.isha]
+ ];
+ let next=null;
+ for(let it of items){
+   let d=toDate(now,it[1]);
+   if(d>now){next={name:it[0],date:d};break}
+ }
+ if(!next){
+   let tomorrow=new Date(now); tomorrow.setDate(now.getDate()+1);
+   let tt=timesFor(tomorrow);
+   next={name:"فجر",date:toDate(tomorrow,tt.fajr)};
+ }
+ document.getElementById("nextName").textContent=next.name;
+ document.getElementById("nextTime").textContent=fmt(next.date.getHours()+next.date.getMinutes()/60);
+ let diff=Math.floor((next.date-now)/1000);
+ let hh=Math.floor(diff/3600), mm=Math.floor(diff%3600/60), ss=diff%60;
+ document.getElementById("count").textContent=
+  String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")+":"+String(ss).padStart(2,"0");
+
+ document.getElementById("list").innerHTML=items.map(it=>{
+   let cls=it[0]===next.name?"row active":"row";
+   return `<div class="${cls}"><span>${it[0]}</span><b>${fmt(it[1])}</b></div>`;
+ }).join("");
+
+ document.getElementById("sunrise").textContent=fmt(t.sunrise);
+ document.getElementById("ishraq").textContent=fmt(t.sunrise+18/60);
+ document.getElementById("dahwa").textContent=fmt((t.fajr+t.maghrib)/2);
+ document.getElementById("makruh").textContent=fmt(t.dhuhr-16/60)+" - "+fmt(t.dhuhr);
+}
+function getPlace(){
+ if(!navigator.geolocation){alert("موبائل جگہ نہیں دے رہا");return}
+ navigator.geolocation.getCurrentPosition(p=>{
+   lat=p.coords.latitude; lng=p.coords.longitude; placeName="موجودہ جگہ";
+   localStorage.setItem("namazLat",lat);
+   localStorage.setItem("namazLng",lng);
+   localStorage.setItem("namazPlace",placeName);
+   show();
+ },()=>alert("جگہ کی اجازت نہیں ملی"));
+}
+function resetPlace(){
+ lat=25.40; lng=66.65; placeName="وندر";
+ localStorage.setItem("namazLat",lat);
+ localStorage.setItem("namazLng",lng);
+ localStorage.setItem("namazPlace",placeName);
+ show();
+}
+show();
+setInterval(show,1000);
+</script>
+</body>
+</html>
