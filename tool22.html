@@ -64,8 +64,8 @@ h1{margin:8px}
     <div class="row"><span> بھیجنے کے لیے باقی</span><b id="pending2">0</b></div>
     <div class="row"><span> بقایا تعداد</span><b id="sheetBaqaya">-</b></div>
   </div>
-  <button class="green" onclick="bhejo()">رکا ہوا آف لائن میں بھیجیں</button>
-  <button class="blue" onclick="sheetSeLo()"> بقایا لیں</button>
+  <button class="green" onclick="bhejo()">رکا ہوا آف لائن بھیجیں</button>
+  <button class="blue" onclick="sheetSeLo()"> بقایا حاصل کریں</button>
 </div>
 
 <script>
@@ -159,7 +159,7 @@ function sheetSeLo() {
     var baqiKam = queue.reduce(function(s, en) { return s + en.kam; }, 0);
     baqaya = Number(res.baqaya) - baqiKam;
     save(); dikhao();
-    msg("شیٹ سے تعداد آ گئی");
+    msg(" تعداد آ گئی");
     bhejo();
   })
   .catch(function() { msg("شیٹ سے جواب نہیں آیا"); });
