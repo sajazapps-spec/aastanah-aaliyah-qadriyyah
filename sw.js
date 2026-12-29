@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aastanah-v2';
+const CACHE_NAME = 'aastanah-v3';
 const MAX_TOOLS = 786;
 
 self.addEventListener('install', event => {
