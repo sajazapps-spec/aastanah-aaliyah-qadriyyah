@@ -33,100 +33,77 @@ h1{margin:4px;font-size:28px}
 </head>
 <body>
 <h1>ال امان</h1>
-
 <div class="tabs">
 <button id="tab1" class="on" onclick="showTab(1)">عمل</button>
 <button id="tab2" onclick="showTab(2)">بیک اپ و ریسٹور</button>
 </div>
-
 <div id="page1">
-  <div id="clock">--:--:--</div>
-
-  <div class="card countCard">
-    <div class="big" id="baqaya">-</div>
-  </div>
-
-  <div class="card">
-    <div class="row"><span>بھیجنے کے لیے باقی</span><b id="pending1">0</b></div>
-  </div>
-
-  <div class="btns">
-    <button class="b41" onclick="kamKaro(41)">-41</button>
-    <button class="b16" onclick="kamKaro(16)">-16</button>
-    <button class="b64" onclick="kamKaro(64)">-64</button>
-  </div>
-
-  <div>آخری 3 مرتبہ کم کی گئی تعداد کا ریکارڈ</div>
-  <div id="record"></div>
-</div>
-
-<div id="page2" class="hide">
-  <div class="card">
-    <div class="row"><span>انٹرنیٹ</span><b id="net">-</b></div>
-    <div class="row"><span>بقایا تعداد</span><b id="sheetBaqaya">-</b></div>
-  </div>
-  <div class="doBtn">
-    <button class="green" onclick="bhejo()">آف لائن ریکارڈ بھیجیں</button>
-    <button class="blue" onclick="sheetSeLo()">بقایا تعداد حاصل کریں</button>
-  </div>
-</div>
-
-<script>
-var URL_ = "https://script.google.com/macros/s/AKfycbznAvsp5-6MhTMlY2fX1Z2QaTIAoutHaMaWXBAOKEt5D4uEI4qTLiCRdjtRz2G-_8Ar/exec";
-
-var queue = JSON.parse(localStorage.getItem("alamanQueue") || "[]");
-var record = JSON.parse(localStorage.getItem("alamanRecord") || "[]");
-record = record.slice(0, 3);
-var baqaya = localStorage.getItem("alamanBaqaya");
-baqaya = baqaya === null ? null : Number(baqaya);
-var kul = Number(localStorage.getItem("alamanKul") || 0);
-var bhejRaha = false;
-
-function save() {
-  localStorage.setItem("alamanQueue", JSON.stringify(queue));
-  localStorage.setItem("alamanRecord", JSON.stringify(record));
-  if (baqaya !== null) localStorage.setItem("alamanBaqaya", baqaya);
-  localStorage.setItem("alamanKul", kul);
+<div id="clock">--:--:--</div>
+<div class="card countCard"><div class="big" id="baqaya">-</div></div>
+<div class="card"><div class="row"><span>بھیجنے کے لیے باقی</span><b id="pending1">0</b></div></div>
+<div class="btns">
+<button class="b41" onclick="kamKaro(41)">-41</button>
+<button class="b16" onclick="
+function kamKaro(kam){
+if(baqaya===null){msg("پہلے شیٹ سے تعداد آنے دیں");return;}
+var now=new Date();
+queue.push({
+id:now.getTime()+"-"+Math.random().toString(36).slice(2,9),
+tareekh:now.toLocaleDateString("en-GB"),
+waqt:now.toLocaleTimeString("en-GB"),
+kam:kam
+});
+record.unshift({waqt:now.toLocaleTimeString("en-US"),kam:kam});
+record=record.slice(0,3);
+kul++;
+baqaya=baqaya-kam;
+save();dikhao();
+msg(kam+" کم ہو گئی");
+bhejo();
 }
-function dikhao() {
-  document.getElementById("baqaya").textContent = baqaya === null ? "-" : baqaya;
-  document.getElementById("pending1").textContent = queue.length;
-  document.getElementById("net").textContent = navigator.onLine ? "آن لائن" : "آف لائن";
-  document.getElementById("record").innerHTML = record.map(function(r) {
-    return '<div class="rec"><span class="k">- ' + r.kam + '</span><span class="t">' + r.waqt + '</span></div>';
-  }).join("");
+function bhejo(){
+if(bhejRaha||queue.length===0||!navigator.onLine){dikhao();return;}
+bhejRaha=true;
+var bhejna=queue.slice();
+fetch(URL_,{
+method:"POST",
+headers:{"Content-Type":"text/plain;charset=utf-8"},
+body:JSON.stringify({entries:bhejna})
+})
+.then(function(r){return r.json();})
+.then(function(res){
+if(!res.ok)throw new Error("sheet");
+var hoGaya={};
+(res.qabool||[]).concat(res.dohraya||[]).forEach(function(id){hoGaya[id]=true;});
+queue=queue.filter(function(en){return !hoGaya[en.id];});
+var baqiKam=queue.reduce(function(s,en){return s+en.kam;},0);
+baqaya=Number(res.baqaya)-baqiKam;
+document.getElementById("sheetBaqaya").textContent=res.baqaya;
+save();dikhao();
+msg(queue.length===0?"شیٹ میں محفوظ ہو گیا":"کچھ اندراج باقی ہیں");
+})
+.catch(function(){msg("ابھی شیٹ تک نہیں پہنچا، محفوظ ہے");})
+.then(function(){bhejRaha=false;dikhao();});
 }
-function msg(t) {}
-
-function clock() {
-  document.getElementById("clock").textContent =
-    new Date().toLocaleTimeString("en-US", {hour:"numeric", minute:"2-digit", second:"2-digit", hour12:true});
+function sheetSeLo(){
+if(!navigator.onLine){msg("انٹرنیٹ نہیں ہے");return;}
+fetch(URL_)
+.then(function(r){return r.json();})
+.then(function(res){
+if(!res.ok)throw new Error("sheet");
+document.getElementById("sheetBaqaya").textContent=res.baqaya;
+var baqiKam=queue.reduce(function(s,en){return s+en.kam;},0);
+baqaya=Number(res.baqaya)-baqiKam;
+save();dikhao();
+msg("تعداد آ گئی");
+bhejo();
+})
+.catch(function(){msg("شیٹ سے جواب نہیں آیا");});
 }
-setInterval(clock, 1000);
-clock();
-
-function showTab(n) {
-  document.getElementById("page1").className = n === 1 ? "" : "hide";
-  document.getElementById("page2").className = n === 2 ? "" : "hide";
-  document.getElementById("tab1").className = n === 1 ? "on" : "";
-  document.getElementById("tab2").className = n === 2 ? "on" : "";
-  dikhao();
-}
-
-function kamKaro(kam) {
-  if (baqaya === null) { msg("پہلے شیٹ سے تعداد آنے دیں"); return; }
-  var now = new Date();
-  var entry = {
-    id: now.getTime() + "-" + Math.random().toString(36).slice(2, 9),
-    tareekh: now.toLocaleDateString("en-GB"),
-    waqt: now.toLocaleTimeString("en-GB"),
-    kam: kam
-  };
-  queue.push(entry);
-  record.unshift({ waqt: now.toLocaleTimeString("en-US"), kam: kam });
-  record = record.slice(0, 3);
-  kul++;
-  baqaya = baqaya - kam;
-  save(); dikhao();
-  msg(kam + " کم ہو گئی");
-  bhejo
+window.addEventListener("online",function(){dikhao();bhejo();});
+window.addEventListener("offline",dikhao);
+dikhao();
+sheetSeLo();
+</script>
+</body>
+</html>
