@@ -11,7 +11,7 @@ h1{margin:4px;font-size:28px}
 .tabs{display:flex;gap:8px;margin:10px 0}
 .tabs button{flex:1;background:#d4af37;color:#10251d;border:0;border-radius:14px;padding:13px;font-size:20px;font-weight:bold}
 .tabs button.on{background:#10251d;color:#fff}
-#clock{color:#c62828;font-size:34px;font-weight:bold;direction:ltr;margin:8px 0}
+#clock{color:#c62828;font-size:54px;font-weight:bold;direction:ltr;margin:8px 0;line-height:1.1}
 .big{font-size:46px;font-weight:bold;direction:ltr;margin:6px}
 .card{background:#f2f2f2;border:1px solid #ddd;border-radius:16px;padding:12px;margin:10px 0}
 .countCard{max-width:220px;margin:10px auto;padding:6px 12px}
@@ -99,7 +99,8 @@ function dikhao() {
 function msg(t) {}
 
 function clock() {
-  document.getElementById("clock").textContent = new Date().toLocaleTimeString("en-GB");
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString("en-US", {hour:"numeric", minute:"2-digit", second:"2-digit", hour12:true});
 }
 setInterval(clock, 1000);
 clock();
@@ -128,56 +129,4 @@ function kamKaro(kam) {
   baqaya = baqaya - kam;
   save(); dikhao();
   msg(kam + " کم ہو گئی");
-  bhejo();
-}
-
-function bhejo() {
-  if (bhejRaha || queue.length === 0 || !navigator.onLine) { dikhao(); return; }
-  bhejRaha = true;
-  var bhejna = queue.slice();
-
-  fetch(URL_, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ entries: bhejna })
-  })
-  .then(function(r) { return r.json(); })
-  .then(function(res) {
-    if (!res.ok) throw new Error("sheet");
-    var hoGaya = {};
-    (res.qabool || []).concat(res.dohraya || []).forEach(function(id) { hoGaya[id] = true; });
-    queue = queue.filter(function(en) { return !hoGaya[en.id]; });
-    var baqiKam = queue.reduce(function(s, en) { return s + en.kam; }, 0);
-    baqaya = Number(res.baqaya) - baqiKam;
-    document.getElementById("sheetBaqaya").textContent = res.baqaya;
-    save(); dikhao();
-    msg(queue.length === 0 ? "شیٹ میں محفوظ ہو گیا" : "کچھ اندراج باقی ہیں");
-  })
-  .catch(function() { msg("ابھی شیٹ تک نہیں پہنچا، محفوظ ہے"); })
-  .then(function() { bhejRaha = false; dikhao(); });
-}
-
-function sheetSeLo() {
-  if (!navigator.onLine) { msg("انٹرنیٹ نہیں ہے"); return; }
-  fetch(URL_)
-  .then(function(r) { return r.json(); })
-  .then(function(res) {
-    if (!res.ok) throw new Error("sheet");
-    document.getElementById("sheetBaqaya").textContent = res.baqaya;
-    var baqiKam = queue.reduce(function(s, en) { return s + en.kam; }, 0);
-    baqaya = Number(res.baqaya) - baqiKam;
-    save(); dikhao();
-    msg("تعداد آ گئی");
-    bhejo();
-  })
-  .catch(function() { msg("شیٹ سے جواب نہیں آیا"); });
-}
-
-window.addEventListener("online", function() { dikhao(); bhejo(); });
-window.addEventListener("offline", dikhao);
-
-dikhao();
-sheetSeLo();
-</script>
-</body>
-</html>
+  bhejo
