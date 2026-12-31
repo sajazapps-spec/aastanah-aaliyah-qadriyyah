@@ -6,17 +6,145 @@
 <title>اوقات نماز</title>
 <meta name="theme-color" content="#ffffff">
 <style>
-html,body{height:100%;overflow:hidden}
-body{font-family:sans-serif;background:#fff;color:#10251d;margin:0;padding:10px;text-align:center;box-sizing:border-box}
-h1{font-size:24px;margin:2px}
-#place{color:#2e6b52}
-#date{font-size:14px}
-.card{background:#f2f2f2;border:1px solid #ddd;border-radius:14px;padding:10px;margin:8px 0}
-.smallCard{max-width:260px;margin:8px auto}
-#nextName{font-size:20px}
-#count{font-size:36px;font-weight:bold;direction:ltr;line-height:1.1}
-.row{display:flex;justify-content:space-between;background:#f2f2f2;border:1px solid #ddd;border-radius:10px;padding:7px 14px;margin:5px 0;font-size:18px}
-.smallCard .row{background:#fff}
+html,body{height:100dvh;overflow:hidden}
+body{font-family:sans-serif;background:#fff;color:#10251d;margin:0;padding:10px 14px;text-align:center;box-sizing:border-box}
+h1{font-size:26px;margin:2px}
+#place{color:#2e6b52;font-size:18px}
+#date{font-size:15px}
+.card{background:#f2f2f2;border:1px solid #ddd;border-radius:16px;padding:10px;margin:8px 0}
+#nextLabel{font-size:17px}
+#nextName{font-size:24px;margin:2px}
+#count{font-size:44px;font-weight:bold;direction:ltr;line-height:1.15;color:#c62828}
+#nextTime{font-size:17px;direction:ltr}
+.row{display:flex;justify-content:space-between;align-items:center;background:#f2f2f2;border:1px solid #ddd;border-radius:12px;padding:9px 16px;margin:6px 0;font-size:20px}
 .row b{direction:ltr}
-.active{background:#d4af37;color:#10251d;font-weight:bold}
-button{background:#d4af37;color:#10251d;border:0;border-radius:10px;padding:9px 12px;font-size:15px;margin:4px;font-weight:bold}
+.active{background:#d4af37;color:#10251d;font-weight:bold;border-color:#d4af37}
+.smallBox{max-width:260px;margin:8px auto;background:#f2f2f2;border:1px solid #ddd;border-radius:16px;padding:6px 10px}
+.smallBox .row{background:#fff;font-size:18px;padding:7px 12px;margin:6px 0}
+button{background:#d4af37;color:#10251d;border:0;border-radius:12px;padding:11px 16px;font-size:17px;margin:4px;font-weight:bold}
+</style>
+</head>
+<body>
+
+<h1>اوقاتِ نماز</h1>
+<div id="place">وندر</div>
+<div id="date"></div>
+
+<div class="card">
+  <div id="nextLabel">اگلی نماز</div>
+  <div id="nextName">-</div>
+  <div id="count">--:--:--</div>
+  <div id="nextTime">-</div>
+</div>
+
+<div id="list"></div>
+<div class="smallBox" id="extra"></div>
+
+<button onclick="setWinder()">وندر مقرر کریں</button>
+<button onclick="myPlace()">میری موجودہ جگہ</button>
+
+<script>
+var LAT = Number(localStorage.getItem("namazLat") || 25.405);
+var LNG = Number(localStorage.getItem("namazLng") || 66.655);
+var PLACE = localStorage.getItem("namazPlace") || "وندر";
+var TZ = 5;
+
+var names = ["فجر","ظہر","عصر","مغرب","عشاء"];
+var keys  = ["fajr","dhuhr","asr","maghrib","isha"];
+
+function rad(d){return d*Math.PI/180;}
+function deg(r){return r*180/Math.PI;}
+function fix(a){a%=360;return a<0?a+360:a;}
+function fixHour(a){a%=24;return a<0?a+24:a;}
+
+function sunPos(jd){
+  var D=jd-2451545.0;
+  var g=fix(357.529+0.98560028*D);
+  var q=fix(280.459+0.98564736*D);
+  var L=fix(q+1.915*Math.sin(rad(g))+0.020*Math.sin(rad(2*g)));
+  var e=23.439-0.00000036*D;
+  var RA=fixHour(deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15);
+  var decl=deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L))));
+  return {decl:decl,eqT:q/15-RA};
+}
+function julian(y,m,d){
+  if(m<=2){y--;m+=12;}
+  var A=Math.floor(y/100),B=2-A+Math.floor(A/4);
+  return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;
+}
+function hourAngle(angle,decl){
+  var c=(-Math.sin(rad(angle))-Math.sin(rad(decl))*Math.sin(rad(LAT)))/
+        (Math.cos(rad(decl))*Math.cos(rad(LAT)));
+  c=Math.max(-1,Math.min(1,c));
+  return deg(Math.acos(c))/15;
+}
+function timesFor(date){
+  var jd=julian(date.getFullYear(),date.getMonth()+1,date.getDate())-LNG/(15*24);
+  var sp=sunPos(jd),noon=fixHour(12-sp.eqT),t={};
+  var asrA=-deg(Math.atan(1/(2+Math.tan(rad(Math.abs(LAT-sp.decl))))));
+  t.fajr=noon-hourAngle(18,sp.decl);
+  t.sunrise=noon-hourAngle(0.833,sp.decl);
+  t.dhuhr=noon;
+  t.asr=noon+hourAngle(asrA,sp.decl);
+  t.maghrib=noon+hourAngle(0.833,sp.decl);
+  t.isha=noon+hourAngle(18,sp.decl);
+  for(var k in t)t[k]=fixHour(t[k]+TZ-LNG/15);
+  t.dahwa=(t.fajr+t.maghrib)/2;
+  return t;
+}
+function fmt(h){
+  var total=Math.round(fixHour(h)*60),hh=Math.floor(total/60)%24,mm=total%60;
+  var ap=hh>=12?"PM":"AM",h12=hh%12||12;
+  return h12+":"+(mm<10?"0":"")+mm+" "+ap;
+}
+function row(name,time,active){
+  return '<div class="row'+(active?' active':'')+'"><span>'+name+'</span><b>'+time+'</b></div>';
+}
+function show(){
+  var now=new Date();
+  document.getElementById("place").textContent=PLACE;
+  document.getElementById("date").textContent=
+    now.toLocaleDateString("ur-PK",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  var t=timesFor(now);
+  var nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  var idx=-1;
+  for(var i=0;i<keys.length;i++)if(t[keys[i]]>nowH){idx=i;break;}
+  var target,nextT;
+  if(idx===-1){
+    idx=0;
+    var tt=timesFor(new Date(now.getTime()+86400000));
+    target=tt.fajr+24;nextT=tt.fajr;
+  }else{target=t[keys[idx]];nextT=target;}
+  var diff=Math.max(0,Math.floor((target-nowH)*3600));
+  var ch=Math.floor(diff/3600),cm=Math.floor(diff%3600/60),cs=diff%60;
+  document.getElementById("nextName").textContent=names[idx];
+  document.getElementById("count").textContent=
+    (ch<10?"0":"")+ch+":"+(cm<10?"0":"")+cm+":"+(cs<10?"0":"")+cs;
+  document.getElementById("nextTime").textContent=fmt(nextT);
+
+  var html="";
+  for(var j=0;j<keys.length;j++)html+=row(names[j],fmt(t[keys[j]]),j===idx);
+  document.getElementById("list").innerHTML=html;
+
+  document.getElementById("extra").innerHTML=
+    row("طلوعِ آفتاب",fmt(t.sunrise),false)+
+    row("ضحوۂ کبریٰ",fmt(t.dahwa),false);
+}
+function savePlace(){
+  localStorage.setItem("namazLat",LAT);
+  localStorage.setItem("namazLng",LNG);
+  localStorage.setItem("namazPlace",PLACE);
+  show();
+}
+function setWinder(){LAT=25.405;LNG=66.655;PLACE="وندر";savePlace();}
+function myPlace(){
+  if(!navigator.geolocation)return;
+  navigator.geolocation.getCurrentPosition(function(p){
+    LAT=p.coords.latitude;LNG=p.coords.longitude;PLACE="میری موجودہ جگہ";savePlace();
+  });
+}
+show();
+setInterval(show,1000);
+</script>
+</body>
+</html>
