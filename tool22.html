@@ -43,7 +43,56 @@ h1{margin:4px;font-size:28px}
 <div class="card"><div class="row"><span>بھیجنے کے لیے باقی</span><b id="pending1">0</b></div></div>
 <div class="btns">
 <button class="b41" onclick="kamKaro(41)">-41</button>
-<button class="b16" onclick="
+<button class="b16" onclick="kamKaro(16)">-16</button>
+<button class="b64" onclick="kamKaro(64)">-64</button>
+</div>
+<div>آخری 3 مرتبہ کم کی گئی تعداد کا ریکارڈ</div>
+<div id="record"></div>
+</div>
+<div id="page2" class="hide">
+<div class="card">
+<div class="row"><span>انٹرنیٹ</span><b id="net">-</b></div>
+<div class="row"><span>بقایا تعداد</span><b id="sheetBaqaya">-</b></div>
+</div>
+<div class="doBtn">
+<button class="green" onclick="bhejo()">آف لائن ریکارڈ بھیجیں</button>
+<button class="blue" onclick="sheetSeLo()">بقایا تعداد حاصل کریں</button>
+</div>
+</div>
+<script>
+var URL_="https://script.google.com/macros/s/AKfycbznAvsp5-6MhTMlY2fX1Z2QaTIAoutHaMaWXBAOKEt5D4uEI4qTLiCRdjtRz2G-_8Ar/exec";
+var queue=JSON.parse(localStorage.getItem("alamanQueue")||"[]");
+var record=JSON.parse(localStorage.getItem("alamanRecord")||"[]").slice(0,3);
+var baqaya=localStorage.getItem("alamanBaqaya");
+baqaya=baqaya===null?null:Number(baqaya);
+var kul=Number(localStorage.getItem("alamanKul")||0);
+var bhejRaha=false;
+function save(){
+localStorage.setItem("alamanQueue",JSON.stringify(queue));
+localStorage.setItem("alamanRecord",JSON.stringify(record));
+if(baqaya!==null)localStorage.setItem("alamanBaqaya",baqaya);
+localStorage.setItem("alamanKul",kul);
+}
+function dikhao(){
+document.getElementById("baqaya").textContent=baqaya===null?"-":baqaya;
+document.getElementById("pending1").textContent=queue.length;
+document.getElementById("net").textContent=navigator.onLine?"آن لائن":"آف لائن";
+document.getElementById("record").innerHTML=record.map(function(r){
+return '<div class="rec"><span class="k">- '+r.kam+'</span><span class="t">'+r.waqt+'</span></div>';
+}).join("");
+}
+function msg(t){}
+function clock(){
+document.getElementById("clock").textContent=new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true});
+}
+setInterval(clock,1000);clock();
+function showTab(n){
+document.getElementById("page1").className=n===1?"":"hide";
+document.getElementById("page2").className=n===2?"":"hide";
+document.getElementById("tab1").className=n===1?"on":"";
+document.getElementById("tab2").className=n===2?"on":"";
+dikhao();
+}
 function kamKaro(kam){
 if(baqaya===null){msg("پہلے شیٹ سے تعداد آنے دیں");return;}
 var now=new Date();
