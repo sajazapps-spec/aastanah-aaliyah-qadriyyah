@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>سمت</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100dvh;overflow:hidden;background:#111;color:#fff;font-family:sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#dir{font-size:42px;font-weight:bold}
+#deg{font-size:22px;color:#ccc}
+#box{position:relative;width:min(82vw,340px);aspect-ratio:1}
+#dial{position:absolute;inset:0;border:4px solid #fff;border-radius:50%;transition:transform .15s linear}
+.n,.e,.s,.w{position:absolute;font-size:34px;font-weight:bold;transform:translate(-50%,-50%)}
+.n{top:8%;left:50%;color:#ff4444}
+.s{bottom:2%;left:50%}
+.e{top:50%;right:2%;transform:translate(0,-50%)}
+.w{top:50%;left:8%}
+#needle{position:absolute;left:50%;top:50%;width:6px;height:42%;background:#ff4444;transform:translate(-50%,-100%);border-radius:6px}
+#center{position:absolute;left:50%;top:50%;width:18px;height:18px;background:#fff;border-radius:50%;transform:translate(-50%,-50%)}
+#mark{font-size:30px;color:#ff4444;line-height:1}
+button{font-size:24px;padding:14px 34px;border:0;border-radius:14px;background:#fff;color:#111}
+</style>
+</head>
+<body>
+
+<div id="dir">سمت</div>
+<div id="deg">---°</div>
+<div id="mark">▼</div>
+
+<div id="box">
+  <div id="dial">
+    <div class="n">شمال</div>
+    <div class="e">مشرق</div>
+    <div class="s">جنوب</div>
+    <div class="w">مغرب</div>
+  </div>
+  <div id="needle"></div>
+  <div id="center"></div>
+</div>
+
+<button id="btn">شروع کریں</button>
+
+<script>
+const dial=document.getElementById('dial');
+const dir=document.getElementById('dir');
+const deg=document.getElementById('deg');
+const btn=document.getElementById('btn');
+
+function show(h){
+  if(h==null||isNaN(h))return;
+  h=(h+360)%360;
+  dial.style.transform=`rotate(${-h}deg)`;
+  deg.textContent=Math.round(h)+'°';
+  const names=['شمال','شمال مشرق','مشرق','جنوب مشرق','جنوب','جنوب مغرب','مغرب','شمال مغرب'];
+  dir.textContent=names[Math.round(h/45)%8];
+}
+
+function handle(e){
+  let h=null;
+  if(e.webkitCompassHeading!=null){
+    h=e.webkitCompassHeading;
+  }else if(e.absolute&&e.alpha!=null){
+    h=360-e.alpha;
+  }else if(e.alpha!=null){
+    h=360-e.alpha;
+  }
+  show(h);
+}
+
+async function start(){
+  try{
+    if(typeof DeviceOrientationEvent!=='undefined' &&
+       typeof DeviceOrientationEvent.requestPermission==='function'){
+      const r=await DeviceOrientationEvent.requestPermission();
+      if(r!=='granted'){dir.textContent='اجازت نہیں ملی';return;}
+    }
+    window.addEventListener('deviceorientationabsolute',handle,true);
+    window.addEventListener('deviceorientation',handle,true);
+    btn.style.display='none';
+    dir.textContent='موبائل لٹا کر گھمائیں';
+  }catch(err){
+    dir.textContent='سمت نہیں مل رہی';
+  }
+}
+
+btn.onclick=start;
+</script>
+</body>
+</html>
