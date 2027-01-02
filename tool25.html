@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>اعجاز وظائف</title>
+<title>وظائف (25)</title>
 <style>
-  * {
+    * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -36,11 +36,16 @@
     flex-shrink: 0;
   }
 
-  .bismillah {
+  .page-title {
     font-size: 21px;
     font-weight: 800;
     color: #1b7a3d;
-    letter-spacing: 0.5px;
+  }
+
+  .title-number {
+    color: #d91e18;
+    direction: ltr;
+    unicode-bidi: embed;
   }
 
   .main-content {
@@ -169,7 +174,7 @@
     background: linear-gradient(145deg, #e53935, #b71c1c);
   }
 
-  .btn-4 {
+  .btn-1 {
     background: linear-gradient(145deg, #f57c00, #e65100);
   }
 
@@ -269,7 +274,7 @@
 <body>
 
   <div class="header">
-    <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+    <div class="page-title">وظائف <span class="title-number">(25)</span></div>
   </div>
 
   <div class="main-content">
@@ -296,7 +301,7 @@
     <div class="buttons-row">
       <button type="button" id="btn64" class="btn-round btn-64">- 64</button>
       <button type="button" id="btn16" class="btn-round btn-16">- 16</button>
-      <button type="button" id="btn4" class="btn-round btn-4">- 4</button>
+      <button type="button" id="btn1" class="btn-round btn-1">- 1</button>
       <button type="button" id="btn41" class="btn-round btn-41">- 41</button>
     </div>
 
@@ -453,7 +458,7 @@
 
     var btn64 = document.getElementById('btn64');
     var btn16 = document.getElementById('btn16');
-    var btn4 = document.getElementById('btn4');
+    var btn1 = document.getElementById('btn1');
     var btn41 = document.getElementById('btn41');
 
     if (btn64) {
@@ -468,9 +473,9 @@
       });
     }
 
-    if (btn4) {
-      btn4.addEventListener('click', function() {
-        subtractCount(4);
+    if (btn1) {
+      btn1.addEventListener('click', function() {
+        subtractCount(1);
       });
     }
 
